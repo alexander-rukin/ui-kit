@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <style>
+      /* WebKit text auto-inflation (font boosting): on rotation WebKit re-measures
+         long text blocks and inflates the font inside them, and never puts it back -
+         after landscape->portrait the paragraphs stay larger than the rest of the
+         interface. An explicit 100% turns the heuristic off, so sizes stay exactly
+         as the kit set them. Not to be confused with the 16px input rule, which is
+         about zoom on focus; this one is about rotation. */
+      html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    </style>
+    <title>UI kit</title>
+    <script>
+      /* Pre-paint before render: removes the theme flash on load.
+         appBg: light #F6F6F8 / dark #0C0C0D. */
+      (function () {
+        try {
+          var p = localStorage.getItem("ui-kit-theme");
+          var dark = p === "dark" || (p !== "light" &&
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.style.background = dark ? "#0C0C0D" : "#F6F6F8";
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/ui-kit/assets/index-BRAeTYUW.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
