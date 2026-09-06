@@ -1,0 +1,12 @@
+{
+  "duration": {
+    "pop":   { "$value": "150ms", "$type": "duration" },
+    "fade":  { "$value": "250ms", "$type": "duration" },
+    "sheet": { "$value": "320ms", "$type": "duration" },
+    "swipe": { "$value": "350ms", "$type": "duration" }
+  },
+  "easing": {
+    "standard": { "$value": "cubic-bezier(0.3, 0.8, 0.3, 1)", "$type": "cubicBezier" },
+    "ease":     { "$value": "ease", "$type": "cubicBezier" }
+  }
+}

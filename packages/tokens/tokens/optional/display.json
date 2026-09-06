@@ -1,0 +1,34 @@
+{
+  "display": {
+    "font": {
+      "family": {
+        "display": { "$value": ["Unbounded", "sans-serif"], "$type": "fontFamily" },
+        "mono":    { "$value": ["DM Mono", "monospace"],     "$type": "fontFamily" }
+      },
+      "size": {
+        "2xs":  { "$value": "10px", "$type": "dimension" },
+        "xs":   { "$value": "11px", "$type": "dimension" },
+        "sm":   { "$value": "12px", "$type": "dimension" },
+        "md":   { "$value": "14px", "$type": "dimension" },
+        "lg":   { "$value": "16px", "$type": "dimension" },
+        "xl":   { "$value": "20px", "$type": "dimension" },
+        "2xl":  { "$value": "28px", "$type": "dimension" },
+        "hero": { "$value": "clamp(68px, 20vw, 108px)", "$type": "dimension" }
+      },
+      "weight": {
+        "body": { "$value": 500, "$type": "fontWeight" },
+        "bold": { "$value": 700, "$type": "fontWeight" },
+        "hero": { "$value": 900, "$type": "fontWeight" }
+      }
+    }
+  },
+  "accent-dynamic": {
+    "push": { "$value": "#FF8576", "$type": "color" },
+    "pull": { "$value": "#6AD9D9", "$type": "color" },
+    "legs": { "$value": "#F5D36A", "$type": "color" },
+    "core": { "$value": "#B59CDB", "$type": "color" },
+    "hot":  { "$value": "#F5B042", "$type": "color" },
+    "ok":   { "$value": "#6DD47E", "$type": "color" },
+    "bad":  { "$value": "#FF6E6E", "$type": "color" }
+  }
+}

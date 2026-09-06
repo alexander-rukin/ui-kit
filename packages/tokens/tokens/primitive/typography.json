@@ -1,0 +1,26 @@
+{
+  "font": {
+    "size": {
+      "xs":   { "$value": "12px", "$type": "dimension" },
+      "sm":   { "$value": "13px", "$type": "dimension" },
+      "base": { "$value": "15px", "$type": "dimension" },
+      "lg":   { "$value": "17px", "$type": "dimension" },
+      "xl":   { "$value": "22px", "$type": "dimension" },
+      "xxl":  { "$value": "27px", "$type": "dimension" },
+      "field": { "$value": "16px", "$type": "dimension" }
+    },
+    "weight": {
+      "regular":  { "$value": 400, "$type": "fontWeight" },
+      "medium":   { "$value": 500, "$type": "fontWeight" },
+      "semibold": { "$value": 600, "$type": "fontWeight" },
+      "bold":     { "$value": 700, "$type": "fontWeight" },
+      "heavy":    { "$value": 800, "$type": "fontWeight" }
+    },
+    "family": {
+      "sans": {
+        "$value": ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "Segoe UI", "Roboto", "sans-serif"],
+        "$type": "fontFamily"
+      }
+    }
+  }
+}

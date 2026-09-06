@@ -1,0 +1,68 @@
+{
+  "theme": {
+    "light": {
+      "color": {
+        "ink":         { "$value": "{color.neutral.900}", "$type": "color" },
+        "body":        { "$value": "{color.neutral.550}", "$type": "color" },
+        "muted":       { "$value": "{color.neutral.500}", "$type": "color" },
+        "faint-line":  { "$value": "{color.neutral.200}", "$type": "color" },
+        "hairline":    { "$value": "{color.neutral.100}", "$type": "color" },
+        "bg":          { "$value": "{color.neutral.0}",   "$type": "color" },
+        "card":        { "$value": "{color.neutral.0}",   "$type": "color" },
+        "canvas":      { "$value": "{color.neutral.50}", "$type": "color" },
+        "app-bg":      { "$value": "{color.neutral.50}", "$type": "color" },
+        "accent":      { "$value": "{color.blue.500}",    "$type": "color" },
+        "accent-soft": { "$value": "{color.blue.50}",     "$type": "color" }
+      },
+      "shadow": { "$value": "0 1px 2px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.07)", "$type": "shadow" },
+      "priority": {
+        "high": { "label": { "$value": "high", "$type": "content" }, "fg": { "$value": "{color.red.600}",     "$type": "color" }, "dot": { "$value": "{color.red.500}",     "$type": "color" } },
+        "med":  { "label": { "$value": "med",  "$type": "content" }, "fg": { "$value": "{color.amber.700}",   "$type": "color" }, "dot": { "$value": "{color.amber.400}",   "$type": "color" } },
+        "low":  { "label": { "$value": "low",  "$type": "content" }, "fg": { "$value": "{color.neutral.500}", "$type": "color" }, "dot": { "$value": "{color.neutral.400}", "$type": "color" } }
+      },
+      "agent": {
+        "fg":   { "$value": "{color.violet.500}", "$type": "color" },
+        "soft": { "$value": "{color.violet.50}",  "$type": "color" }
+      },
+      "tag": {
+        "bg": { "$value": "{color.neutral.50}",  "$type": "color" },
+        "fg": { "$value": "{color.neutral.550}", "$type": "color" }
+      }
+    },
+    "dark": {
+      "color": {
+        "ink":         { "$value": "{color.neutral.75}",  "$type": "color" },
+        "body":        { "$value": "{color.neutral.300}", "$type": "color" },
+        "muted":       { "$value": "{color.neutral.450}", "$type": "color" },
+        "faint-line":  { "$value": "{color.neutral.700}", "$type": "color" },
+        "hairline":    { "$value": "{color.neutral.800}", "$type": "color" },
+        "bg":          { "$value": "{color.neutral.900}", "$type": "color" },
+        "card":        { "$value": "{color.neutral.900}", "$type": "color" },
+        "canvas":      { "$value": "{color.neutral.950}", "$type": "color" },
+        "app-bg":      { "$value": "{color.neutral.950}", "$type": "color" },
+        "accent":      { "$value": "{color.blue.400}",    "$type": "color" },
+        "accent-soft": { "$value": "{color.blue.900}",    "$type": "color" }
+      },
+      "shadow": { "$value": "0 1px 3px rgba(0,0,0,.5)", "$type": "shadow" },
+      "priority": {
+        "high": { "label": { "$value": "high", "$type": "content" }, "fg": { "$value": "{color.red.300}",     "$type": "color" }, "dot": { "$value": "{color.red.400}",     "$type": "color" } },
+        "med":  { "label": { "$value": "med",  "$type": "content" }, "fg": { "$value": "{color.amber.300}",   "$type": "color" }, "dot": { "$value": "{color.amber.400}",   "$type": "color" } },
+        "low":  { "label": { "$value": "low",  "$type": "content" }, "fg": { "$value": "{color.neutral.450}", "$type": "color" }, "dot": { "$value": "{color.neutral.600}", "$type": "color" } }
+      },
+      "agent": {
+        "fg":   { "$value": "{color.violet.300}", "$type": "color" },
+        "soft": { "$value": "{color.violet.900}", "$type": "color" }
+      },
+      "tag": {
+        "bg": { "$value": "{color.neutral.800}", "$type": "color" },
+        "fg": { "$value": "{color.neutral.300}", "$type": "color" }
+      }
+    }
+  },
+  "status": {
+    "inbox":    { "label": { "$value": "inbox",    "$type": "content" }, "dot": { "$value": "{color.neutral.400}", "$type": "color" } },
+    "progress": { "label": { "$value": "in progress", "$type": "content" }, "dot": { "$value": "{color.blue.500}",    "$type": "color" } },
+    "review":   { "label": { "$value": "review",      "$type": "content" }, "dot": { "$value": "{color.violet.500}",  "$type": "color" } },
+    "done":     { "label": { "$value": "done",        "$type": "content" }, "dot": { "$value": "{color.green.500}",   "$type": "color" } }
+  }
+}

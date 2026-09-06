@@ -1,0 +1,14 @@
+{
+  "glass": {
+    "subtle":  { "$value": "blur(6px)",                  "$type": "other" },
+    "card":    { "$value": "blur(20px)",                 "$type": "other" },
+    "raised":  { "$value": "blur(30px) saturate(160%)",  "$type": "other" },
+    "overlay": { "$value": "blur(40px) saturate(160%)",  "$type": "other" }
+  },
+  "effect": {
+    "shadow-card":    { "$value": "0 4px 12px -4px color-mix(in srgb, var(--accent) 35%, transparent)", "$type": "other" },
+    "shadow-overlay": { "$value": "0 10px 30px -10px rgba(0,0,0,0.6)",                                   "$type": "other" },
+    "glow-sm":        { "$value": "0 0 8px color-mix(in srgb, var(--accent) 40%, transparent)",          "$type": "other" },
+    "glow-lg":        { "$value": "0 0 14px color-mix(in srgb, var(--accent) 35%, transparent)",         "$type": "other" }
+  }
+}
