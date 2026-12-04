@@ -220,11 +220,11 @@ function Arrow({
         alignItems: "center",
         justifyContent: "center",
         // A raised neutral face like the secondary button; a disabled arrow
-        // is not liftable, so it keeps the highlight ring and loses the shadow.
+        // is flat and grey, like a disabled button.
         border: "none",
         borderRadius: R.sm,
-        background: !disabled && hover ? RAISED.fillHover : RAISED.fill,
-        boxShadow: disabled ? RAISED.inset : `${RAISED.inset}, ${RAISED.drop}`,
+        background: disabled ? C.track : hover ? RAISED.fillHover : RAISED.fill,
+        boxShadow: disabled ? undefined : `${RAISED.inset}, ${RAISED.drop}`,
         color: disabled ? C.muted : C.body,
         cursor: disabled ? "not-allowed" : "pointer",
         opacity: disabled ? 0.5 : 1,

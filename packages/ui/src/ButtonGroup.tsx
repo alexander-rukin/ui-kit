@@ -88,7 +88,7 @@ export function ButtonGroup({ children, items, value, onChange, fill = false, st
                 fontWeight: FW.semibold,
                 fontFamily: "inherit",
                 border: "none",
-                background: on ? RAISED.accentFill : hot ? RAISED.fillHover : RAISED.fill,
+                background: on ? RAISED.accentFill : it.disabled ? C.track : hot ? RAISED.fillHover : RAISED.fill,
                 boxShadow: on ? `${wash(hot ? 0.06 : 0)}, ${RAISED.accentInset}` : RAISED.inset,
                 color: on ? C.onAccent : it.disabled ? C.muted : C.body,
                 cursor: it.disabled ? "not-allowed" : "pointer",
