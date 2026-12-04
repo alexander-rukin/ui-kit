@@ -29,6 +29,8 @@ export type CheckboxProps = {
   style?: CSSProperties;
 };
 
+const BORDER = 1.5;
+
 export function Checkbox({
   checked = false,
   indeterminate = false,
@@ -38,7 +40,7 @@ export function Checkbox({
   id,
   style,
 }: CheckboxProps) {
-  const { C } = useTheme();
+  const { C, RAISED } = useTheme();
   const { hover, hoverProps } = useHover(disabled);
   const { focusVisible, focusProps } = useFocusVisible();
   const autoId = useId();
@@ -53,6 +55,8 @@ export function Checkbox({
 
   const filled = checked || isIndeterminate;
   const box: CSSProperties = {
+    position: "relative",
+    isolation: "isolate",
     width: 20,
     height: 20,
     flexShrink: 0,
@@ -63,8 +67,9 @@ export function Checkbox({
     // controlBorder, not hairline: an empty box drawn with hairline (1.15:1 on
     // a card) was not there at all, and a disabled one vanished completely.
     // Under the pointer an empty box darkens its border, a filled one dims.
-    border: `1.5px solid ${filled ? C.accentFill : hover ? C.muted : C.controlBorder}`,
-    background: filled ? C.accentFill : C.card,
+    border: `${BORDER}px solid ${filled ? "transparent" : hover ? C.muted : C.controlBorder}`,
+    // Filled: the fill is the layer inside, see below.
+    background: filled ? "transparent" : C.card,
     filter: filled && hover ? "brightness(0.92)" : undefined,
     // The native input is hidden: its keyboard focus shows on the box.
     ...(focusVisible ? focusRing(C) : null),
@@ -100,6 +105,22 @@ export function Checkbox({
       />
       <span style={firstLineBox(LABEL_LINE)}>
         <span style={box}>
+          {/* The accent fill with the button's light along its edge. A layer of
+              its own, under the tick: an inset shadow on the box would start
+              inside its border. */}
+          <span
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              inset: -BORDER,
+              zIndex: -1,
+              borderRadius: "inherit",
+              background: C.accentFill,
+              boxShadow: RAISED.accentInset,
+              opacity: filled ? 1 : 0,
+              transition: "opacity .2s",
+            }}
+          />
           {checked && (
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
               <path

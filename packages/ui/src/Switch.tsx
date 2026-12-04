@@ -84,8 +84,10 @@ export function Switch({
           // knob visible, and in the dark theme canvas is darker than a card,
           // so the switch read as a hole.
           background: checked ? C.accentFill : C.track,
+          // On: the same light along the edge as an accent button.
+          boxShadow: checked ? RAISED.accentInset : undefined,
           filter: hover ? `brightness(${dark && !checked ? 1.25 : 0.93})` : undefined,
-          transition: "background .2s, filter .15s",
+          transition: "background .2s, box-shadow .2s, filter .15s",
           // The native input is hidden: its keyboard focus shows on the track.
           ...(focusVisible ? focusRing(C) : null),
         }}
