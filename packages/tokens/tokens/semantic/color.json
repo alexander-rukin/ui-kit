@@ -635,9 +635,9 @@
      "$description": "Face of a tonal button: accentSoft, a touch deeper in light so the edge light shows on it. Added 04.12.2026."
     },
     "edge": {
-     "$value": "inset 1px 1px .5px rgba(150,185,255,.4), inset -1px -1px .5px rgba(150,185,255,.22)",
+     "$value": "inset 1px 1px .5px color-mix(in srgb, color-mix(in srgb, currentColor 65%, #fff) 40%, transparent), inset -1px -1px .5px color-mix(in srgb, color-mix(in srgb, currentColor 65%, #fff) 22%, transparent)",
      "$type": "shadow",
-     "$description": "The light along the edge for tinted controls that stay flat otherwise: tonal button, soft icon button, selected filter chip. Changed 04.12.2026."
+     "$description": "The light along the edge for tinted controls that stay flat otherwise: tonal button, soft icon button, selected filter chip. Takes the tone of the label: a fixed blue light read as grey on amber and red. Changed 04.12.2026."
     },
     "knob-fill": {
      "$value": "linear-gradient(180deg,#FFFFFF,#E9E9ED)",

@@ -10,13 +10,14 @@
  * role="status" (info/success) / role="alert" (warning/error). Colours from the
  * theme; radii/spacing from tokens.
  */
-import { useState } from "react";
+import { isValidElement, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { FS, FW, R, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
 import { toneColors, ToneIcon } from "./feedback";
 import { firstLineIcon } from "./styles";
 import type { FeedbackTone } from "./feedback";
+import { Button } from "./Button";
 import { Icon } from "./Icon";
 import { useKitT } from "./strings";
 
@@ -30,8 +31,17 @@ import { useKitT } from "./strings";
 const TEXT_LINE = { fontSize: FS.base, lineHeight: 22 / FS.base } as const;
 /** Vertical padding of the strip; the action box borrows it. */
 const PAD_Y = SP[3];
+/** Side padding of the strip. */
+const PAD_X = SP[5];
 /** Side of the close button. */
 const CLOSE = 26;
+/**
+ * Air to the right of the last control, the same as above and below it: with
+ * the full side padding a button sat 21px from the right edge and 6 from the
+ * top. A text link has no box of its own and keeps the side padding.
+ */
+const BUTTON_INSET = 6;
+const CLOSE_INSET = PAD_Y + (TEXT_LINE.fontSize * TEXT_LINE.lineHeight - CLOSE) / 2;
 
 export type BannerProps = {
   tone?: FeedbackTone;
@@ -68,7 +78,7 @@ export function Banner({ tone = "info", children, action, onClose, square, style
         // bottom border (which read like a stray drop-shadow).
         border: `1px solid ${tc.base}33`,
         borderRadius: square ? 0 : R.md,
-        padding: `${PAD_Y}px ${SP[5]}px`,
+        padding: `${PAD_Y}px ${PAD_X}px`,
         ...style,
       }}
     >
@@ -90,7 +100,7 @@ export function Banner({ tone = "info", children, action, onClose, square, style
             flexShrink: 0,
             fontSize: TEXT_LINE.fontSize,
             minHeight: `calc(${TEXT_LINE.lineHeight}em + ${2 * PAD_Y}px)`,
-            margin: `${-PAD_Y}px 0`,
+            margin: `${-PAD_Y}px ${!onClose && isValidElement(action) && action.type === Button ? BUTTON_INSET - PAD_X : 0}px ${-PAD_Y}px 0`,
           }}
         >
           {action}
@@ -113,6 +123,7 @@ export function Banner({ tone = "info", children, action, onClose, square, style
             // Taller than the line it is centred on: the excess is taken back,
             // or a closable banner is 4px taller than its neighbours.
             marginBottom: TEXT_LINE.fontSize * TEXT_LINE.lineHeight - CLOSE,
+            marginRight: CLOSE_INSET - PAD_X,
             padding: 0,
             border: "none",
             borderRadius: 999,
