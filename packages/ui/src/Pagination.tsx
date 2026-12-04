@@ -223,7 +223,7 @@ function Arrow({
         // is flat and grey, like a disabled button.
         border: "none",
         borderRadius: R.sm,
-        background: disabled ? C.track : hover ? RAISED.fillHover : RAISED.fill,
+        background: disabled ? C.disabledFill : hover ? RAISED.fillHover : RAISED.fill,
         boxShadow: disabled ? undefined : `${RAISED.inset}, ${RAISED.drop}`,
         color: disabled ? C.muted : C.body,
         cursor: disabled ? "not-allowed" : "pointer",

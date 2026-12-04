@@ -21,7 +21,7 @@ import { C, FS, FW, R, SP, FONT } from "@rukin/tokens";
 - **FONT**: sans='Google Sans Flex', 'Golos Text', -apple…
 - **MOTION**: duration={pop|fade|sheet|swipe}, easing={standard|ease}
 - **STATUS**: inbox={label|dot}, progress={label|dot}, review={label|dot}, done={label|dot}
-- **C** (colours) - only through `makeTheme(dark)`, not a separate export: ink, body, muted, faintLine, hairline, controlBorder, track, bg, card, canvas, hover, hoverSoft, hoverOverlay, appBg, accent, accentFill, focusRing, accentSoft, accentOnSoft, onAccent, shadow, shadowOverlay
+- **C** (colours) - only through `makeTheme(dark)`, not a separate export: ink, body, muted, faintLine, hairline, controlBorder, track, disabledFill, bg, card, canvas, hover, hoverSoft, hoverOverlay, appBg, accent, accentFill, focusRing, accentSoft, accentOnSoft, onAccent, shadow, shadowOverlay
 - **PRIO**: high, med, low (each: label, fg, dot)
 - `makeTheme(dark)` returns: C, AUTHORS, TAG_STYLE, PRIO, STATUS, SOLID, dark
 - **SOLID** (a fill + the text on it, 4.5:1 contrast in both themes): neutral, success, warning, error (each: bg, fg)

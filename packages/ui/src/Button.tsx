@@ -400,8 +400,8 @@ export function Button({
         ...interactive,
         // Half of the near-white raised face is the colour of the sheet behind
         // it: a disabled neutral button takes a darker flat grey instead.
-        ...(disabled && kind === "neutral" ? { background: C.track } : null),
-        ...(disabled ? { opacity: 0.5, cursor: "not-allowed" } : {}),
+        ...(disabled && kind === "neutral" ? { background: C.disabledFill } : null),
+        ...(disabled ? { opacity: kind === "neutral" ? 0.6 : 0.5, cursor: "not-allowed" } : {}),
         ...style,
         boxShadow: disabled && kind === "neutral" ? style?.boxShadow : boxShadow,
         color: solidFill ? (style?.color ?? base.color) : washText(style?.color ?? base.color, shade),

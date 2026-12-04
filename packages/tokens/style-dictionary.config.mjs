@@ -42,7 +42,7 @@ const flatten = (node, prefix = []) => {
 
 const CAMEL = {
   'faint-line': 'faintLine', 'app-bg': 'appBg', 'accent-soft': 'accentSoft', 'accent-on-soft': 'accentOnSoft', 'on-accent': 'onAccent',
-  'control-border': 'controlBorder', 'accent-fill': 'accentFill', 'hover-overlay': 'hoverOverlay', 'hover-soft': 'hoverSoft', 'focus-ring': 'focusRing',
+  'control-border': 'controlBorder', 'disabled-fill': 'disabledFill', 'accent-fill': 'accentFill', 'hover-overlay': 'hoverOverlay', 'hover-soft': 'hoverSoft', 'focus-ring': 'focusRing',
 };
 const camel = (k) => CAMEL[k] || k;
 
