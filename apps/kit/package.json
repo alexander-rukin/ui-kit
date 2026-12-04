@@ -3,11 +3,12 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Showcase for the UI kit - it renders the REAL @rukin/ui components on @rukin/tokens.",
+  "description": "Showcase of the UI kit: renders the real @rukin/ui components on @rukin/tokens.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "node scripts/check-i18n.mjs && tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
+    "i18n:check": "node scripts/check-i18n.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

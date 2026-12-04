@@ -1,49 +1,50 @@
 /**
- * useLongPressReorder - a long press lifts a list row, the finger drags it to a new
- * place, releasing commits the order. This is the native mobile way to reorder, so
- * the gesture lives in the kit rather than in a single app.
+ * useLongPressReorder - a long press lifts a list item, the finger drags it to a new
+ * place, releasing commits the order. The native mobile way (the owner, 17.08: "why
+ * not activate the drag on a long press?"), so the gesture lives in the kit and not
+ * in a single app.
  *
- * Three things a naive implementation gets wrong inside a bottom sheet:
+ * Three things that make a naive implementation fail inside a sheet:
  *
  * 1. touchmove is listened to NATIVELY and non-passively. A React handler cannot
- *    cancel scrolling (React attaches touchmove passively), and without cancelling
- *    the finger scrolls the content instead of dragging the row.
- * 2. stopPropagation on that same listener kills the "pull the sheet down" gesture:
- *    otherwise dragging a row would also close the sheet.
- * 3. Slots are measured ONCE, at activation. While the finger moves, the list
- *    re-renders in the new order, and a second measurement would follow it.
+ *    cancel scrolling (React attaches touchmove as passive), and without the cancel
+ *    the finger scrolls the content instead of dragging.
+ * 2. stopPropagation on the same listener suppresses the "pull the sheet down"
+ *    gesture: otherwise dragging an item would close the card as well.
+ * 3. The slots are measured ONCE at the moment of activation. While the finger
+ *    moves, the list re-renders in the new order, and a repeated measurement would
+ *    drift along with it.
  *
- * The active row moves under the finger by itself (the list is rebuilt on the fly),
- * so there is no absolutely positioned "lifted" copy here - less code and no way to
- * drift out of sync with the real layout.
+ * The active item settles under the finger by itself (the list is rebuilt on the
+ * fly), so there is no follow-the-finger lift with absolute positioning here - less
+ * code and no desync with the real layout.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, TouchEvent as ReactTouchEvent } from 'react';
 
 const LONG_PRESS_MS = 350;
 const MOVE_TOLERANCE = 8; // px before activation: more than this is a scroll, not a hold
-const CLICK_SUPPRESS_MS = 350; // after a drag, a tap on the row is ignored for this long
+const CLICK_SUPPRESS_MS = 350; // after a drag, a tap on a row is not a tap for this long
 
 export interface LongPressReorderOptions {
-  /** Ids in the order they are currently rendered. */
+  /** The order of ids as currently shown. */
   ids: number[];
-  /** Finger released and the order changed: the full new order + the row that moved. */
+  /** Finger released and the order changed: the full new order + what was moved. */
   onReorder: (ids: number[], movedId: number) => void;
   delayMs?: number;
-  /** Disable the gesture (for example in a single-item list). */
+  /** Disable the gesture (for example, in a list of one item). */
   enabled?: boolean;
 }
 
 export interface LongPressReorder {
   /**
-   * The list container: slots are measured from its children. This is a CALLBACK
-   * ref, not a RefObject - the list appears after the first render (while data is
-   * loading there is nothing), and an effect with an empty dependency array would
-   * attach the listener to null exactly once and never again. That made the gesture
-   * fail silently.
+   * The list container: the slots are measured by its children. It is a CALLBACK ref,
+   * not a RefObject - the list appears after the first render (it is absent while the
+   * task loads), and an effect with empty dependencies would attach the listener to
+   * null exactly once and never again. That is how the gesture silently did not work.
    */
   containerRef: (el: HTMLDivElement | null) => void;
-  /** Preview order while dragging; null means render the normal order. */
+  /** Preview of the order while dragging; null - show the normal order. */
   order: number[] | null;
   activeId: number | null;
   rowHandlers: (id: number) => {
@@ -71,7 +72,7 @@ export function useLongPressReorder({
   const active = useRef(false);
   const activeIdRef = useRef<number | null>(null);
   const orderRef = useRef<number[]>(ids);
-  const slots = useRef<number[]>([]); // slot midpoints as measured at activation
+  const slots = useRef<number[]>([]); // slot midpoints at the moment of activation
   const draggedAt = useRef(0);
   const idsRef = useRef<number[]>(ids);
   idsRef.current = ids;
@@ -99,9 +100,8 @@ export function useLongPressReorder({
     setOrder(null);
   }, [onReorder]);
 
-  // Native non-passive touchmove: the only way to cancel scrolling, and the place
-  // where the sheet-close gesture is suppressed (stopPropagation before React's
-  // delegate sees the event).
+  // A native non-passive touchmove: the only way to cancel scrolling, and the sheet's
+  // close gesture is suppressed here too (stopPropagation before React's delegate).
   useEffect(() => {
     const el = container;
     if (!el) return;
@@ -109,7 +109,7 @@ export function useLongPressReorder({
       const t = e.touches[0];
       if (!t) return;
       if (!active.current) {
-        // before activation: noticeable movement means a scroll, so cancel the hold
+        // before activation: a noticeable move means a scroll, the hold is cancelled
         if (Math.abs(t.clientY - startY.current) > MOVE_TOLERANCE) clearTimer();
         return;
       }
@@ -143,10 +143,10 @@ export function useLongPressReorder({
         timer.current = setTimeout(() => {
           const el = container;
           if (!el) return;
-          // slots = row midpoints in the current layout, measured once
-          // Array.from, not spread: an HTMLCollection is only iterable at runtime,
-          // and consumer tsconfigs may lack lib DOM.Iterable - spread broke tsc for
-          // everyone type-checking the kit together with their own code.
+          // slots = row midpoints in the current layout, taken once
+          // Array.from, not spread: HTMLCollection is iterable only at runtime, and
+          // the apps' tsconfig has no DOM.Iterable lib - spread broke tsc for everyone
+          // who typechecks the kit together with their own code.
           slots.current = Array.from(el.children).map((c) => {
             const r = (c as HTMLElement).getBoundingClientRect();
             return r.top + r.height / 2;
@@ -165,8 +165,8 @@ export function useLongPressReorder({
       },
       onTouchEnd: finish,
       onTouchCancel: finish,
-      // A release after a drag is not a tap: otherwise the row would also be
-      // toggled (checked off) by the same interaction.
+      // A release after a drag is not a tap: otherwise the step would also get marked
+      // as done.
       onClickCapture: (e: { preventDefault: () => void; stopPropagation: () => void }) => {
         if (Date.now() - draggedAt.current < CLICK_SUPPRESS_MS) {
           e.preventDefault();

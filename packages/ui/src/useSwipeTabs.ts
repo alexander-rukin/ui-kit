@@ -1,37 +1,38 @@
 /**
- * useSwipeTabs - a horizontal swipe switches filter chips, the way native tabs work.
+ * useSwipeTabs - a horizontal swipe switches filter chips, like native tabs.
  *
- * The gesture had already been written twice, in two different apps, with the same
- * thresholds, and a third copy was coming. So it lives in the kit: the app passes
- * the tabs and the current one, while the thresholds, the haptics and scrolling the
- * active chip into view are held by a single piece of code.
+ * The gesture had already been written twice in a row (a gallery app, then a recipes
+ * app) with the very same thresholds, and a third app would have become the third
+ * copy. So it is here, in the kit: the app hands over the list of tabs and the
+ * current one, while the thresholds, the haptics and scrolling the chip into view
+ * are kept by one piece of code.
  *
  * What matters and is easy to lose in a naive rewrite:
  *
- * 1. The handlers sit on the screen's ROOT container, not on the card list: the
- *    list is exactly as tall as its content, so below the last card (and, on an
- *    empty selection, everywhere) the gesture would have nowhere to land.
- * 2. The chip row is excluded from the gesture area - it scrolls sideways itself.
+ * 1. The handlers sit on the ROOT container of the screen, not on the card list:
+ *    the list is exactly as tall as its content, and below the last card (and on
+ *    an empty selection - anywhere at all) the gesture would have nowhere to land.
+ * 2. The chip row is excluded from the gesture zone - it scrolls sideways itself.
  * 3. A slow drag (>700 ms) is a scroll, not a swipe.
- * 4. At the ends of the tab list nothing happens: there is no wrap-around, or a
- *    swipe on the first tab would jump to the last one.
+ * 4. At the ends of the tab list we simply stay: there is no wrap-around, otherwise
+ *    a swipe right from the first tab throws you into the archive.
  */
 import { useRef } from 'react';
 import type { TouchEvent as ReactTouchEvent } from 'react';
 
 const MAX_MS = 700; // longer than this is a scroll, not a swipe
-const MIN_DX = 60; // px: a short movement is a tap or finger jitter
-const DX_OVER_DY = 1.5; // the horizontal component must clearly dominate the vertical one
+const MIN_DX = 60; // px: a short move is a tap or a finger tremor
+const DX_OVER_DY = 1.5; // the horizontal must clearly outweigh the vertical
 
 export interface SwipeTabsOptions<T> {
-  /** Tabs in the same order the chips are rendered. */
+  /** Tabs in the same order as the chips are drawn. */
   tabs: T[];
   /** The current tab. */
   active: T;
-  /** A swipe selected the neighbouring tab. */
+  /** A swipe picked the neighbouring tab. */
   onChange: (next: T) => void;
   /**
-   * Disable the gesture: an open sheet, a search field, any mode that claims
+   * Disable the gesture: an open sheet, search, any mode that takes the
    * horizontal movement for itself.
    */
   enabled?: boolean;
@@ -40,11 +41,11 @@ export interface SwipeTabsOptions<T> {
 }
 
 export interface SwipeTabs<T> {
-  /** Ref to the chip row: the gesture never starts inside it. */
+  /** Ref to the chip row: the gesture does not start from inside it. */
   rowRef: (el: HTMLElement | null) => void;
-  /** Ref for a tab chip: used to scroll that chip into view after a swipe. */
+  /** Ref for a tab's chip: through it the chip is scrolled into view after a swipe. */
   chipRef: (tab: T) => (el: HTMLElement | null) => void;
-  /** Spread onto the screen's root container. */
+  /** Spread onto the root container of the screen. */
   viewProps: {
     onTouchStart: (e: ReactTouchEvent<HTMLElement>) => void;
     onTouchEnd: (e: ReactTouchEvent<HTMLElement>) => void;

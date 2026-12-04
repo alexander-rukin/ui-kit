@@ -2,7 +2,7 @@
  * Chip - a selectable filter chip.
  *
  *   filter (default) - rectangular, accent border + accentSoft fill when active.
- *                      The filter chip of the kit.
+ *                      Verbatim from the FilterSheet Chip in the canon.
  *   tab              - pill that reads as a tab row: the active one is filled
  *                      solid with the accent, idle ones sit on the card colour.
  *                      This is the shape the gallery app uses for its category
@@ -14,10 +14,14 @@
  * flexShrink/nowrap keep chips at their own width inside such a row.
  */
 import { forwardRef } from "react";
+import type { ReactNode } from "react";
 import { FS, FW, R } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useHover } from "./useHover";
 
 export type ChipVariant = "filter" | "tab";
+
+const BORDER = 1.5;
 
 export type ChipProps = {
   label: string;
@@ -26,36 +30,57 @@ export type ChipProps = {
   variant?: ChipVariant;
   /** Dimmed counter after the label (tab variant reads best with it). */
   count?: number;
+  /** A small picture before the label (an item icon on a material filter). */
+  icon?: ReactNode;
 };
 
 export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
-  { label, active = false, onClick, variant = "filter", count },
+  { label, active = false, onClick, variant = "filter", count, icon },
   ref,
 ) {
-  const { C } = useTheme();
+  const { C, RAISED, dark } = useTheme();
+  const { hover, pressed, hoverProps } = useHover();
   const tab = variant === "tab";
+  // The selected tab is a raised accent face: gradient plus the highlight
+  // lines. No shadow under it - chips live in horizontal scrollers, and a
+  // scroller clips whatever hangs below its row. A gradient cannot sit under a
+  // border, so the selected tab drops it and takes its width as padding.
+  const lit = tab && active;
   return (
     <button
       ref={ref}
       onClick={onClick}
-      // Selection is visible to the eye through colour, but not to a machine: a
-      // gesture test needs to read the active tab, not compare border shades.
+      // A chip's selected state is visible to the eye by colour, but not to a machine:
+      // a gesture test has to read the active tab, not compare border shades.
       aria-pressed={active}
+      {...hoverProps}
       style={{
         flex: "0 0 auto",
         whiteSpace: "nowrap",
-        border: `1.5px solid ${active ? C.accent : C.hairline}`,
-        background: active ? (tab ? C.accent : C.accentSoft) : C.card,
-        color: active ? (tab ? "#fff" : C.accent) : tab ? C.body : C.ink,
+        // Idle: the control border. A hairline one (1.15:1) left the chip as bare
+        // text on a card. An active tab is a solid fill with text on it, so it
+        // takes accentFill, the accent that carries white text in both themes.
+        border: lit ? "none" : `${BORDER}px solid ${active ? C.accent : C.controlBorder}`,
+        // Idle: the theme's hover fill under the pointer. A selected chip
+        // keeps its own colour and answers with a filter.
+        background: lit ? RAISED.accentFill : active ? C.accentSoft : hover || pressed ? C.hover : C.card,
+        filter: active && (hover || pressed) ? `brightness(${dark && !lit ? 1.2 : pressed ? 0.9 : 0.95})` : undefined,
+        // A selected filter chip is a tint: the top line only.
+        boxShadow: lit ? RAISED.accentInset : active ? RAISED.edge : undefined,
+        color: active ? (tab ? C.onAccent : C.accentOnSoft) : tab ? C.body : C.ink,
         fontSize: FS.sm,
         fontWeight: FW.semibold,
-        padding: tab ? "7px 14px" : "9px 16px",
+        // A full pill's rounded end eats about r(1 - π/4) of the side padding
+        // (r ≈ 17 here, so ~3.6px): 18 reads as the 14 a square edge would give.
+        padding: lit ? `${7 + BORDER}px ${18 + BORDER}px` : tab ? "7px 18px" : "9px 16px",
         borderRadius: tab ? R.pill : R.sm,
         cursor: "pointer",
         transition: "all .2s",
         WebkitTapHighlightColor: "transparent",
+        ...(icon ? { display: "inline-flex", alignItems: "center", gap: 6 } : null),
       }}
     >
+      {icon}
       {label}
       {count !== undefined && (
         <span style={{ opacity: 0.6, fontWeight: FW.medium, marginLeft: 4 }}>{count}</span>

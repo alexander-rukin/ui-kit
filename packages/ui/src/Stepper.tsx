@@ -4,8 +4,9 @@
  * `steps` is an array of { label, description? }; `current` is the active index.
  * Each step is done (index < current), current (== current) or upcoming (>). A
  * done step shows a check glyph in a filled accent disc; current shows its
- * number in an accent-ringed disc; upcoming shows a muted number. A connector
- * line between markers is accent up to the current step, hairline after.
+ * number in an accent-ringed disc; upcoming shows a muted number in a ring of
+ * the `track` colour. A connector line between markers is accent up to the
+ * current step, `track` after - the same "not filled yet" colour as the ring.
  * Horizontal by default; `orientation="vertical"` stacks them.
  *
  * <ol> with aria-current on the active step. Colours from the theme; sizing from
@@ -30,7 +31,7 @@ export type StepperProps = {
 const DISC = 28;
 
 export function Stepper({ steps, current, orientation = "horizontal", style }: StepperProps) {
-  const { C } = useTheme();
+  const { C, RAISED } = useTheme();
   const vertical = orientation === "vertical";
 
   function disc(state: "done" | "current" | "upcoming") {
@@ -46,10 +47,20 @@ export function Stepper({ steps, current, orientation = "horizontal", style }: S
       fontWeight: FW.bold,
       boxSizing: "border-box",
     };
-    if (state === "done") return { ...base, background: C.accent, color: "#fff", border: `2px solid ${C.accent}` };
+    if (state === "done")
+      return { ...base, background: C.accentFill, color: C.onAccent, border: `2px solid ${C.accentFill}` };
+    // The step you are on is the lifted one: top line and a soft shadow.
     if (state === "current")
-      return { ...base, background: C.accentSoft, color: C.accent, border: `2px solid ${C.accent}` };
-    return { ...base, background: "transparent", color: C.muted, border: `2px solid ${C.hairline}` };
+      return {
+        ...base,
+        background: C.accentSoft,
+        color: C.accentOnSoft,
+        border: `2px solid ${C.accent}`,
+        boxShadow: `${RAISED.edge}, ${RAISED.drop}`,
+      };
+    // track, not hairline: the steps still ahead were drawn at 1.15:1 and the
+    // sequence looked like it ended at the current step.
+    return { ...base, background: "transparent", color: C.muted, border: `2px solid ${C.track}` };
   }
 
   return (
@@ -66,7 +77,7 @@ export function Stepper({ steps, current, orientation = "horizontal", style }: S
     >
       {steps.map((step, i) => {
         const state = i < current ? "done" : i === current ? "current" : "upcoming";
-        const lineColor = i < current ? C.accent : C.hairline;
+        const lineColor = i < current ? C.accentFill : C.track;
         const last = i === steps.length - 1;
 
         if (vertical) {
@@ -74,7 +85,7 @@ export function Stepper({ steps, current, orientation = "horizontal", style }: S
             <li key={i} aria-current={state === "current" ? "step" : undefined} style={{ display: "flex", gap: SP[3] }}>
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
                 <span style={disc(state)}>
-                  {state === "done" ? <Icon name="check" size={15} color="#fff" /> : i + 1}
+                  {state === "done" ? <Icon name="check" size={16} color={C.onAccent} /> : i + 1}
                 </span>
                 {!last && <span style={{ width: 2, flex: 1, minHeight: SP[5], background: lineColor, marginTop: 2 }} />}
               </div>
@@ -105,7 +116,7 @@ export function Stepper({ steps, current, orientation = "horizontal", style }: S
               style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", flexShrink: 0, maxWidth: 140 }}
             >
               <span style={disc(state)}>
-                {state === "done" ? <Icon name="check" size={15} color="#fff" /> : i + 1}
+                {state === "done" ? <Icon name="check" size={16} color={C.onAccent} /> : i + 1}
               </span>
               <div
                 style={{

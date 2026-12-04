@@ -14,27 +14,33 @@ import type { CSSProperties } from "react";
 import { STATUS } from "@rukin/tokens";
 import type { Theme } from "./theme";
 import { Icon } from "./Icon";
+import { readableOnTint } from "./color";
 import type { IconName } from "./Icon";
 
 export type FeedbackTone = "info" | "success" | "warning" | "error";
 
-export type ToneColors = { base: string; text: string; soft: string };
+/** `icon` is the tone moved toward ink until a glyph reads at 3:1 on `soft`. */
+export type ToneColors = { base: string; text: string; soft: string; icon: string };
 
 /** ~10% alpha tint appended to a 6-digit hex (#RRGGBB -> #RRGGBB1A). */
 const TINT = "1A";
+const TINT_ALPHA = 0x1a / 255;
 
 export function toneColors(t: Theme, tone: FeedbackTone): ToneColors {
   const { C, PRIO } = t;
+  // The raw tone on its own 10% tint is 1.9:1 for amber and 2.8:1 for green:
+  // under the 3:1 a meaningful glyph needs.
+  const glyph = (base: string) => readableOnTint(base, C.card ?? "", C.ink ?? "", TINT_ALPHA, 3);
   switch (tone) {
     case "success":
-      return { base: STATUS.done.dot, text: STATUS.done.dot, soft: STATUS.done.dot + TINT };
+      return { base: STATUS.done.dot, text: STATUS.done.dot, soft: STATUS.done.dot + TINT, icon: glyph(STATUS.done.dot) };
     case "warning":
-      return { base: PRIO.med.dot, text: PRIO.med.fg, soft: PRIO.med.dot + TINT };
+      return { base: PRIO.med.dot, text: PRIO.med.fg, soft: PRIO.med.dot + TINT, icon: glyph(PRIO.med.dot) };
     case "error":
-      return { base: PRIO.high.dot, text: PRIO.high.fg, soft: PRIO.high.dot + TINT };
+      return { base: PRIO.high.dot, text: PRIO.high.fg, soft: PRIO.high.dot + TINT, icon: glyph(PRIO.high.dot) };
     case "info":
     default:
-      return { base: C.accent ?? "", text: C.accent ?? "", soft: C.accentSoft ?? "" };
+      return { base: C.accent ?? "", text: C.accentOnSoft ?? "", soft: C.accentSoft ?? "", icon: C.accent ?? "" };
   }
 }
 

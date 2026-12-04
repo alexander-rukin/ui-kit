@@ -1,0 +1,364 @@
+{
+ "data": {
+  "$description": "Categorical data palette (dataviz skill reference hues minus red, which stays reserved for overspend/status). Validated 30.11 with validate_palette.js: light on #FFFFFF and dark on #1C1C1E, all adjacent checks PASS; light contrast WARN for orange/aqua/yellow/magenta -> always ship direct labels (the category list). Order = slot order, never cycled; a category keeps its hue across months. solid / solid-alt (30.11): deep shades that carry WHITE text in both themes (white >= 4.6:1 on solid, >= 6:1 on solid-alt); the lead category of a family takes solid, its members solid-alt (hue nudged off the lead, never towards red). Ring, bars and icon tiles all use them; validator 30.11: the 7 solids PASS every check in both themes; members trade the dark lightness band (green-alt, orange-alt) and the chroma floor (aqua-alt) for separation from their neighbours, labels and glyphs carry identity. Yellow solid is amber #B86E00 (white 3.99:1, the bold-text floor; olive read muddy, 30.11). Two ambers do not fit in one family, so one category left yellow for lilac (a solid-only slot, solid-alt mirrors it). Light theme (30.11: the deep set read dark on white): light-solid / light-solid-alt, the same hues lifted in OKLCH until white is ~3.15:1 (WCAG 3:1 covers glyphs and the bold ~17px bar labels as large text); each member keeps its lightness gap to its lead, so families stay as separable as in the dark set (pair-by-pair within ~2 dE). solid / solid-alt stay the dark-theme set. Light lilac moved to orchid #C17CBD: lifted lilac sat on lifted violet (dE 8.9). Light neutral is the existing neutral.light-solid.",
+  "series": {
+   "blue": {
+    "light": {
+     "$value": "#257DE0",
+     "$type": "color"
+    },
+    "dark": {
+     "$value": "#338CED",
+     "$type": "color"
+    },
+    "light-tint": {
+     "$value": "#87B8EE",
+     "$type": "color"
+    },
+    "dark-tint": {
+     "$value": "#81B8F4",
+     "$type": "color"
+    },
+    "light-soft": {
+     "$value": "#E0EDFB",
+     "$type": "color"
+    },
+    "dark-soft": {
+     "$value": "#21354C",
+     "$type": "color"
+    },
+    "solid": {
+     "$value": "#1E74D5",
+     "$type": "color"
+    },
+    "solid-alt": {
+     "$value": "#1B5FB0",
+     "$type": "color"
+    },
+    "light-solid": {
+     "$value": "#4092F6",
+     "$type": "color"
+    },
+    "light-solid-alt": {
+     "$value": "#3A7CD0",
+     "$type": "color"
+    }
+   },
+   "orange": {
+    "light": {
+     "$value": "#F47230",
+     "$type": "color"
+    },
+    "dark": {
+     "$value": "#E76624",
+     "$type": "color"
+    },
+    "light-tint": {
+     "$value": "#F9B18D",
+     "$type": "color"
+    },
+    "dark-tint": {
+     "$value": "#F0A077",
+     "$type": "color"
+    },
+    "light-soft": {
+     "$value": "#FDEBE2",
+     "$type": "color"
+    },
+    "dark-soft": {
+     "$value": "#492C1F",
+     "$type": "color"
+    },
+    "solid": {
+     "$value": "#CA4B0B",
+     "$type": "color"
+    },
+    "solid-alt": {
+     "$value": "#7F4507",
+     "$type": "color"
+    },
+    "light-solid": {
+     "$value": "#EB6935",
+     "$type": "color"
+    },
+    "light-solid-alt": {
+     "$value": "#9C602B",
+     "$type": "color"
+    }
+   },
+   "aqua": {
+    "light": {
+     "$value": "#00B894",
+     "$type": "color"
+    },
+    "dark": {
+     "$value": "#00A888",
+     "$type": "color"
+    },
+    "light-tint": {
+     "$value": "#73D8C4",
+     "$type": "color"
+    },
+    "dark-tint": {
+     "$value": "#61C9B5",
+     "$type": "color"
+    },
+    "light-soft": {
+     "$value": "#DBF5F0",
+     "$type": "color"
+    },
+    "dark-soft": {
+     "$value": "#163B35",
+     "$type": "color"
+    },
+    "solid": {
+     "$value": "#008269",
+     "$type": "color"
+    },
+    "solid-alt": {
+     "$value": "#006C78",
+     "$type": "color"
+    },
+    "light-solid": {
+     "$value": "#38A187",
+     "$type": "color"
+    },
+    "light-solid-alt": {
+     "$value": "#338A97",
+     "$type": "color"
+    }
+   },
+   "yellow": {
+    "light": {
+     "$value": "#F2A600",
+     "$type": "color"
+    },
+    "dark": {
+     "$value": "#D28E05",
+     "$type": "color"
+    },
+    "light-tint": {
+     "$value": "#F8CE73",
+     "$type": "color"
+    },
+    "dark-tint": {
+     "$value": "#E3B964",
+     "$type": "color"
+    },
+    "light-soft": {
+     "$value": "#FDF3DB",
+     "$type": "color"
+    },
+    "dark-soft": {
+     "$value": "#443519",
+     "$type": "color"
+    },
+    "solid": {
+     "$value": "#B86E00",
+     "$type": "color"
+    },
+    "solid-alt": {
+     "$value": "#9B6B00",
+     "$type": "color"
+    },
+    "light-solid": {
+     "$value": "#CB8025",
+     "$type": "color"
+    },
+    "light-solid-alt": {
+     "$value": "#CB8025",
+     "$type": "color"
+    }
+   },
+   "magenta": {
+    "light": {
+     "$value": "#EE7FAC",
+     "$type": "color"
+    },
+    "dark": {
+     "$value": "#E24D8B",
+     "$type": "color"
+    },
+    "light-tint": {
+     "$value": "#F6B9D1",
+     "$type": "color"
+    },
+    "dark-tint": {
+     "$value": "#ED91B7",
+     "$type": "color"
+    },
+    "light-soft": {
+     "$value": "#FDEDF3",
+     "$type": "color"
+    },
+    "dark-soft": {
+     "$value": "#482736",
+     "$type": "color"
+    },
+    "solid": {
+     "$value": "#DF1E6C",
+     "$type": "color"
+    },
+    "solid-alt": {
+     "$value": "#B4188B",
+     "$type": "color"
+    },
+    "light-solid": {
+     "$value": "#FF4B87",
+     "$type": "color"
+    },
+    "light-solid-alt": {
+     "$value": "#D43FA8",
+     "$type": "color"
+    }
+   },
+   "green": {
+    "light": {
+     "$value": "#008A17",
+     "$type": "color"
+    },
+    "dark": {
+     "$value": "#0AAC23",
+     "$type": "color"
+    },
+    "light-tint": {
+     "$value": "#73BF7F",
+     "$type": "color"
+    },
+    "dark-tint": {
+     "$value": "#67CC77",
+     "$type": "color"
+    },
+    "light-soft": {
+     "$value": "#DBEFDF",
+     "$type": "color"
+    },
+    "dark-soft": {
+     "$value": "#183C1F",
+     "$type": "color"
+    },
+    "solid": {
+     "$value": "#008717",
+     "$type": "color"
+    },
+    "solid-alt": {
+     "$value": "#006139",
+     "$type": "color"
+    },
+    "light-solid": {
+     "$value": "#36A53B",
+     "$type": "color"
+    },
+    "light-solid-alt": {
+     "$value": "#2C7D53",
+     "$type": "color"
+    }
+   },
+   "violet": {
+    "light": {
+     "$value": "#6A4CE2",
+     "$type": "color"
+    },
+    "dark": {
+     "$value": "#9887EF",
+     "$type": "color"
+    },
+    "light-tint": {
+     "$value": "#AD9DEF",
+     "$type": "color"
+    },
+    "dark-tint": {
+     "$value": "#BFB5F5",
+     "$type": "color"
+    },
+    "light-soft": {
+     "$value": "#EAE6FB",
+     "$type": "color"
+    },
+    "dark-soft": {
+     "$value": "#37344C",
+     "$type": "color"
+    },
+    "solid": {
+     "$value": "#6A4CE2",
+     "$type": "color"
+    },
+    "solid-alt": {
+     "$value": "#8D29DC",
+     "$type": "color"
+    },
+    "light-solid": {
+     "$value": "#8E7FFF",
+     "$type": "color"
+    },
+    "light-solid-alt": {
+     "$value": "#B165FE",
+     "$type": "color"
+    }
+   },
+   "lilac": {
+    "solid": {
+     "$value": "#9264AD",
+     "$type": "color"
+    },
+    "solid-alt": {
+     "$value": "#9264AD",
+     "$type": "color"
+    },
+    "light-solid": {
+     "$value": "#C17CBD",
+     "$type": "color"
+    },
+    "light-solid-alt": {
+     "$value": "#C17CBD",
+     "$type": "color"
+    }
+   }
+  },
+  "neutral": {
+   "light": {
+    "$value": "#B4B4BC",
+    "$type": "color"
+   },
+   "dark": {
+    "$value": "#5A5A60",
+    "$type": "color"
+   },
+   "light-soft": {
+    "$value": "#EFEFF2",
+    "$type": "color"
+   },
+   "dark-soft": {
+    "$value": "#2A2A2C",
+    "$type": "color"
+   },
+   "light-solid": {
+    "$value": "#8A8A92",
+    "$type": "color"
+   },
+   "dark-solid": {
+    "$value": "#6A6A70",
+    "$type": "color"
+   },
+   "solid": {
+    "$value": "#6A6A70",
+    "$type": "color"
+   }
+  },
+  "on-solid": {
+   "$value": "#FFFFFF",
+   "$type": "color",
+   "$description": "glyph on a solid category tile or badge"
+  },
+  "logo-plate": {
+   "$value": "#FFFFFF",
+   "$type": "color",
+   "$description": "plate behind a merchant logo (logos are drawn for white)"
+  },
+  "on-tint": {
+   "$value": "#1C1C1E",
+   "$type": "color",
+   "$description": "text on a light-tint or dark-tint fill, in both themes (>= 7:1 on every tint, checked 30.11)"
+  }
+ }
+}

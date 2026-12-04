@@ -18,13 +18,19 @@
  */
 import { useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent } from "react";
-import { FS, FW, R, SP } from "@rukin/tokens";
+import { FS, FW, R, SP, SIZE } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { glassSurface } from "./glass";
+import { useHover } from "./useHover";
+import { FIELD_PAD_X, fieldBorder } from "./styles";
 import { Icon } from "./Icon";
+import { useFloatingClamp } from "./useFloatingClamp";
+import type { FieldAria } from "./FormField";
+import { useKitT } from "./strings";
 
 export type SelectOption = { value: string; label: string };
 
-type SelectBaseProps = {
+type SelectBaseProps = FieldAria & {
   options: SelectOption[];
   placeholder?: string;
   disabled?: boolean;
@@ -49,13 +55,20 @@ type MultiSelectProps = SelectBaseProps & {
 export type SelectProps = SingleSelectProps | MultiSelectProps;
 
 export function Select(props: SelectProps) {
-  const { options, placeholder = "Select…", disabled, width, id, style } = props;
+  const t = useKitT();
+  const { options, disabled, width, id, style } = props;
+  const placeholder = props.placeholder ?? t("selectPlaceholder");
   const multiple = props.multiple === true;
-  const { C } = useTheme();
+  const invalid = Boolean(props["aria-invalid"]);
+  const theme = useTheme();
+  const { C, PRIO } = theme;
   const autoId = useId();
   const listId = `${id ?? autoId}-list`;
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  // No room under the field: the list opens above it; it never leaves the window.
+  const listRef = useRef<HTMLUListElement>(null);
+  const up = useFloatingClamp(listRef, open, { flip: true });
   const [highlight, setHighlight] = useState(0);
   const [allHover, setAllHover] = useState(false);
 
@@ -141,8 +154,12 @@ export function Select(props: SelectProps) {
     }
   };
 
-  const hasValue = selectedValues.length > 0;
+  // By the options that matched, not by the raw value: `value=""` (the usual
+  // "nothing chosen yet" state) is a value but selects nothing, and the trigger
+  // came out empty instead of showing the placeholder.
+  const hasValue = selectedOptions.length > 0;
 
+  const { hover, hoverProps } = useHover(disabled);
   const trigger: CSSProperties = {
     width: width ?? "100%",
     boxSizing: "border-box",
@@ -150,17 +167,20 @@ export function Select(props: SelectProps) {
     alignItems: "center",
     justifyContent: "space-between",
     gap: SP[2],
-    border: `1.5px solid ${open ? C.accent : C.hairline}`,
+    // Same order as Input: disabled < default < focus; error (from a wrapping
+    // FormField) wins over all of them.
+    border: `1.5px solid ${fieldBorder(C, { invalid, focused: open, disabled, hover }, PRIO.high.dot)}`,
     borderRadius: R.md,
-    padding: "10px 14px",
-    minHeight: 46,
-    fontSize: FS.base,
+    padding: `10px ${FIELD_PAD_X}px`,
+    minHeight: SIZE.field,
+    // The field size: a value reads the same in a Select and in an Input.
+    fontSize: FS.field,
     fontWeight: FW.medium,
     fontFamily: "inherit",
     background: disabled ? C.canvas : C.card,
     color: hasValue ? (disabled ? C.muted : C.ink) : C.muted,
     cursor: disabled ? "not-allowed" : "pointer",
-    boxShadow: open ? `0 0 0 3px ${C.accentSoft}` : "none",
+    boxShadow: open && !invalid ? `0 0 0 3px ${C.accentSoft}` : "none",
     transition: "border-color .2s, box-shadow .2s",
   };
 
@@ -171,7 +191,7 @@ export function Select(props: SelectProps) {
     padding: "2px 8px",
     borderRadius: R.pill,
     background: C.accentSoft,
-    color: C.accent,
+    color: C.accentOnSoft,
     fontSize: FS.xs,
     fontWeight: FW.semibold,
     maxWidth: 140,
@@ -186,8 +206,8 @@ export function Select(props: SelectProps) {
     alignItems: "center",
     padding: "3px 11px",
     borderRadius: R.pill,
-    background: C.accent,
-    color: "#fff",
+    background: C.accentFill,
+    color: C.onAccent,
     fontSize: FS.xs,
     fontWeight: FW.semibold,
     whiteSpace: "nowrap",
@@ -199,8 +219,10 @@ export function Select(props: SelectProps) {
     alignItems: "center",
     padding: "3px 8px",
     borderRadius: R.pill,
-    background: C.canvas,
-    color: C.muted,
+    // hover, not canvas: canvas on the white trigger is 1.08:1. Body text,
+    // because muted on the hover fill is under 4.5:1.
+    background: C.hover,
+    color: C.body,
     fontSize: FS.xs,
     fontWeight: FW.semibold,
     whiteSpace: "nowrap",
@@ -213,7 +235,7 @@ export function Select(props: SelectProps) {
     if (multiple) {
       // Every option selected -> collapse to a single "All (N)" summary chip.
       if (allSelected) {
-        return <span style={allChip}>All ({options.length})</span>;
+        return <span style={allChip}>{t("allCount", { n: options.length })}</span>;
       }
       // Otherwise: up to MAX_TAGS removable tags, then a "+K" overflow chip.
       const shown = selectedOptions.slice(0, MAX_TAGS);
@@ -227,7 +249,7 @@ export function Select(props: SelectProps) {
               </span>
               <span
                 role="button"
-                aria-label={`Remove ${o.label}`}
+                aria-label={t("remove", { name: o.label })}
                 onPointerDown={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
@@ -241,12 +263,17 @@ export function Select(props: SelectProps) {
                   alignItems: "center",
                   justifyContent: "center",
                   flexShrink: 0,
-                  marginRight: -2,
+                  // The Tag rule: the ink of the × ends as far from the chip's
+                  // edge as the text starts from the other one (8px). The
+                  // glyph is 6px in this 12px box, so the box goes 3px out.
+                  // (Tag itself cannot stand here: its × is a <button>, and
+                  // this chip lives inside the trigger button.)
+                  marginRight: -3,
                   cursor: "pointer",
                   borderRadius: R.pill,
                 }}
               >
-                <Icon name="x" size={13} color={C.accent} strokeWidth={2.4} />
+                <Icon name="x" size={12} color={C.accentOnSoft} strokeWidth={2} />
               </span>
             </span>
           ))}
@@ -265,12 +292,21 @@ export function Select(props: SelectProps) {
     <div ref={rootRef} style={{ position: "relative", width: width ?? "100%", ...style }}>
       <button
         type="button"
+        id={id}
+        // A select-only combobox (ARIA 1.2), not a plain button: the button
+        // role does not support aria-required, and the browser dropped it
+        // from the accessibility tree. The role also exposes the chosen value.
+        role="combobox"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
+        aria-invalid={invalid || undefined}
+        aria-describedby={props["aria-describedby"]}
+        aria-required={props["aria-required"]}
         disabled={disabled}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={onKeyDown}
+        {...hoverProps}
         style={trigger}
       >
         {renderTriggerLabel()}
@@ -288,22 +324,22 @@ export function Select(props: SelectProps) {
 
       {open && (
         <ul
+          ref={listRef}
           id={listId}
           role="listbox"
           aria-multiselectable={multiple || undefined}
           style={{
             position: "absolute",
             top: "calc(100% + 6px)",
+            ...(up ? { top: "auto", bottom: "calc(100% + 6px)" } : null),
             left: 0,
             right: 0,
             zIndex: 20,
             margin: 0,
             padding: SP[1],
             listStyle: "none",
-            background: C.card,
-            border: `1px solid ${C.hairline}`,
+            ...glassSurface(theme),
             borderRadius: R.md,
-            boxShadow: "0 8px 24px rgba(0,0,0,.16)",
             maxHeight: 260,
             overflowY: "auto",
           }}
@@ -327,7 +363,7 @@ export function Select(props: SelectProps) {
                 fontSize: FS.base,
                 fontWeight: FW.semibold,
                 color: C.ink,
-                background: allHover ? C.canvas : "transparent",
+                background: allHover ? theme.GLASS.hover : "transparent",
                 cursor: "pointer",
               }}
             >
@@ -341,18 +377,18 @@ export function Select(props: SelectProps) {
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  border: `1.5px solid ${allSelected || someSelected ? C.accent : C.hairline}`,
-                  background: allSelected || someSelected ? C.accent : C.card,
-                  color: "#fff",
+                  border: `1.5px solid ${allSelected || someSelected ? C.accentFill : C.controlBorder}`,
+                  background: allSelected || someSelected ? C.accentFill : C.card,
+                  color: C.onAccent,
                 }}
               >
                 {allSelected ? (
-                  <Icon name="check" size={13} color="#fff" strokeWidth={2.4} />
+                  <Icon name="check" size={13} color={C.onAccent} strokeWidth={2.4} />
                 ) : someSelected ? (
-                  <Icon name="minus" size={13} color="#fff" strokeWidth={2.4} />
+                  <Icon name="minus" size={13} color={C.onAccent} strokeWidth={2.4} />
                 ) : null}
               </span>
-              <span style={{ flex: 1 }}>Select all</span>
+              <span style={{ flex: 1 }}>{t("selectAll")}</span>
             </li>
           )}
           {options.map((o, i) => {
@@ -373,8 +409,11 @@ export function Select(props: SelectProps) {
                   borderRadius: R.sm,
                   fontSize: FS.base,
                   fontWeight: isSel ? FW.semibold : FW.medium,
-                  color: isSel ? C.accent : C.ink,
-                  background: isHi ? C.canvas : "transparent",
+                  // The label stays ink: the highlighted row sits on the hover fill,
+                  // where accent-coloured text falls below 4.5:1. Selection is shown
+                  // by the weight and the check mark.
+                  color: C.ink,
+                  background: isHi ? theme.GLASS.hover : "transparent",
                   cursor: "pointer",
                 }}
               >
@@ -389,12 +428,12 @@ export function Select(props: SelectProps) {
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      border: `1.5px solid ${isSel ? C.accent : C.hairline}`,
-                      background: isSel ? C.accent : C.card,
-                      color: "#fff",
+                      border: `1.5px solid ${isSel ? C.accentFill : C.controlBorder}`,
+                      background: isSel ? C.accentFill : C.card,
+                      color: C.onAccent,
                     }}
                   >
-                    {isSel && <Icon name="check" size={13} color="#fff" strokeWidth={2.4} />}
+                    {isSel && <Icon name="check" size={13} color={C.onAccent} strokeWidth={2.4} />}
                   </span>
                 )}
                 <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>

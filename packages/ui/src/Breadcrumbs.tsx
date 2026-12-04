@@ -12,9 +12,11 @@
  */
 import { Fragment, useState } from "react";
 import type { CSSProperties } from "react";
-import { FS, FW, SP } from "@rukin/tokens";
+import { FS, FW, R, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useHover } from "./useHover";
 import { Icon } from "./Icon";
+import { useKitT } from "./strings";
 
 export type Crumb = {
   label: string;
@@ -39,7 +41,7 @@ function CrumbLink({ item, current }: { item: Crumb; current: boolean }) {
   const common: CSSProperties = {
     fontSize: FS.sm,
     fontWeight: current ? FW.semibold : FW.medium,
-    color: current ? C.ink : hover ? C.accent : C.muted,
+    color: current ? C.ink : hover ? C.accentOnSoft : C.muted,
     whiteSpace: "nowrap",
   };
 
@@ -77,7 +79,9 @@ function CrumbLink({ item, current }: { item: Crumb; current: boolean }) {
 }
 
 export function Breadcrumbs({ items, maxItems = 0, tailCount = 1, style }: BreadcrumbsProps) {
+  const t = useKitT();
   const { C } = useTheme();
+  const more = useHover();
   const [expanded, setExpanded] = useState(false);
 
   const collapse = maxItems > 0 && items.length > maxItems && !expanded && items.length > tailCount + 1;
@@ -101,7 +105,7 @@ export function Breadcrumbs({ items, maxItems = 0, tailCount = 1, style }: Bread
   );
 
   return (
-    <nav aria-label="Breadcrumbs" style={style}>
+    <nav aria-label={t("breadcrumbs")} style={style}>
       <ol
         style={{
           display: "flex",
@@ -119,14 +123,17 @@ export function Breadcrumbs({ items, maxItems = 0, tailCount = 1, style }: Bread
               {n.kind === "ellipsis" ? (
                 <button
                   type="button"
-                  aria-label="Show hidden items"
+                  aria-label={t("showHidden")}
                   onClick={() => setExpanded(true)}
+                  {...more.hoverProps}
                   style={{
                     border: "none",
-                    background: "none",
+                    borderRadius: R.sm,
+                    background: more.hover ? C.hover : "none",
                     padding: `0 ${SP[1]}px`,
                     cursor: "pointer",
-                    color: C.muted,
+                    color: more.hover ? C.ink : C.muted,
+                    transition: "background .12s, color .12s",
                     fontFamily: "inherit",
                     display: "inline-flex",
                   }}

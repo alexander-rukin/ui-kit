@@ -3,7 +3,7 @@
  *
  * One component, one visual language: every glyph is drawn on a 24x24 grid,
  * stroked with currentColor, round line caps/joins, ~1.8 stroke - matching the
- * iconography of the kit. Pick a glyph by `name`; `size` (px), `color` and
+ * hub-tile / gym iconography. Pick a glyph by `name`; `size` (px), `color` and
  * `strokeWidth` are the only knobs. Colour defaults to currentColor so an icon
  * inherits the text colour of whatever it sits in (buttons, links, tone chips).
  *
@@ -87,7 +87,26 @@ export type IconName =
   | "send"
   | "save"
   | "chevrons-left"
-  | "chevrons-right";
+  | "chevrons-right"
+  | "paperclip"
+  | "camera"
+  | "book"
+  | "cart"
+  | "coffee"
+  | "utensils"
+  | "bus"
+  | "gift"
+  | "shirt"
+  | "phone"
+  | "film"
+  | "plane"
+  | "paw"
+  | "shield"
+  | "smile"
+  | "pill"
+  | "receipt"
+  | "bar-chart"
+  | "pie-chart";
 
 export type IconProps = {
   name: IconName;
@@ -107,6 +126,18 @@ const dot = (cx: number, cy: number) => (
   <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={1.6} fill="currentColor" stroke="none" />
 );
 
+/**
+ * Glyphs that go by two names. One drawing each, so an alias cannot drift
+ * apart from its original: `close` is `x`, `pencil` is `edit`.
+ */
+const X_GLYPH = <path d="M6 6 L18 18 M18 6 L6 18" />;
+const EDIT_GLYPH = (
+  <>
+    <path d="M14.6 5.4 L18.6 9.4 L9 19 H5 V15 Z" />
+    <path d="M13 7 L17 11" />
+  </>
+);
+
 const PATHS: Record<IconName, ReactNode> = {
   check: <path d="M5 12.5 L10 17.5 L19 6.5" />,
   "check-circle": (
@@ -115,8 +146,8 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M8 12.2 L11 15 L16 8.6" />
     </>
   ),
-  x: <path d="M6 6 L18 18 M18 6 L6 18" />,
-  close: <path d="M6 6 L18 18 M18 6 L6 18" />,
+  x: X_GLYPH,
+  close: X_GLYPH,
   plus: <path d="M12 5 V19 M5 12 H19" />,
   minus: <path d="M5 12 H19" />,
   "chevron-up": <path d="M6 15 L12 9 L18 15" />,
@@ -167,18 +198,8 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M10 10.5 V16.5 M14 10.5 V16.5" />
     </>
   ),
-  edit: (
-    <>
-      <path d="M14.6 5.4 L18.6 9.4 L9 19 H5 V15 Z" />
-      <path d="M13 7 L17 11" />
-    </>
-  ),
-  pencil: (
-    <>
-      <path d="M14.6 5.4 L18.6 9.4 L9 19 H5 V15 Z" />
-      <path d="M13 7 L17 11" />
-    </>
-  ),
+  edit: EDIT_GLYPH,
+  pencil: EDIT_GLYPH,
   menu: <path d="M4 7 H20 M4 12 H20 M4 17 H20" />,
   "more-horizontal": (
     <>
@@ -218,7 +239,7 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
     </>
   ),
-  filter: <path d="M4 5 H20 L14 12.5 V18.5 L10 20.5 V12.5 Z" />,
+  filter: <path d="M4 4.25 H20 L14 11.75 V19.75 H10 V11.75 Z" />,
   star: <path d="M12 3.5 L14.6 9.2 L20.8 9.9 L16.2 14.1 L17.5 20.3 L12 17.1 L6.5 20.3 L7.8 14.1 L3.2 9.9 L9.4 9.2 Z" />,
   heart: (
     <path d="M12 20 C12 20 3.5 14.4 3.5 8.8 C3.5 6.1 5.6 4 8.2 4 C9.9 4 11.3 4.9 12 6.2 C12.7 4.9 14.1 4 15.8 4 C18.4 4 20.5 6.1 20.5 8.8 C20.5 14.4 12 20 12 20 Z" />
@@ -275,10 +296,11 @@ const PATHS: Record<IconName, ReactNode> = {
     <>
       <rect x="3" y="4" width="18" height="16" rx="2.5" />
       <circle cx="8.5" cy="9" r="1.6" />
-      <path d="M21 15 L16 10 L5.5 20.5" />
+      {/* the slope ends on the frame's bottom edge (y 20): it used to end at 20.5 and poke out */}
+      <path d="M21 15 L16 10 L6 20" />
     </>
   ),
-  // theme toggle - the sun and moon glyphs.
+  // theme toggle - matches the hub's /theme.js sun/moon glyphs.
   sun: (
     <>
       <circle cx="12" cy="12" r="4.5" />
@@ -332,10 +354,12 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M12 3 C14.6 5.6 15.6 9 15.6 12 C15.6 15 14.6 18.4 12 21 C9.4 18.4 8.4 15 8.4 12 C8.4 9 9.4 5.6 12 3 Z" />
     </>
   ),
+  // A circle centred on the 24-box, open at the top right where the arrow ends
+  // (the old arc sat 1px high and its corner read as a crooked hook).
   refresh: (
     <>
-      <path d="M20.5 11 A8.5 8.5 0 1 0 19 15.6" />
-      <path d="M20.5 5.5 V11 H15" />
+      <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+      <path d="M21 3v5h-5" />
     </>
   ),
   "log-out": (
@@ -358,12 +382,11 @@ const PATHS: Record<IconName, ReactNode> = {
     </>
   ),
   zap: <path d="M13 3 L5 13 H11 L10 21 L19 10 H12 Z" />,
-  // Workout glyphs: the training app used to tell workout types apart by COLOUR
-  // from its own palette. The palette is gone, the distinction is still needed, so
-  // the icons live in the kit rather than in one app - a shared set is where they
-  // belong.
-  // Dumbbell: the plates are rectangles, not pairs of strokes. As strokes the glyph
-  // collapsed into a hairline at 16px and the workout type was unreadable.
+  // Workout glyphs: a workout app told workout types apart by COLOUR from its own
+  // palette. The colour went away with the palette, the cue is still needed - so
+  // the icons go into the kit, not the app: the shared set is where they belong.
+  // Dumbbell: the plates are rectangles, not pairs of strokes. Drawn as strokes, the
+  // glyph collapsed into a hairline at 16px and the workout type could not be told.
   dumbbell: (
     <>
       <path d="M2.5 10 V14" />
@@ -443,6 +466,112 @@ const PATHS: Record<IconName, ReactNode> = {
   ),
   "chevrons-left": <path d="M13 6 L7 12 L13 18 M18 6 L12 12 L18 18" />,
   "chevrons-right": <path d="M11 6 L17 12 L11 18 M6 6 L12 12 L6 18" />,
+  paperclip: (
+    <path d="M21.4 11.1 L12.25 20.24 A6 6 0 0 1 3.76 11.75 L12.33 3.18 A4 4 0 1 1 18 8.84 L9.41 17.41 A2 2 0 0 1 6.58 14.58 L15.07 6.1" />
+  ),
+  camera: (
+    <>
+      <path d="M4 8.5 A2 2 0 0 1 6 6.5 H8 L9.5 4.5 H14.5 L16 6.5 H18 A2 2 0 0 1 20 8.5 V17.5 A2 2 0 0 1 18 19.5 H6 A2 2 0 0 1 4 17.5 Z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </>
+  ),
+  // open book: two pages meeting at the spine
+  book: <path d="M12 6.5 C10 5 7 4.5 3.5 5 V18.5 C7 18 10 18.5 12 20 C14 18.5 17 18 20.5 18.5 V5 C17 4.5 14 5 12 6.5 Z M12 6.5 V20" />,
+  // ── spending categories (finance app, 30.11) ──
+  // shopping cart: basket on a handle, two wheels
+  cart: (
+    <>
+      <path d="M3 4 H5.5 L7.6 15 H18 L20 7.5 H6.3" />
+      <circle cx="9" cy="19" r="1.4" />
+      <circle cx="17" cy="19" r="1.4" />
+    </>
+  ),
+  // cup with a handle and a wisp of steam
+  coffee: (
+    <>
+      <path d="M5 10 H16 V15 A4 4 0 0 1 12 19 H9 A4 4 0 0 1 5 15 Z" />
+      <path d="M16 11 H17.5 A2.5 2.5 0 0 1 17.5 16 H16" />
+      <path d="M9 3.5 V6.5 M12.5 3.5 V6.5" />
+    </>
+  ),
+  // fork and knife
+  utensils: (
+    <>
+      <path d="M7 3 V21 M4.5 3 V8 A2.5 2.5 0 0 0 9.5 8 V3" />
+      <path d="M17 21 V3 C14.8 4.5 14 7.5 14 11 H17" />
+    </>
+  ),
+  bus: (
+    <>
+      <rect x="5" y="3.5" width="14" height="14" rx="2.5" />
+      <path d="M5 11 H19 M8.5 14.5 H9 M15 14.5 H15.5 M7.5 17.5 V20 M16.5 17.5 V20" />
+    </>
+  ),
+  gift: (
+    <>
+      <rect x="4" y="8.5" width="16" height="4" rx="1" />
+      <path d="M5.5 12.5 V20 H18.5 V12.5 M12 8.5 V20" />
+      <path d="M12 8.5 C10.5 4.5 6.5 4.5 7.5 7.5 C8 8.5 12 8.5 12 8.5 C12 8.5 16 8.5 16.5 7.5 C17.5 4.5 13.5 4.5 12 8.5" />
+    </>
+  ),
+  // t-shirt
+  shirt: <path d="M9 4 L4 6.5 L5.5 11 L7.5 10.2 V20 H16.5 V10.2 L18.5 11 L20 6.5 L15 4 C14.5 5.5 13.4 6.3 12 6.3 C10.6 6.3 9.5 5.5 9 4 Z" />,
+  phone: (
+    <>
+      <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+      <path d="M11 18.5 H13" />
+    </>
+  ),
+  // film frame with sprocket marks
+  film: (
+    <>
+      <rect x="3.5" y="4" width="17" height="16" rx="2" />
+      <path d="M7.5 4 V20 M16.5 4 V20 M3.5 12 H20.5 M3.5 8 H7.5 M3.5 16 H7.5 M16.5 8 H20.5 M16.5 16 H20.5" />
+    </>
+  ),
+  plane: (
+    <path d="M10.5 13.5 L4 11 L5 9.5 L12 10.5 L16.5 5.5 C17.5 4.5 19.5 4.5 19.5 4.5 C19.5 4.5 19.5 6.5 18.5 7.5 L13.5 12 L14.5 19 L13 20 L10.5 13.5 Z M7 16 L5 15.5 M8.5 17 L8 19" />
+  ),
+  // paw: four toes and a pad
+  paw: (
+    <>
+      <circle cx="7" cy="10" r="1.6" />
+      <circle cx="10.3" cy="6.5" r="1.6" />
+      <circle cx="13.7" cy="6.5" r="1.6" />
+      <circle cx="17" cy="10" r="1.6" />
+      <path d="M12 12 C9.5 12 7.5 15 7.5 17 C7.5 18.6 8.8 19.5 10.2 19.2 C11.4 18.9 12.6 18.9 13.8 19.2 C15.2 19.5 16.5 18.6 16.5 17 C16.5 15 14.5 12 12 12 Z" />
+    </>
+  ),
+  shield: <path d="M12 3 L19 6 V11.5 C19 15.8 16 19.2 12 20.8 C8 19.2 5 15.8 5 11.5 V6 Z" />,
+  smile: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M8.5 14 C9.5 15.6 14.5 15.6 15.5 14 M9.3 9.8 H9.4 M14.6 9.8 H14.7" />
+    </>
+  ),
+  // capsule pill, split in the middle
+  pill: (
+    <>
+      <path d="M10.6 4.6 A4.6 4.6 0 0 1 17.1 11.1 L11.1 17.1 A4.6 4.6 0 0 1 4.6 10.6 Z" />
+      <path d="M7.6 7.6 L14.1 14.1" />
+    </>
+  ),
+  // receipt with a zigzag tear-off edge
+  receipt: (
+    <>
+      <path d="M6 3 H18 V21 L16 19.5 L14 21 L12 19.5 L10 21 L8 19.5 L6 21 Z" />
+      <path d="M9 8 H15 M9 11.5 H15 M9 15 H13" />
+    </>
+  ),
+  // horizontal bars, longest on top (a ranked list of shares)
+  "bar-chart": <path d="M4 6 H19 M4 12 H14 M4 18 H9" strokeWidth={3} />,
+  // ring with one slice taken out
+  "pie-chart": (
+    <>
+      <path d="M12 3.5 A8.5 8.5 0 1 0 20.5 12 H12 Z" />
+      <path d="M15 3.9 A8.5 8.5 0 0 1 20.1 9 H15 Z" />
+    </>
+  ),
 };
 
 export function Icon({ name, size = 20, color = "currentColor", strokeWidth = 1.8, title, style }: IconProps) {

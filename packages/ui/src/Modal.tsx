@@ -18,9 +18,11 @@ import { useEffect, useId, useRef } from "react";
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import { FS, FW, R, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { GlassLayer } from "./glass";
 import { keyframes, ANIM } from "./styles";
 import { Button } from "./Button";
 import { Icon } from "./Icon";
+import { useKitT } from "./strings";
 
 export type ModalProps = {
   open: boolean;
@@ -50,6 +52,7 @@ export function Modal({
   closeOnEsc = true,
   width = 440,
 }: ModalProps) {
+  const t = useKitT();
   const { C } = useTheme();
   const cardRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -118,31 +121,36 @@ export function Modal({
       onKeyDown={onKeyDown}
     >
       <style>{keyframes}</style>
-      <div
-        ref={cardRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={title ? titleId : undefined}
-        tabIndex={-1}
-        onClick={(e) => e.stopPropagation()}
-        style={card(C, width)}
-      >
-        <div style={header(C)}>
-          {title ? (
-            <h2 id={titleId} style={{ fontSize: FS.lg, fontWeight: FW.heavy, color: C.ink, margin: 0 }}>
-              {title}
-            </h2>
-          ) : (
-            <span />
-          )}
-          <button type="button" aria-label="Close" onClick={onClose} style={closeBtn(C)}>
-            <Icon name="x" size={16} />
-          </button>
+      <div style={frame(width)}>
+        <GlassLayer kind="sheet" />
+        <div
+          ref={cardRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={title ? titleId : undefined}
+          tabIndex={-1}
+          onClick={(e) => e.stopPropagation()}
+          style={card}
+        >
+          <div style={header(C)}>
+            {title ? (
+              // An even line (24) beside the 30px close button: an odd one put the
+              // title half a pixel off the button's centre.
+              <h2 id={titleId} style={{ fontSize: FS.lg, lineHeight: "24px", fontWeight: FW.bold, color: C.ink, margin: 0 }}>
+                {title}
+              </h2>
+            ) : (
+              <span />
+            )}
+            <button type="button" aria-label={t("close")} onClick={onClose} style={closeBtn(C)}>
+              <Icon name="x" size={16} />
+            </button>
+          </div>
+          <div style={{ padding: `${SP[4]}px ${SP[5]}px`, fontSize: FS.base, color: C.body, lineHeight: 1.55 }}>
+            {children}
+          </div>
+          {footer && <div style={footerRow(C)}>{footer}</div>}
         </div>
-        <div style={{ padding: `${SP[4]}px ${SP[5]}px`, fontSize: FS.base, color: C.body, lineHeight: 1.55 }}>
-          {children}
-        </div>
-        {footer && <div style={footerRow(C)}>{footer}</div>}
       </div>
     </div>
   );
@@ -166,10 +174,13 @@ export function ConfirmDialog({
   onConfirm,
   title,
   message,
-  confirmLabel = "Confirm",
-  cancelLabel = "Cancel",
+  confirmLabel: confirmLabelProp,
+  cancelLabel: cancelLabelProp,
   danger = false,
 }: ConfirmDialogProps) {
+  const t = useKitT();
+  const confirmLabel = confirmLabelProp ?? t("confirm");
+  const cancelLabel = cancelLabelProp ?? t("cancel");
   const { PRIO } = useTheme();
   return (
     <Modal
@@ -213,17 +224,24 @@ const overlay: CSSProperties = {
   animation: ANIM.fadeIn,
 };
 
-const card = (C: Record<string, string>, width: number): CSSProperties => ({
+// The frame carries the glass, the card inside it scrolls: an absolute layer in
+// the scrolling box would leave with the content.
+const frame = (width: number): CSSProperties => ({
+  position: "relative",
+  zIndex: 0,
   width: "100%",
   maxWidth: width,
-  maxHeight: "calc(100vh - 40px)",
-  overflowY: "auto",
-  background: C.card,
   borderRadius: R.lg,
   boxShadow: "0 24px 64px rgba(0,0,0,.32)",
   animation: ANIM.popIn,
-  outline: "none",
 });
+
+const card: CSSProperties = {
+  maxHeight: "calc(100vh - 40px)",
+  overflowY: "auto",
+  borderRadius: R.lg,
+  outline: "none",
+};
 
 const header = (C: Record<string, string>): CSSProperties => ({
   display: "flex",
@@ -244,7 +262,8 @@ const closeBtn = (C: Record<string, string>): CSSProperties => ({
   borderRadius: 999,
   cursor: "pointer",
   color: C.muted,
-  background: C.canvas,
+  // hover, not canvas: 1.08:1 on the dialog, and darker than it in the dark theme.
+  background: C.hover,
 });
 
 const footerRow = (C: Record<string, string>): CSSProperties => ({

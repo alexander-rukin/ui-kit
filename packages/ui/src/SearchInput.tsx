@@ -10,11 +10,16 @@
  */
 import { useId, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent } from "react";
-import { FS, FW, R, SP } from "@rukin/tokens";
+import { FS, FW, R, SP, SIZE } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useHover } from "./useHover";
+import { FIELD_PAD_X, fieldBorder } from "./styles";
 import { Icon } from "./Icon";
+import type { FieldAria } from "./FormField";
+import "./search.css";
+import { useKitT } from "./strings";
 
-export type SearchInputProps = {
+export type SearchInputProps = FieldAria & {
   value?: string;
   onChange?: (value: string) => void;
   /** Fired on Enter or magnifier tap with the current value. */
@@ -32,19 +37,30 @@ export function SearchInput({
   onChange,
   onSearch,
   onClear,
-  placeholder = "Search…",
+  placeholder: placeholderProp,
   disabled,
   id,
   style,
+  "aria-invalid": ariaInvalid,
+  "aria-describedby": ariaDescribedBy,
+  "aria-required": ariaRequired,
 }: SearchInputProps) {
-  const { C } = useTheme();
+  const t = useKitT();
+  const placeholder = placeholderProp ?? t("searchPlaceholder");
+  const { C, PRIO } = useTheme();
   const [focused, setFocused] = useState(false);
   const autoId = useId();
   const inputId = id ?? autoId;
   const ref = useRef<HTMLInputElement>(null);
 
-  const borderColor = disabled ? `${C.muted}55` : focused ? C.accent : C.hairline;
-  const ring = focused && !disabled ? `0 0 0 3px ${C.accentSoft}` : "none";
+  // Same order as Input: disabled < default < focus; error (from a wrapping
+  // FormField) wins over all of them.
+  const invalid = Boolean(ariaInvalid);
+  const { hover, hoverProps } = useHover(disabled);
+  const borderColor = fieldBorder(C, { invalid, focused, disabled, hover }, PRIO.high.dot);
+  // Same as Input: the error state keeps a focus ring, in the error colour.
+  const ring =
+    focused && !disabled ? `0 0 0 3px ${invalid ? `${PRIO.high.dot}33` : C.accentSoft}` : "none";
 
   const clear = () => {
     onChange?.("");
@@ -64,6 +80,7 @@ export function SearchInput({
 
   return (
     <div
+      {...hoverProps}
       style={{
         display: "inline-flex",
         alignItems: "center",
@@ -72,7 +89,8 @@ export function SearchInput({
         boxSizing: "border-box",
         border: `1.5px solid ${borderColor}`,
         borderRadius: R.md,
-        padding: "0 12px",
+        padding: `0 ${FIELD_PAD_X}px`,
+        minHeight: SIZE.field,
         background: disabled ? C.canvas : C.card,
         boxShadow: ring,
         cursor: disabled ? "not-allowed" : "text",
@@ -82,7 +100,7 @@ export function SearchInput({
     >
       <button
         type="button"
-        aria-label="Search"
+        aria-label={t("search")}
         disabled={disabled}
         onClick={() => !disabled && onSearch?.(value)}
         style={{
@@ -106,6 +124,9 @@ export function SearchInput({
         value={value}
         placeholder={placeholder}
         disabled={disabled}
+        aria-invalid={invalid || undefined}
+        aria-describedby={ariaDescribedBy}
+        aria-required={ariaRequired}
         onChange={(e) => onChange?.(e.target.value)}
         onKeyDown={onKeyDown}
         onFocus={() => setFocused(true)}
@@ -121,14 +142,17 @@ export function SearchInput({
           fontWeight: FW.medium,
           fontFamily: "inherit",
           color: disabled ? C.muted : C.ink,
-          // hide the native WebKit search clear button - we render our own ×
+          // explicit caret: left on auto, iOS paints it with the webview tint Telegram sets for
+          // its own theme, so a light app in a dark Telegram got a white caret (the owner, 23.09)
+          caretColor: C.accent,
+          // the native clear button is hidden in search.css - we render our own ×
           WebkitAppearance: "none",
         }}
       />
       {value && !disabled && (
         <button
           type="button"
-          aria-label="Clear"
+          aria-label={t("clear")}
           onClick={clear}
           style={{
             display: "inline-flex",
@@ -141,11 +165,14 @@ export function SearchInput({
             borderRadius: 999,
             cursor: "pointer",
             color: C.muted,
-            background: C.canvas,
+            // hover, not canvas: 1.08:1 on the white field, and darker than
+            // the field in the dark theme.
+            background: C.hover,
             flexShrink: 0,
           }}
         >
-          <Icon name="x" size={13} strokeWidth={2} />
+          {/* 14 in a 22 box: both even, so the glyph is not snapped off centre. */}
+          <Icon name="x" size={14} strokeWidth={2} />
         </button>
       )}
     </div>

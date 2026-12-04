@@ -1,10 +1,11 @@
 /**
  * usePullToClose - the bottom-sheet "pull it down to close" gesture, in one place.
  *
- * It lived only inside DetailSheet, so sheets built on the plain Sheet had no
- * gesture at all: some sheets could be swiped down to close and others could not.
- * Two components carrying one interaction is a fork; the gesture belongs to the
- * kit, not to a component.
+ * It lived only inside DetailSheet, so the sheets built on the plain Sheet (a tasks
+ * app, a workout app) had no gesture at all and the owner caught it (15.08): "cards
+ * do not close with a swipe down - is that so everywhere or only in one app?". Two
+ * components carrying one interaction is a fork; the gesture belongs to the kit, not
+ * to a component.
  *
  * Difference from the old inline version: "am I at the top?" is answered by the
  * element that actually scrolls under the finger, not by the sheet element. In
@@ -18,7 +19,7 @@
 import { useRef } from 'react';
 import type { PointerEvent, RefObject, TouchEvent } from 'react';
 
-const CLOSE_THRESHOLD = 90; // px pulled down past which a release closes the sheet
+const CLOSE_THRESHOLD = 90; // px pulled down past which release closes (gallery canon)
 const EDGE_ZONE = 24; // px from the left edge that count as an edge swipe start
 const BACK_THRESHOLD = 80; // px dragged right past which release goes back
 const H_BIAS = 1.4; // horizontal must beat vertical by this much to be a back swipe
@@ -98,8 +99,8 @@ export function usePullToClose({ onClose, onEdgeBack }: PullToCloseOptions): Pul
     if (!el || startY.current === null || startX.current === null) return;
     const dy = e.touches[0]!.clientY - startY.current;
     const dx = e.touches[0]!.clientX - startX.current;
-    // edge "back": the gesture must be clearly horizontal and to the right,
-    // otherwise it is an ordinary scroll and must be left alone
+    // "back" from the left edge: the gesture must be clearly horizontal and rightward,
+    // otherwise it is ordinary scrolling and must be left alone
     if (edgeCandidate.current && !dragging.current && dx > 0 && dx > Math.abs(dy) * H_BIAS) {
       edgeDragging.current = true;
       el.style.transform = `translateX(${dx}px)`;
@@ -143,12 +144,11 @@ export function usePullToClose({ onClose, onEdgeBack }: PullToCloseOptions): Pul
     atTop.current = atScrollTop(e.target, el);
     dragging.current = false;
     el.style.transition = 'none';
-    // CAPTURE ONLY IN onPointerMove, once the drag has actually started. Capturing
-    // on pointerdown retargets compatibility mouse events to the sheet itself, so
-    // click never reached the buttons inside it: with a mouse (desktop browser,
-    // Telegram Desktop) neither the menu nor the step checkboxes worked. The touch
-    // path never hit this, so on a phone everything "worked" and the regression
-    // lived on unnoticed.
+    // CAPTURE ONLY IN onPointerMove, once the pull has really started. Capture on
+    // pointerdown retargeted the compatibility mouse events to the sheet itself too, so
+    // click never reached the buttons inside the card: with a mouse (the desktop web app,
+    // Telegram Desktop) neither the menu nor the step checkboxes worked. The touch path
+    // never saw this, so on the phone everything "worked" and the regression went unnoticed.
   };
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {

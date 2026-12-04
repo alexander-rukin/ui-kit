@@ -1,20 +1,28 @@
 /**
- * Tile - a launcher tile for an app hub: icon + name + description, with an
- * optional soon state (dimmed + badge) and a favourite star. It renders as an
- * anchor when `href` is set, otherwise as a div with an optional onClick.
+ * Tile - a launcher tile for the host app: icon + name + description, with an
+ * optional soon state (muted content + badge) and a favourite star. Renders as
+ * an anchor when `href` is set (host app navigation), otherwise a div with optional
+ * onClick.
  *
- * There used to be a green "live" dot in the top-right corner. It was dropped:
- * with every app live it sat on every tile and carried no information - there is
- * no yellow or red counterpart, and an app that is down simply has no tile. The
- * corner now belongs to the favourite star.
+ * The soon state mutes the CONTENT (icon, name) and keeps the surface as it
+ * is. It used to fade the whole tile with opacity: the white surface went
+ * translucent, the border dissolved and the tile melted into the page.
  *
- * All values flow from @rukin/tokens. The star is the kit's shared FavStar, so a
- * favourite looks identical here and in a card grid.
+ * There used to be a green "live" dot in the top-right corner. It was dropped
+ * (the owner, 27.07): with every app live it sat on every tile and carried no
+ * information - there is no yellow/red counterpart, an app that is down simply
+ * has no tile. The corner now belongs to the favourite star.
+ *
+ * Visuals match the launcher tiles of the host app; all values flow from
+ * @rukin/tokens. The star itself is the shared FavStar of the kit, so a
+ * favourite looks identical here and in the card showcases.
  */
 import type { CSSProperties, ReactNode } from "react";
 import { FS, FW, R, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useHover } from "./useHover";
 import { FavStar } from "./FavStar";
+import { useKitT } from "./strings";
 
 export type TileState = "soon" | "default";
 
@@ -23,10 +31,10 @@ export type TileProps = {
   icon: ReactNode;
   name: string;
   desc?: string;
-  /** When set, the tile renders as an <a>. */
+  /** When set, the tile renders as an <a> for hub navigation. */
   href?: string;
   onClick?: () => void;
-  /** soon = dimmed + badge, default = plain. */
+  /** soon = muted content + badge, default = plain. */
   state?: TileState;
   /** Badge text for the soon state. */
   soonLabel?: string;
@@ -42,12 +50,17 @@ export function Tile({
   href,
   onClick,
   state = "default",
-  soonLabel = "soon",
+  soonLabel: soonLabelProp,
   starred = false,
   style,
 }: TileProps) {
+  const t = useKitT();
+  const soonLabel = soonLabelProp ?? t("soon");
   const { C } = useTheme();
   const soon = state === "soon";
+  // A tile that leads somewhere lifts under the pointer, like a clickable card.
+  const clickable = Boolean(href || onClick) && !soon;
+  const { hover, hoverProps } = useHover(!clickable);
 
   const shell: CSSProperties = {
     display: "flex",
@@ -58,13 +71,16 @@ export function Tile({
     padding: SP[4],
     borderRadius: R.md,
     background: C.card,
-    border: `1px solid ${C.dark ? C.hairline : C.faintLine}`,
-    boxShadow: soon ? "none" : C.shadow,
+    // faintLine in both themes. A `C.dark ? hairline : faintLine` branch stood
+    // here, but `C.dark` does not exist, so faintLine is what both themes have
+    // always shown - and it is the visible one.
+    border: `1px solid ${hover ? C.controlBorder : C.faintLine}`,
+    boxShadow: soon ? "none" : hover ? C.shadowOverlay : C.shadow,
+    transition: "box-shadow .15s, border-color .15s",
     textDecoration: "none",
-    color: C.ink,
+    color: soon ? C.muted : C.ink,
     position: "relative",
     overflow: "hidden",
-    opacity: soon ? 0.6 : 1,
     cursor: href || onClick ? "pointer" : "default",
     WebkitTapHighlightColor: "transparent",
     ...style,
@@ -96,16 +112,20 @@ export function Tile({
             fontWeight: FW.semibold,
             textTransform: "uppercase",
             letterSpacing: "0.04em",
-            color: C.muted,
-            background: C.canvas,
-            padding: "3px 7px",
+            // body on hover, not muted on canvas: canvas is darker than the tile
+            // in the dark theme, and muted on the hover fill is under 4.5:1.
+            color: C.body,
+            background: C.hover,
+            padding: `${SP[1]}px ${SP[2]}px`,
             borderRadius: R.pill,
           }}
         >
           {soonLabel}
         </span>
       )}
-      <div style={{ width: 46, height: 46 }}>{icon}</div>
+      <div style={{ width: 46, height: 46, ...(soon ? { opacity: 0.45, filter: "grayscale(1)" } : null) }}>
+        {icon}
+      </div>
       <div>
         <div style={{ fontSize: FS.base, fontWeight: FW.semibold, letterSpacing: "-0.01em" }}>
           {name}
@@ -116,8 +136,8 @@ export function Tile({
               fontSize: FS.xs,
               color: C.muted,
               marginTop: 2,
-              // single line: a long desc must not change the tile height and
-              // break the rhythm of the grid.
+              // one line: a long desc must not break the tile height or
+              // make the row spacing in the grid uneven (noticed by the owner).
               whiteSpace: "nowrap",
               overflow: "hidden",
               textOverflow: "ellipsis",
@@ -132,13 +152,13 @@ export function Tile({
 
   if (href) {
     return (
-      <a href={href} style={shell}>
+      <a href={href} style={shell} {...hoverProps}>
         {body}
       </a>
     );
   }
   return (
-    <div onClick={onClick} style={shell}>
+    <div onClick={onClick} style={shell} {...hoverProps}>
       {body}
     </div>
   );

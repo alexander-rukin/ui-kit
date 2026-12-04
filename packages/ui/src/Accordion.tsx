@@ -16,7 +16,12 @@ import { useId, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { FS, FW, R, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useHoverIndex } from "./useHover";
+import { firstLineBox } from "./styles";
 import { Icon } from "./Icon";
+
+/** Line height of a header title; the chevron is centred on its first line. */
+const TITLE_LINE = 1.35;
 
 export type AccordionItem = {
   id: string;
@@ -46,6 +51,7 @@ export function Accordion({
   style,
 }: AccordionProps) {
   const { C } = useTheme();
+  const { hovered, hoverItem } = useHoverIndex();
   const baseId = useId();
   const [internal, setInternal] = useState<string[]>(defaultOpenIds);
   const controlled = openIds !== undefined;
@@ -66,7 +72,9 @@ export function Accordion({
   return (
     <div
       style={{
-        border: `1px solid ${C.hairline}`,
+        // faintLine for the outline (hairline is left to the dividers inside):
+        // at 1.15:1 the block had no edge on a card.
+        border: `1px solid ${C.faintLine}`,
         borderRadius: R.md,
         background: C.card,
         overflow: "hidden",
@@ -90,17 +98,22 @@ export function Accordion({
                 aria-controls={pId}
                 disabled={it.disabled}
                 onClick={() => !it.disabled && toggle(it.id)}
+                {...hoverItem(i)}
                 style={{
                   display: "flex",
-                  alignItems: "center",
+                  // The chevron sits on the FIRST line of a title that wraps:
+                  // it gets a box one text line tall and centres inside it.
+                  alignItems: "flex-start",
                   justifyContent: "space-between",
                   gap: SP[3],
                   width: "100%",
                   textAlign: "left",
                   border: "none",
-                  background: "transparent",
+                  background: hovered === i && !it.disabled ? C.hoverSoft : "transparent",
+                  transition: "background .12s",
                   padding: `${SP[4]}px ${SP[4]}px`,
                   fontSize: FS.base,
+                  lineHeight: TITLE_LINE,
                   fontWeight: FW.semibold,
                   fontFamily: "inherit",
                   color: it.disabled ? C.muted : C.ink,
@@ -109,15 +122,17 @@ export function Accordion({
                 }}
               >
                 <span style={{ minWidth: 0 }}>{it.title}</span>
-                <Icon
-                  name="chevron-down"
-                  size={18}
-                  color={C.muted}
-                  style={{
-                    transform: isOpen ? "rotate(180deg)" : "none",
-                    transition: "transform .22s ease",
-                  }}
-                />
+                <span style={firstLineBox(TITLE_LINE)}>
+                  <Icon
+                    name="chevron-down"
+                    size={18}
+                    color={C.muted}
+                    style={{
+                      transform: isOpen ? "rotate(180deg)" : "none",
+                      transition: "transform .22s ease",
+                    }}
+                  />
+                </span>
               </button>
             </h3>
             <div

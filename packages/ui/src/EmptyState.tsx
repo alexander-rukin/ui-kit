@@ -44,8 +44,10 @@ export function EmptyState({ title, description, icon, action, style }: EmptySta
           width: 64,
           height: 64,
           borderRadius: R.pill,
-          background: C.canvas,
-          border: `1px solid ${C.hairline}`,
+          // a card-coloured disc with the visible line: on canvas it was canvas-on-canvas
+          // with a hairline, and read as a smudge (the owner, 23.09)
+          background: C.card,
+          border: `1px solid ${C.faintLine}`,
           display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",

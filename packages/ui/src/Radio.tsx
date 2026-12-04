@@ -4,13 +4,16 @@
  * Real <input type="radio"> elements (visually hidden) drive a custom ring +
  * dot, so native keyboard/arrow navigation and screenreader semantics are
  * preserved. Radio is a single option; RadioGroup wraps a set that shares one
- * `name` and reports the selected value. Colours from the theme, sizes/radii
- * from tokens; works in both themes.
+ * `name` and reports the selected value. The ring sits on the FIRST line of the
+ * label, however many lines the label wraps to. Colours from the theme,
+ * sizes/radii from tokens; works in both themes.
  */
 import { useId } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { FS, FW, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useFocusVisible, useHover } from "./useHover";
+import { LABEL_LINE, firstLineBox, focusRing } from "./styles";
 
 export type RadioProps = {
   checked?: boolean;
@@ -35,6 +38,8 @@ export function Radio({
   style,
 }: RadioProps) {
   const { C } = useTheme();
+  const { hover, hoverProps } = useHover(disabled);
+  const { focusVisible, focusProps } = useFocusVisible();
   const autoId = useId();
   const inputId = id ?? autoId;
 
@@ -46,18 +51,24 @@ export function Radio({
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    border: `1.5px solid ${checked ? C.accent : C.hairline}`,
+    // controlBorder, not hairline: see Checkbox.
+    border: `1.5px solid ${checked ? C.accent : hover ? C.muted : C.controlBorder}`,
     background: C.card,
+    // The native input is hidden: its keyboard focus shows on the ring.
+    ...(focusVisible ? focusRing(C) : null),
     transition: "all .2s",
   };
 
   return (
     <label
       htmlFor={inputId}
+      {...hoverProps}
       style={{
         display: "inline-flex",
-        alignItems: "center",
+        alignItems: "flex-start",
         gap: SP[2],
+        fontSize: FS.base,
+        lineHeight: LABEL_LINE,
         cursor: disabled ? "not-allowed" : "pointer",
         opacity: disabled ? 0.55 : 1,
         WebkitTapHighlightColor: "transparent",
@@ -72,25 +83,24 @@ export function Radio({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange?.(e.target.checked)}
+        {...focusProps}
         style={{ position: "absolute", opacity: 0, width: 0, height: 0 }}
       />
-      <span style={ring}>
-        {checked && (
-          <span
-            style={{
-              width: 10,
-              height: 10,
-              borderRadius: 999,
-              background: C.accent,
-            }}
-          />
-        )}
-      </span>
-      {label != null && (
-        <span style={{ fontSize: FS.base, fontWeight: FW.medium, color: C.ink }}>
-          {label}
+      <span style={firstLineBox(LABEL_LINE)}>
+        <span style={ring}>
+          {checked && (
+            <span
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: 999,
+                background: C.accent,
+              }}
+            />
+          )}
         </span>
-      )}
+      </span>
+      {label != null && <span style={{ fontWeight: FW.medium, color: C.ink }}>{label}</span>}
     </label>
   );
 }
@@ -141,6 +151,10 @@ export function RadioGroup({
         <legend
           style={{
             padding: 0,
+            // A legend takes no part in the fieldset's flex `gap`, so without a
+            // margin of its own it sat 4px above the first option while the
+            // options were 12px apart.
+            marginBottom: SP[2],
             fontSize: FS.sm,
             fontWeight: FW.semibold,
             color: C.body,

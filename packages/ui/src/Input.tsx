@@ -11,10 +11,13 @@
  */
 import { useId, useState } from "react";
 import type { CSSProperties } from "react";
-import { FS, FW, R, SP } from "@rukin/tokens";
+import { FS, FW, R, SP, SIZE } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useHover } from "./useHover";
+import { FIELD_PAD_X, fieldBorder } from "./styles";
+import type { FieldAria } from "./FormField";
 
-export type InputProps = {
+export type InputProps = FieldAria & {
   value?: string;
   onChange?: (value: string) => void;
   label?: string;
@@ -40,6 +43,9 @@ export function Input({
   type = "text",
   id,
   style,
+  "aria-invalid": ariaInvalid,
+  "aria-describedby": ariaDescribedBy,
+  "aria-required": ariaRequired,
 }: InputProps) {
   const { C, PRIO } = useTheme();
   const [focused, setFocused] = useState(false);
@@ -47,18 +53,19 @@ export function Input({
   const inputId = id ?? autoId;
 
   const danger = PRIO.high.dot;
-  const hasError = Boolean(error);
+  // `aria-invalid` comes from a wrapping FormField, which shows the message itself.
+  const hasError = Boolean(error) || Boolean(ariaInvalid);
   const hintText = typeof error === "string" ? error : hint;
 
-  let borderColor = C.hairline;
-  if (hasError) borderColor = danger;
-  else if (focused) borderColor = C.accent;
-  // Disabled must stay legible on the canvas (grey) fill: a visible neutral
-  // border instead of the hairline, rather than dimming the whole element with
-  // opacity (which also washes the border out).
-  else if (disabled) borderColor = `${C.muted}55`;
+  // Strength of the outline: disabled < default < focus. Disabled keeps a
+  // border (no opacity on the element - that washes the border out too), but a
+  // fainter one than a live field: it used to be the other way round.
+  const { hover, hoverProps } = useHover(disabled);
+  const borderColor = fieldBorder(C, { invalid: hasError, focused, disabled, hover }, danger);
 
-  const ring = focused && !hasError ? `0 0 0 3px ${C.accentSoft}` : "none";
+  // An error field keeps a focus ring, in the error colour: the border is red
+  // with and without focus, so without the ring focus had no sign at all.
+  const ring = focused ? `0 0 0 3px ${hasError ? `${danger}33` : C.accentSoft}` : "none";
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: SP[2], ...style }}>
@@ -76,20 +83,29 @@ export function Input({
         value={value}
         placeholder={placeholder}
         disabled={disabled}
+        aria-invalid={hasError || undefined}
+        aria-describedby={ariaDescribedBy}
+        aria-required={ariaRequired}
         onChange={(e) => onChange?.(e.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
+        {...hoverProps}
         style={{
           width: "100%",
           boxSizing: "border-box",
           border: `1.5px solid ${borderColor}`,
           borderRadius: R.md,
-          padding: "12px 14px",
+          padding: `12px ${FIELD_PAD_X}px`,
+          // One height for every single-line field, equal to the md button.
+          height: SIZE.field,
           fontSize: FS.field,
           fontWeight: FW.medium,
           fontFamily: "inherit",
           background: disabled ? C.canvas : C.card,
           color: disabled ? C.muted : C.ink,
+          // explicit caret: left on auto, iOS paints it with the webview tint Telegram sets for
+          // its own theme, so a light app in a dark Telegram got a white caret (the owner, 23.09)
+          caretColor: C.accent,
           outline: "none",
           boxShadow: ring,
           cursor: disabled ? "not-allowed" : "text",
@@ -101,7 +117,8 @@ export function Input({
           style={{
             fontSize: FS.xs,
             fontWeight: FW.medium,
-            color: hasError ? danger : C.muted,
+            // fg, not dot: the dot red is 3.9:1 as text, fg clears 4.5:1.
+            color: hasError ? PRIO.high.fg : C.muted,
           }}
         >
           {hintText}

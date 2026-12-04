@@ -70,6 +70,7 @@ export function Table<T extends Record<string, unknown>>({
   const { C } = useTheme();
   const [internalSort, setInternalSort] = useState<TableSort | null>(defaultSort);
   const [hovered, setHovered] = useState<number | null>(null);
+  const [hotCol, setHotCol] = useState<string | null>(null);
   const controlled = sort !== undefined;
   const activeSort = controlled ? sort ?? null : internalSort;
 
@@ -97,7 +98,8 @@ export function Table<T extends Record<string, unknown>>({
       style={{
         overflowX: "auto",
         WebkitOverflowScrolling: "touch",
-        border: `1px solid ${C.hairline}`,
+        // faintLine for the outline (hairline is left to the row dividers).
+        border: `1px solid ${C.faintLine}`,
         borderRadius: R.md,
         background: C.card,
         ...style,
@@ -134,10 +136,12 @@ export function Table<T extends Record<string, unknown>>({
                     <button
                       type="button"
                       onClick={() => toggleSort(col.key)}
-                      style={sortBtn(C, col.align, isActive)}
+                      onPointerEnter={() => setHotCol(col.key)}
+                      onPointerLeave={() => setHotCol((k) => (k === col.key ? null : k))}
+                      style={sortBtn(C, col.align, isActive, hotCol === col.key)}
                     >
                       {col.title}
-                      <SortGlyph active={isActive} dir={activeSort?.dir} c={(isActive ? C.accent : C.muted) ?? ""} />
+                      <SortGlyph active={isActive} dir={activeSort?.dir} c={(isActive ? C.accentOnSoft : C.muted) ?? ""} />
                     </button>
                   ) : (
                     col.title
@@ -158,12 +162,13 @@ export function Table<T extends Record<string, unknown>>({
                 onMouseLeave={() => setHovered((h) => (h === i ? null : h))}
                 style={{
                   background:
-                    hovered === i ? C.accentSoft : striped ? C.canvas : "transparent",
+                    // hover, not accentSoft: the soft accent means SELECTED.
+                    hovered === i ? C.hoverSoft : striped ? C.canvas : "transparent",
                   transition: "background .12s",
                 }}
               >
-                {columns.map((col) => (
-                  <td key={col.key} style={bodyCell(C, col.align)}>
+                {columns.map((col, ci) => (
+                  <td key={col.key} style={bodyCell(C, col.align, ci === 0)}>
                     {col.render ? col.render(row, i) : (row[col.key] as ReactNode)}
                   </td>
                 ))}
@@ -190,12 +195,12 @@ function SortGlyph({
       <path
         d="M5 1 L8 4.5 L2 4.5 Z"
         fill={active && dir === "asc" ? c : "currentColor"}
-        opacity={active && dir === "asc" ? 1 : 0.3}
+        opacity={active && dir !== "asc" ? 0.4 : 1}
       />
       <path
         d="M5 11 L2 7.5 L8 7.5 Z"
         fill={active && dir === "desc" ? c : "currentColor"}
-        opacity={active && dir === "desc" ? 1 : 0.3}
+        opacity={active && dir !== "desc" ? 0.4 : 1}
       />
     </svg>
   );
@@ -220,6 +225,7 @@ const sortBtn = (
   C: Theme["C"],
   align: TableAlign = "left",
   active: boolean,
+  hot: boolean,
 ): CSSProperties => ({
   display: "inline-flex",
   alignItems: "center",
@@ -232,13 +238,19 @@ const sortBtn = (
   margin: 0,
   font: "inherit",
   fontWeight: FW.semibold,
-  color: active ? C.accent : C.muted,
+  // Under the pointer a sortable title goes to ink - the active one too: a
+  // click on it turns the order round, so it has to answer the pointer. Its
+  // arrow keeps the accent.
+  color: hot ? C.ink : active ? C.accentOnSoft : C.muted,
+  transition: "color .12s",
   cursor: "pointer",
 });
 
-const bodyCell = (C: Theme["C"], align: TableAlign = "left"): CSSProperties => ({
+// The first column names the row, so it is the one in ink; the rest are body.
+// With every cell in body the name read paler than any value a caller set in ink.
+const bodyCell = (C: Theme["C"], align: TableAlign = "left", lead = false): CSSProperties => ({
   textAlign: align,
   padding: `${SP[3]}px ${SP[4]}px`,
   borderBottom: `1px solid ${C.hairline}`,
-  color: C.body,
+  color: lead ? C.ink : C.body,
 });

@@ -7,13 +7,30 @@
  * the hint and/or error text) and `aria-invalid` when in error. A `*` marks
  * required fields; `error` (a string) replaces the hint with a red message.
  *
- * Wrap Input / Textarea / Select / Combobox / DatePicker etc. so they present
- * consistently on a form. Colours from the theme; sizes from tokens.
+ * The kit's controls (Input / Textarea / SearchInput / Select / Combobox /
+ * DatePicker) take that wiring through `FieldAria`: they put the attributes on
+ * their native element and draw the error border from `aria-invalid`, so a
+ * field in error is red without the caller repeating `error` on the control.
+ * A native <input> child gets the same attributes directly.
+ *
+ * Colours from the theme; sizes from tokens.
  */
 import { cloneElement, isValidElement, useId } from "react";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { FS, FW, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
+
+/**
+ * What FormField injects into its control. A kit control accepts these props,
+ * forwards them to its native element and treats `aria-invalid` as its error
+ * state. The names are the DOM attributes on purpose: a native child takes
+ * them as they are.
+ */
+export type FieldAria = {
+  "aria-invalid"?: boolean;
+  "aria-describedby"?: string;
+  "aria-required"?: boolean;
+};
 
 export type FormFieldProps = {
   label?: string;
@@ -37,7 +54,8 @@ export function FormField({ label, required, hint, error, children, id, style }:
   const hintId = `${autoId}-hint`;
   const errId = `${autoId}-err`;
   const hasError = Boolean(error);
-  const danger = PRIO.high.dot;
+  // Text red: fg clears 4.5:1 on a card, the dot red is 3.9:1.
+  const danger = PRIO.high.fg;
 
   const describedBy = [hasError ? errId : null, hint ? hintId : null].filter(Boolean).join(" ") || undefined;
 

@@ -2,10 +2,11 @@
  * Checkbox - a custom checkbox with an optional label.
  *
  * States: unchecked / checked / indeterminate / disabled. Checked fills with the
- * accent and shows a hairline-white tick; indeterminate (a mixed/partial set)
- * fills the same accent but draws a horizontal dash instead of the tick;
- * unchecked is a hairline-bordered box on the card surface (mirrors the Chip
- * idle -> active aesthetic). Colours from the theme, radius/sizes from tokens.
+ * accent and shows a white tick; indeterminate (a mixed/partial set) fills the
+ * same accent but draws a horizontal dash instead of the tick; unchecked is a
+ * box with the control border on the card surface (mirrors the Chip idle ->
+ * active aesthetic). The box sits on the FIRST line of the label, however many
+ * lines the label wraps to. Colours from the theme, radius/sizes from tokens.
  * Rendered as a real <label>+<input> so it stays keyboard- and
  * screenreader-accessible; `indeterminate` is mirrored onto the native input via
  * a ref so assistive tech reports the mixed state.
@@ -14,6 +15,8 @@ import { useEffect, useId, useRef } from "react";
 import type { CSSProperties } from "react";
 import { FS, FW, R, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useFocusVisible, useHover } from "./useHover";
+import { LABEL_LINE, firstLineBox, focusRing } from "./styles";
 
 export type CheckboxProps = {
   checked?: boolean;
@@ -36,6 +39,8 @@ export function Checkbox({
   style,
 }: CheckboxProps) {
   const { C } = useTheme();
+  const { hover, hoverProps } = useHover(disabled);
+  const { focusVisible, focusProps } = useFocusVisible();
   const autoId = useId();
   const inputId = id ?? autoId;
   const ref = useRef<HTMLInputElement>(null);
@@ -55,19 +60,28 @@ export function Checkbox({
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    border: `1.5px solid ${filled ? C.accent : C.hairline}`,
-    background: filled ? C.accent : C.card,
-    color: "#fff",
+    // controlBorder, not hairline: an empty box drawn with hairline (1.15:1 on
+    // a card) was not there at all, and a disabled one vanished completely.
+    // Under the pointer an empty box darkens its border, a filled one dims.
+    border: `1.5px solid ${filled ? C.accentFill : hover ? C.muted : C.controlBorder}`,
+    background: filled ? C.accentFill : C.card,
+    filter: filled && hover ? "brightness(0.92)" : undefined,
+    // The native input is hidden: its keyboard focus shows on the box.
+    ...(focusVisible ? focusRing(C) : null),
+    color: C.onAccent,
     transition: "all .2s",
   };
 
   return (
     <label
       htmlFor={inputId}
+      {...hoverProps}
       style={{
         display: "inline-flex",
-        alignItems: "center",
+        alignItems: "flex-start",
         gap: SP[2],
+        fontSize: FS.base,
+        lineHeight: LABEL_LINE,
         cursor: disabled ? "not-allowed" : "pointer",
         opacity: disabled ? 0.55 : 1,
         WebkitTapHighlightColor: "transparent",
@@ -81,36 +95,35 @@ export function Checkbox({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange?.(e.target.checked)}
+        {...focusProps}
         style={{ position: "absolute", opacity: 0, width: 0, height: 0 }}
       />
-      <span style={box}>
-        {checked && (
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path
-              d="M2.5 6.2 4.8 8.5 9.5 3.5"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        )}
-        {isIndeterminate && (
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path
-              d="M3 6 H9"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          </svg>
-        )}
-      </span>
-      {label && (
-        <span style={{ fontSize: FS.base, fontWeight: FW.medium, color: C.ink }}>
-          {label}
+      <span style={firstLineBox(LABEL_LINE)}>
+        <span style={box}>
+          {checked && (
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 6.2 4.8 8.5 9.5 3.5"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          )}
+          {isIndeterminate && (
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M3 6 H9"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+            </svg>
+          )}
         </span>
-      )}
+      </span>
+      {label && <span style={{ fontWeight: FW.medium, color: C.ink }}>{label}</span>}
     </label>
   );
 }

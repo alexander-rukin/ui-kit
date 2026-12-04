@@ -1,0 +1,235 @@
+{
+ "app-icon": {
+  "$description": "Launcher tile icons of the hub: one fixed two-stop gradient per app (a brand mark, same in both themes), white glyph on top. Read by AppIcon in packages/ui.",
+  "glyph": {
+   "$value": "#FFFFFF",
+   "$type": "color"
+  },
+  "tone": {
+   "tasks": {
+    "from": {
+     "$value": "#6D9BFF",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#2F6FE0",
+     "$type": "color"
+    }
+   },
+   "status": {
+    "from": {
+     "$value": "#42E0A1",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#11A24E",
+     "$type": "color"
+    }
+   },
+   "de": {
+    "from": {
+     "$value": "#B98CFF",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#7A3FF2",
+     "$type": "color"
+    }
+   },
+   "digest": {
+    "from": {
+     "$value": "#FFC072",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#FF7A1A",
+     "$type": "color"
+    }
+   },
+   "priemy": {
+    "from": {
+     "$value": "#5AD1D6",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#2E8FBF",
+     "$type": "color"
+    }
+   },
+   "energy": {
+    "from": {
+     "$value": "#FFD16B",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#F5A623",
+     "$type": "color"
+    }
+   },
+   "redstone": {
+    "from": {
+     "$value": "#8C8C8C",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#4A4A4A",
+     "$type": "color"
+    },
+    "mark": {
+     "$value": "#FF5A44",
+     "$type": "color"
+    }
+   },
+   "gym": {
+    "from": {
+     "$value": "#FF93B6",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#F0426E",
+     "$type": "color"
+    }
+   },
+   "triage": {
+    "from": {
+     "$value": "#7ED0A5",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#2E7D5B",
+     "$type": "color"
+    }
+   },
+   "agents": {
+    "from": {
+     "$value": "#8A94FF",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#5560E0",
+     "$type": "color"
+    }
+   },
+   "kit": {
+    "from": {
+     "$value": "#6E9BFF",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#2F6FE0",
+     "$type": "color"
+    }
+   },
+   "mobbin": {
+    "from": {
+     "$value": "#8E7BFF",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#5B44E0",
+     "$type": "color"
+    }
+   },
+   "recipes": {
+    "from": {
+     "$value": "#FF9E63",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#F0655A",
+     "$type": "color"
+    }
+   },
+   "photo": {
+    "from": {
+     "$value": "#B588FF",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#7B4DE0",
+     "$type": "color"
+    }
+   },
+   "syntx": {
+    "from": {
+     "$value": "#FF9F6E",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#E5533D",
+     "$type": "color"
+    }
+   },
+   "jobs": {
+    "from": {
+     "$value": "#7C8CF8",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#4B49C6",
+     "$type": "color"
+    }
+   },
+   "build": {
+    "from": {
+     "$value": "#7CBF4A",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#3F7A2A",
+     "$type": "color"
+    }
+   },
+   "vitals": {
+    "from": {
+     "$value": "#FF6B6B",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#C2334D",
+     "$type": "color"
+    }
+   },
+   "gens": {
+    "from": {
+     "$value": "#FF8F6B",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#B8336A",
+     "$type": "color"
+    }
+   },
+   "links": {
+    "from": {
+     "$value": "#E27BF0",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#9B2FC4",
+     "$type": "color"
+    }
+   },
+   "lid": {
+    "from": {
+     "$value": "#FFCE3A",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#DD2C2C",
+     "$type": "color"
+    }
+   },
+   "finance": {
+    "from": {
+     "$value": "#5FD38D",
+     "$type": "color"
+    },
+    "to": {
+     "$value": "#1E8C5A",
+     "$type": "color"
+    }
+   }
+  }
+ }
+}

@@ -12,10 +12,11 @@
  *
  * Colours from the theme; radii/spacing from tokens.
  */
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { FS, FW, R, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useFloatingClamp } from "./useFloatingClamp";
 
 export type TooltipPlacement = "top" | "bottom" | "left" | "right";
 
@@ -29,6 +30,8 @@ export type TooltipProps = {
 };
 
 const GAP = 8;
+
+const OPPOSITE = { top: "bottom", bottom: "top", left: "right", right: "left" } as const;
 
 function bubblePosition(placement: TooltipPlacement): CSSProperties {
   switch (placement) {
@@ -65,6 +68,28 @@ export function Tooltip({ content, children, placement = "top", delay = 300, sty
     setOpen(false);
   };
 
+  // Out of room on its side the bubble opens on the opposite one, and it is
+  // kept inside the window.
+  const bubbleRef = useRef<HTMLSpanElement>(null);
+  const flipped = useFloatingClamp(bubbleRef, open, { flip: true });
+  const side = flipped ? OPPOSITE[placement] : placement;
+
+  // Esc dismisses a shown tooltip wherever the focus is (WCAG 1.4.13). The
+  // wrapper's own onKeyDown only hears keys while focus is inside it, and a
+  // tooltip opened by the pointer has no focus at all.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (timer.current) clearTimeout(timer.current);
+        timer.current = null;
+        setOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <span
       style={{ position: "relative", display: "inline-flex", ...style }}
@@ -81,12 +106,13 @@ export function Tooltip({ content, children, placement = "top", delay = 300, sty
       </span>
       {open && (
         <span
+          ref={bubbleRef}
           id={id}
           role="tooltip"
           style={{
             position: "absolute",
             zIndex: 900,
-            ...bubblePosition(placement),
+            ...bubblePosition(side),
             background: C.ink,
             color: C.card,
             fontSize: FS.xs,
@@ -96,7 +122,7 @@ export function Tooltip({ content, children, placement = "top", delay = 300, sty
             borderRadius: R.sm,
             whiteSpace: "nowrap",
             maxWidth: 240,
-            boxShadow: "0 4px 14px rgba(0,0,0,.24)",
+            boxShadow: C.shadowOverlay,
             pointerEvents: "none",
           }}
         >

@@ -3,12 +3,16 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "React component library for this UI kit. Consumes @rukin/tokens.",
+  "description": "React component library of this UI kit. Consumes @rukin/tokens.",
   "main": "./src/index.ts",
-  "files": ["src"],
+  "files": [
+    "src"
+  ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit"
+    "build": "tsc --noEmit",
+    "spec": "node scripts/build-kit-spec.mjs",
+    "spec:check": "node scripts/build-kit-spec.mjs --check"
   },
   "dependencies": {
     "@rukin/tokens": "*"

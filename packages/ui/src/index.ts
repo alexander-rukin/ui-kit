@@ -1,16 +1,28 @@
 /**
- * @rukin/ui - the component library of this UI kit.
- * All values flow from @rukin/tokens; no hardcoded design values.
+ * @rukin/ui - the component library of the UI kit.
+ * The visuals follow the design reference the kit was extracted from;
+ * all values flow from @rukin/tokens (no hardcoded design values).
  */
+
+// The kit typeface (Google Sans Flex + Golos Text for Cyrillic). The import is here,
+// not in every app: loading the font is a property of the kit, and an app gets it
+// with a rebuild, without declaring anything itself. Details are in fonts.css.
+import "./fonts.css";
 
 // Theme
 export { ThemeProvider, useTheme, ThemeCtx } from "./theme";
 export type { Theme } from "./theme";
 
-// Animation primitives
-export { keyframes, ANIM } from "./styles";
+// Language (ru/en): stored like the theme, the key is shared with the host app's lang.js
+export { LangProvider, useLang, useLangPref, useT, pickLang, LANG_KEY, DEFAULT_LANG } from "./i18n";
+export type { Lang, Dict } from "./i18n";
+export { LangToggle } from "./LangToggle";
+export type { LangToggleProps } from "./LangToggle";
 
-// Icon system
+// Animation primitives
+export { keyframes, ANIM, firstLineIcon, firstLineBox } from "./styles";
+
+// Icon system (W4)
 export { Icon } from "./Icon";
 export type { IconName, IconProps } from "./Icon";
 
@@ -24,6 +36,9 @@ export type { ButtonProps, ButtonVariant, IconTone } from "./Button";
 
 export { Card } from "./Card";
 export type { CardProps, GlassTier } from "./Card";
+
+export { List, ListRow } from "./List";
+export type { ListProps, ListRowProps, ListVariant } from "./List";
 
 export { Sheet } from "./Sheet";
 export type { SheetProps } from "./Sheet";
@@ -55,7 +70,7 @@ export { DatePicker } from "./DatePicker";
 export type { DatePickerProps } from "./DatePicker";
 
 export { FormField } from "./FormField";
-export type { FormFieldProps } from "./FormField";
+export type { FormFieldProps, FieldAria } from "./FormField";
 
 export { Checkbox } from "./Checkbox";
 export type { CheckboxProps } from "./Checkbox";
@@ -67,11 +82,15 @@ export { Tag } from "./Tag";
 export type { TagProps } from "./Tag";
 
 export { Tile } from "./Tile";
+export { AppIcon } from "./AppIcon";
+export type { AppIconProps, AppIconName } from "./AppIcon";
 export type { TileProps, TileState } from "./Tile";
 
 export { FavStar } from "./FavStar";
 export type { FavStarProps } from "./FavStar";
 
+export { GlassLayer, glassSurface } from "./glass";
+export type { GlassKind } from "./glass";
 export { AppHeader } from "./AppHeader";
 export type { AppHeaderProps } from "./AppHeader";
 
@@ -93,7 +112,7 @@ export type { SelectProps, SelectOption } from "./Select";
 export { Tabs } from "./Tabs";
 export type { TabsProps, TabItem } from "./Tabs";
 
-// Feedback & overlays
+// Feedback & overlays (W2)
 export { Alert } from "./Alert";
 export type { AlertProps } from "./Alert";
 
@@ -115,7 +134,7 @@ export type { ModalProps, ConfirmDialogProps } from "./Modal";
 export { toneColors, ToneIcon } from "./feedback";
 export type { FeedbackTone, ToneColors } from "./feedback";
 
-// Data display
+// Data display (W3)
 export { Table } from "./Table";
 export type { TableProps, TableColumn, TableSort, TableAlign } from "./Table";
 
@@ -146,24 +165,28 @@ export type { Priority } from "./PrioTag";
 export { Author } from "./Author";
 export type { AuthorKind } from "./Author";
 
-// Navigation
+// Navigation (W5)
 export { Breadcrumbs } from "./Breadcrumbs";
 export type { BreadcrumbsProps, Crumb } from "./Breadcrumbs";
 
 export { Menu } from "./Menu";
 export type { MenuProps, MenuItem } from "./Menu";
+export { useSafeArea, safePolygon, convexHull, inConvex } from "./useSafeArea";
+export type { SafeArea, Pt } from "./useSafeArea";
+export { useFloatingClamp, FLOAT_MARGIN } from "./useFloatingClamp";
+export { useHover, useHoverIndex, useFocusVisible } from "./useHover";
 
 export { Stepper } from "./Stepper";
 export type { StepperProps, Step } from "./Stepper";
 
-// Overlays
+// Overlays (W5)
 export { Popover } from "./Popover";
 export type { PopoverProps, PopoverPlacement } from "./Popover";
 
 export { Drawer } from "./Drawer";
 export type { DrawerProps, DrawerSide } from "./Drawer";
 
-// Layout & bits
+// Layout & bits (W5)
 export { Divider } from "./Divider";
 export type { DividerProps } from "./Divider";
 

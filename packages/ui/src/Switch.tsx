@@ -4,14 +4,17 @@
  * Semantically distinct from Checkbox: a Checkbox marks an item done / selects
  * from a set, a Switch flips a setting on or off with immediate effect. A
  * pill-shaped track holds a sliding knob (transform transition); on = accent
- * fill, off = hairline-bordered canvas. Backed by a real (visually hidden)
+ * fill, off = the neutral `track` fill. Backed by a real (visually hidden)
  * <input type="checkbox" role="switch"> for keyboard + screenreader access.
- * Colours from the theme, radii from tokens; both themes.
+ * The track sits on the FIRST line of the label, however many lines the label
+ * wraps to. Colours from the theme, radii from tokens; both themes.
  */
 import { useId } from "react";
 import type { CSSProperties } from "react";
 import { FS, FW, R, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useFocusVisible, useHover } from "./useHover";
+import { LABEL_LINE, focusRing } from "./styles";
 
 export type SwitchProps = {
   checked?: boolean;
@@ -26,6 +29,10 @@ const W = 44;
 const H = 26;
 const PAD = 3;
 const KNOB = H - PAD * 2;
+// The track is taller than one line of the label, so a one-line box cannot
+// hold it without shrinking the row. Here the TEXT moves instead: padded until
+// its first line is centred on the track, and a one-line row stays H tall.
+const LABEL_PAD = (H - FS.base * LABEL_LINE) / 2;
 
 export function Switch({
   checked = false,
@@ -35,16 +42,19 @@ export function Switch({
   id,
   style,
 }: SwitchProps) {
-  const { C } = useTheme();
+  const { C, RAISED, dark } = useTheme();
+  const { hover, hoverProps } = useHover(disabled);
+  const { focusVisible, focusProps } = useFocusVisible();
   const autoId = useId();
   const inputId = id ?? autoId;
 
   return (
     <label
       htmlFor={inputId}
+      {...hoverProps}
       style={{
         display: "inline-flex",
-        alignItems: "center",
+        alignItems: "flex-start",
         gap: SP[2],
         cursor: disabled ? "not-allowed" : "pointer",
         opacity: disabled ? 0.55 : 1,
@@ -59,6 +69,7 @@ export function Switch({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange?.(e.target.checked)}
+        {...focusProps}
         style={{ position: "absolute", opacity: 0, width: 0, height: 0 }}
       />
       <span
@@ -68,29 +79,42 @@ export function Switch({
           height: H,
           flexShrink: 0,
           borderRadius: R.pill,
-          background: checked ? C.accent : C.canvas,
-          border: `1.5px solid ${checked ? C.accent : C.hairline}`,
-          boxSizing: "border-box",
-          transition: "background .2s, border-color .2s",
+          // Off = `track`, a solid neutral fill with no border. It used to be
+          // canvas with a hairline border: on the page that left only the white
+          // knob visible, and in the dark theme canvas is darker than a card,
+          // so the switch read as a hole.
+          background: checked ? C.accentFill : C.track,
+          filter: hover ? `brightness(${dark && !checked ? 1.25 : 0.93})` : undefined,
+          transition: "background .2s, filter .15s",
+          // The native input is hidden: its keyboard focus shows on the track.
+          ...(focusVisible ? focusRing(C) : null),
         }}
       >
         <span
           style={{
             position: "absolute",
-            top: PAD - 1.5,
-            left: PAD - 1.5,
+            top: PAD,
+            left: PAD,
             width: KNOB,
             height: KNOB,
             borderRadius: 999,
-            background: "#fff",
-            boxShadow: "0 1px 3px rgba(0,0,0,.25)",
+            background: RAISED.knobFill,
+            boxShadow: RAISED.knobShadow,
             transform: checked ? `translateX(${W - KNOB - PAD * 2}px)` : "translateX(0)",
             transition: "transform .2s cubic-bezier(0.3, 0.8, 0.3, 1)",
           }}
         />
       </span>
       {label && (
-        <span style={{ fontSize: FS.base, fontWeight: FW.medium, color: C.ink }}>
+        <span
+          style={{
+            fontSize: FS.base,
+            lineHeight: LABEL_LINE,
+            padding: `${LABEL_PAD}px 0`,
+            fontWeight: FW.medium,
+            color: C.ink,
+          }}
+        >
           {label}
         </span>
       )}

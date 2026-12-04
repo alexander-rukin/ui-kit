@@ -1,19 +1,21 @@
 /**
- * Orb - a decorative, audio-reactive "speaker orb" for voice screens. It lives in
- * the kit as a canonical component so that the pulsing gradient orb is reusable
- * instead of being copy-pasted across pages - decorative elements belong in the kit
- * too.
+ * Orb - a decorative audio-reactive "conversation partner orb" for voice screens (the
+ * language-practice call screen of one app and future voice features). Moved into
+ * the kit as a canon component at the owner's request (15.07: "decorative elements
+ * go into the kit too"), so that the pulsing gradient orb is reusable instead of
+ * being copy-pasted from page to page.
  *
- * It has its own signature palette (warm -> pink -> violet -> deep). That gradient
- * is the orb's identity and is deliberately NOT tied to the accent token (the kit's
- * accent is blue). Voice reactivity comes through the `level` prop (0..1), which
- * the consumer updates roughly 30 times a second from WebAudio.
+ * Its own signature palette (warm -> pink -> violet -> deep) is the orb's
+ * recognisable look, it is NOT tied to the accent of the tokens (the kit accent is
+ * blue; the orb is deliberately a gradient, the owner approved this look). It reacts
+ * to the voice through the `level` prop (0..1), which the consumer sets ~30 times/s
+ * from WebAudio.
  *
  * Props:
- *   level    - loudness 0..1, drives glow, brightness and scale
- *   state    - 'idle' | 'active' | 'ended' (ended stops animations and desaturates)
- *   speaker  - 'bot' | 'me' | null: who is talking (me -> green ring)
- *   size     - base orb diameter in px (default 118; the active state grows it)
+ *   level    - loudness 0..1, drives the glow/brightness/scale
+ *   state    - 'idle' | 'active' | 'ended' (in ended: animations off, orb desaturated)
+ *   speaker  - 'bot' | 'me' | null: who is speaking (me -> a green rim)
+ *   size     - base diameter of the orb in px (118 by default; active grows it by itself)
  */
 import type { CSSProperties } from "react";
 
@@ -90,8 +92,8 @@ const CSS = `
 .ftorb-wrap[data-state="active"] .ftorb-r2{ animation-delay:1.4s; }
 .ftorb-wrap[data-state="active"] .ftorb-r3{ animation-delay:2.8s; }
 .ftorb-wrap[data-speaker="bot"] .ftorb-ring{ animation-duration:2.6s; border-width:2px; }
-/* "you are being heard": green ripples, noticeably faster than the bot's violet
-   ones, so on a phone the "I am talking and I am heard" state reads instantly */
+/* "you are being heard": green ripple rings, clearly faster than the bot's violet
+   ones - on a phone the state "I speak and I am heard" reads at once */
 .ftorb-wrap[data-speaker="me"] .ftorb-ring{ border-color:var(--ftorb-ok); animation-duration:1.7s; border-width:2px; }
 @keyframes ftorbRipple{ 0%{ transform:scale(1); opacity:.42;} 70%{ opacity:.10;} 100%{ transform:scale(1.92); opacity:0;} }
 .ftorb-wrap::after{
@@ -110,7 +112,7 @@ const CSS = `
 }
 `;
 
-// The orb's signature palette (not from tokens - deliberately a gradient).
+// The orb's signature palette (not from tokens - deliberately a gradient, owner-approved).
 const PALETTE: CSSProperties = {
   ["--ftorb-warm" as string]: "#FF9E63",
   ["--ftorb-a2" as string]: "#F0658A",
@@ -127,7 +129,7 @@ export function Orb({ level = 0, state = "idle", speaker = null, size = 118, sty
     ...PALETTE,
     ["--ftorb-lvl" as string]: String(Math.max(0, Math.min(1, level))),
     ["--ftorb-size" as string]: `${size}px`,
-    // when the speaker is "me", tint the halo green
+    // for the "me" speaker the halo is recoloured green
     ...(speaker === "me" ? { ["--ftorb-halo" as string]: "rgba(47,164,92,.30)" } : null),
     ...style,
   };

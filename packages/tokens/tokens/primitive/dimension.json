@@ -20,5 +20,8 @@
     "card":    { "$value": "20px", "$type": "dimension" },
     "raised":  { "$value": "30px", "$type": "dimension" },
     "overlay": { "$value": "40px", "$type": "dimension" }
+  },
+  "size": {
+    "field": { "$value": "48px", "$type": "dimension", "$description": "Height of a single-line field (Input, Select, Combobox, SearchInput, DatePicker). Equal to the md text button, so a field and a button stand in one row. Added 03.12.2026: fields were 44, 45 and 46px next to a 48px button." }
   }
 }

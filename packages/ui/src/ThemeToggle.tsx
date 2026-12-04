@@ -1,10 +1,11 @@
 /**
- * ThemeToggle - the light/dark theme button. It used to be copied into seven apps
- * as standalone SVGs (one of them on a hand-rolled button instead of the kit's),
- * so the same pair of icons lived in seven places. The theme state stays with the
- * app - this component only renders the button.
+ * ThemeToggle - the light/dark theme button. It had been copied into seven apps
+ * as separate SVGs (and in the tasks app on its own custom button instead of the
+ * kit's); one and the same pair of icons lived in seven copies. The theme itself
+ * stays with the app - the component only draws the button.
  */
 import { Button } from "./Button";
+import { useKitT } from "./strings";
 
 export type ThemeToggleProps = {
   dark: boolean;
@@ -12,7 +13,9 @@ export type ThemeToggleProps = {
   title?: string;
 };
 
-export function ThemeToggle({ dark, onToggle, title = "Theme" }: ThemeToggleProps) {
+export function ThemeToggle({ dark, onToggle, title: titleProp }: ThemeToggleProps) {
+  const t = useKitT();
+  const title = titleProp ?? t("theme");
   return (
     <Button variant="icon" tone="surface" onClick={onToggle} title={title}>
       {dark ? (

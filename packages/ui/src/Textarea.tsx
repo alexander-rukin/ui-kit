@@ -3,7 +3,7 @@
  *
  * Shares Input's visual language exactly: same border/radius/padding, focus
  * takes the accent + soft ring, error uses the theme red (PRIO.high), disabled
- * keeps a legible neutral border on the canvas fill. Extras over Input:
+ * keeps a fainter border on the canvas fill. Extras over Input:
  *   - `rows` for the resting height;
  *   - `autoResize` grows the box to fit content (no inner scrollbar);
  *   - `maxLength` + `showCount` render a live "n/max" counter under the field.
@@ -14,8 +14,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { FS, FW, R, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useHover } from "./useHover";
+import { FIELD_PAD_X, fieldBorder } from "./styles";
+import type { FieldAria } from "./FormField";
 
-export type TextareaProps = {
+export type TextareaProps = FieldAria & {
   value?: string;
   onChange?: (value: string) => void;
   label?: string;
@@ -49,6 +52,9 @@ export function Textarea({
   showCount = false,
   id,
   style,
+  "aria-invalid": ariaInvalid,
+  "aria-describedby": ariaDescribedBy,
+  "aria-required": ariaRequired,
 }: TextareaProps) {
   const { C, PRIO } = useTheme();
   const [focused, setFocused] = useState(false);
@@ -57,16 +63,17 @@ export function Textarea({
   const ref = useRef<HTMLTextAreaElement>(null);
 
   const danger = PRIO.high.dot;
-  const hasError = Boolean(error);
+  // `aria-invalid` comes from a wrapping FormField, which shows the message itself.
+  const hasError = Boolean(error) || Boolean(ariaInvalid);
   const hintText = typeof error === "string" ? error : hint;
   const count = value?.length ?? 0;
 
-  let borderColor = C.hairline;
-  if (hasError) borderColor = danger;
-  else if (focused) borderColor = C.accent;
-  else if (disabled) borderColor = `${C.muted}55`;
+  // Same order as Input: disabled < default < focus.
+  const { hover, hoverProps } = useHover(disabled);
+  const borderColor = fieldBorder(C, { invalid: hasError, focused, disabled, hover }, danger);
 
-  const ring = focused && !hasError ? `0 0 0 3px ${C.accentSoft}` : "none";
+  // Same as Input: the error state keeps a focus ring, in the error colour.
+  const ring = focused ? `0 0 0 3px ${hasError ? `${danger}33` : C.accentSoft}` : "none";
 
   // Auto-resize: reset height then match scrollHeight whenever the text changes.
   useEffect(() => {
@@ -92,21 +99,28 @@ export function Textarea({
         disabled={disabled}
         rows={rows}
         maxLength={maxLength}
+        aria-invalid={hasError || undefined}
+        aria-describedby={ariaDescribedBy}
+        aria-required={ariaRequired}
         onChange={(e) => onChange?.(e.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
+        {...hoverProps}
         style={{
           width: "100%",
           boxSizing: "border-box",
           border: `1.5px solid ${borderColor}`,
           borderRadius: R.md,
-          padding: "12px 14px",
+          padding: `12px ${FIELD_PAD_X}px`,
           fontSize: FS.field,
           fontWeight: FW.medium,
           fontFamily: "inherit",
           lineHeight: 1.5,
           background: disabled ? C.canvas : C.card,
           color: disabled ? C.muted : C.ink,
+          // explicit caret: left on auto, iOS paints it with the webview tint Telegram sets for
+          // its own theme, so a light app in a dark Telegram got a white caret (the owner, 23.09)
+          caretColor: C.accent,
           outline: "none",
           boxShadow: ring,
           cursor: disabled ? "not-allowed" : "text",
@@ -118,7 +132,7 @@ export function Textarea({
       {(hintText || (showCount && !disabled)) && (
         <div style={{ display: "flex", alignItems: "center", gap: SP[3] }}>
           {hintText && (
-            <span style={{ flex: 1, fontSize: FS.xs, fontWeight: FW.medium, color: hasError ? danger : C.muted }}>
+            <span style={{ flex: 1, fontSize: FS.xs, fontWeight: FW.medium, color: hasError ? PRIO.high.fg : C.muted }}>
               {hintText}
             </span>
           )}

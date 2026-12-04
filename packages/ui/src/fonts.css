@@ -1,0 +1,54 @@
+/**
+ * Kit typeface: Google Sans Flex with Golos Text for Cyrillic.
+ *
+ * Why two families. Google Sans Flex carries no Cyrillic at all - the upstream
+ * file in google/fonts has 535 codepoints and not one Russian letter - so a
+ * Russian screen would silently fall back to the system font and the two
+ * languages would look like two different apps. Golos Text covers Cyrillic and
+ * the browser picks it per glyph through unicode-range.
+ *
+ * Weight is a variable axis in both, so the whole typography is three woff2
+ * files, ~98 KB. Only the wght axis is shipped: the full Google Sans Flex with
+ * width, optical size, GRAD and ROND is 1.4 MB for Latin alone, and none of the
+ * apps dial those axes.
+ *
+ * This file is imported by src/index.ts, so every app that uses the kit gets
+ * the faces by rebuilding - there is nothing to wire up per app.
+ *
+ * A face may list two sources. The first, when present, is a shared absolute
+ * URL of the host app: pages that are built into a single html file have no
+ * asset directory next to them, and one shared download is cheaper than a copy
+ * per build. The relative file is always the last source, so a build that has
+ * its own assets needs nothing else.
+ */
+
+@font-face {
+  font-family: "Google Sans Flex";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 1 1000;
+  src: url("./fonts/google-sans-flex-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Google Sans Flex";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 1 1000;
+  src: url("./fonts/google-sans-flex-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("./fonts/golos-text-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}

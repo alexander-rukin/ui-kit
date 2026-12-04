@@ -13,6 +13,7 @@ import type { CSSProperties } from "react";
 import { R } from "@rukin/tokens";
 import { useTheme } from "./theme";
 import { keyframes, ANIM } from "./styles";
+import { useKitT } from "./strings";
 
 export type ProgressProps = {
   /** 0-100. Omit (or set indeterminate) for the looping sweep. */
@@ -29,9 +30,11 @@ export function Progress({
   value,
   indeterminate,
   height = 8,
-  ariaLabel = "Progress",
+  ariaLabel: ariaLabelProp,
   style,
 }: ProgressProps) {
+  const t = useKitT();
+  const ariaLabel = ariaLabelProp ?? t("progress");
   const { C } = useTheme();
   const isIndeterminate = indeterminate || value === undefined;
   const pct = Math.max(0, Math.min(100, value ?? 0));
@@ -48,7 +51,8 @@ export function Progress({
         width: "100%",
         height,
         borderRadius: R.pill,
-        background: C.hairline,
+        // track, not hairline: an empty bar at 1.14:1 on a card was invisible.
+        background: C.track,
         overflow: "hidden",
         ...style,
       }}
@@ -97,9 +101,11 @@ export function Spinner({
   size = 24,
   thickness,
   color,
-  ariaLabel = "Loading",
+  ariaLabel: ariaLabelProp,
   style,
 }: SpinnerProps) {
+  const t = useKitT();
+  const ariaLabel = ariaLabelProp ?? t("loading");
   const { C } = useTheme();
   const bw = thickness ?? Math.max(2, Math.round(size / 8));
   return (
@@ -115,7 +121,7 @@ export function Spinner({
           width: size,
           height: size,
           borderRadius: R.pill,
-          border: `${bw}px solid ${C.hairline}`,
+          border: `${bw}px solid ${C.track}`,
           borderTopColor: color ?? C.accent,
           animation: ANIM.spin,
         }}

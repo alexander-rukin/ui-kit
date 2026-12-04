@@ -1,68 +1,687 @@
 {
-  "theme": {
-    "light": {
-      "color": {
-        "ink":         { "$value": "{color.neutral.900}", "$type": "color" },
-        "body":        { "$value": "{color.neutral.550}", "$type": "color" },
-        "muted":       { "$value": "{color.neutral.500}", "$type": "color" },
-        "faint-line":  { "$value": "{color.neutral.200}", "$type": "color" },
-        "hairline":    { "$value": "{color.neutral.100}", "$type": "color" },
-        "bg":          { "$value": "{color.neutral.0}",   "$type": "color" },
-        "card":        { "$value": "{color.neutral.0}",   "$type": "color" },
-        "canvas":      { "$value": "{color.neutral.50}", "$type": "color" },
-        "app-bg":      { "$value": "{color.neutral.50}", "$type": "color" },
-        "accent":      { "$value": "{color.blue.500}",    "$type": "color" },
-        "accent-soft": { "$value": "{color.blue.50}",     "$type": "color" }
-      },
-      "shadow": { "$value": "0 1px 2px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.07)", "$type": "shadow" },
-      "priority": {
-        "high": { "label": { "$value": "high", "$type": "content" }, "fg": { "$value": "{color.red.600}",     "$type": "color" }, "dot": { "$value": "{color.red.500}",     "$type": "color" } },
-        "med":  { "label": { "$value": "med",  "$type": "content" }, "fg": { "$value": "{color.amber.700}",   "$type": "color" }, "dot": { "$value": "{color.amber.400}",   "$type": "color" } },
-        "low":  { "label": { "$value": "low",  "$type": "content" }, "fg": { "$value": "{color.neutral.500}", "$type": "color" }, "dot": { "$value": "{color.neutral.400}", "$type": "color" } }
-      },
-      "agent": {
-        "fg":   { "$value": "{color.violet.500}", "$type": "color" },
-        "soft": { "$value": "{color.violet.50}",  "$type": "color" }
-      },
-      "tag": {
-        "bg": { "$value": "{color.neutral.50}",  "$type": "color" },
-        "fg": { "$value": "{color.neutral.550}", "$type": "color" }
-      }
+ "theme": {
+  "light": {
+   "color": {
+    "ink": {
+     "$value": "{color.neutral.900}",
+     "$type": "color"
     },
-    "dark": {
-      "color": {
-        "ink":         { "$value": "{color.neutral.75}",  "$type": "color" },
-        "body":        { "$value": "{color.neutral.300}", "$type": "color" },
-        "muted":       { "$value": "{color.neutral.450}", "$type": "color" },
-        "faint-line":  { "$value": "{color.neutral.700}", "$type": "color" },
-        "hairline":    { "$value": "{color.neutral.800}", "$type": "color" },
-        "bg":          { "$value": "{color.neutral.900}", "$type": "color" },
-        "card":        { "$value": "{color.neutral.900}", "$type": "color" },
-        "canvas":      { "$value": "{color.neutral.950}", "$type": "color" },
-        "app-bg":      { "$value": "{color.neutral.950}", "$type": "color" },
-        "accent":      { "$value": "{color.blue.400}",    "$type": "color" },
-        "accent-soft": { "$value": "{color.blue.900}",    "$type": "color" }
-      },
-      "shadow": { "$value": "0 1px 3px rgba(0,0,0,.5)", "$type": "shadow" },
-      "priority": {
-        "high": { "label": { "$value": "high", "$type": "content" }, "fg": { "$value": "{color.red.300}",     "$type": "color" }, "dot": { "$value": "{color.red.400}",     "$type": "color" } },
-        "med":  { "label": { "$value": "med",  "$type": "content" }, "fg": { "$value": "{color.amber.300}",   "$type": "color" }, "dot": { "$value": "{color.amber.400}",   "$type": "color" } },
-        "low":  { "label": { "$value": "low",  "$type": "content" }, "fg": { "$value": "{color.neutral.450}", "$type": "color" }, "dot": { "$value": "{color.neutral.600}", "$type": "color" } }
-      },
-      "agent": {
-        "fg":   { "$value": "{color.violet.300}", "$type": "color" },
-        "soft": { "$value": "{color.violet.900}", "$type": "color" }
-      },
-      "tag": {
-        "bg": { "$value": "{color.neutral.800}", "$type": "color" },
-        "fg": { "$value": "{color.neutral.300}", "$type": "color" }
-      }
+    "body": {
+     "$value": "{color.neutral.550}",
+     "$type": "color"
+    },
+    "muted": {
+     "$value": "{color.neutral.525}",
+     "$type": "color",
+     "$description": "Moved from neutral.500 to neutral.525 (#6A6A70) on 03.12.2026: on the darker canvas the old value fell to 4.42:1. Now 4.69:1 on canvas, 5.4:1 on a card."
+    },
+    "faint-line": {
+     "$value": "{color.neutral.200}",
+     "$type": "color"
+    },
+    "hairline": {
+     "$value": "{color.neutral.125}",
+     "$type": "color",
+     "$description": "Thinnest separator: rows inside a card, the border under a sticky header, list dividers. Moved from neutral.100 (#EFEFF2) to neutral.125 (#E8E8ED) on 03.12.2026 together with the page: the old value equals the new app background (1.00:1), so every separator drawn straight on the page disappeared. Now 1.07:1 on the page, the step it had on the old one (1.06:1), and 1.22:1 on a card (was 1.15:1)."
+    },
+    "control-border": {
+     "$value": "{color.neutral.250}",
+     "$type": "color",
+     "$description": "Resting border of an interactive control: text fields, select/combobox/date triggers, checkbox and radio, secondary button, segmented control, idle chip. Hairline (1.15:1 on a card) made these outlines invisible and a disabled field looked more outlined than an active one. Order of strength: disabled (faint-line) < default (control-border) < focus (accent). 1.52:1 on card, 1.41:1 on canvas. Added 03.12.2026, kit audit."
+    },
+    "track": {
+     "$value": "{color.neutral.225}",
+     "$type": "color",
+     "$description": "Unfilled part of a gauge: slider rail, progress bar and spinner ring, switch in the off state, upcoming stepper ring and connector, skeleton base. A filled shape, not a line, so it sits between faint-line and control-border. Hairline here was 1.06:1 on canvas. Added 03.12.2026, kit audit."
+    },
+    "bg": {
+     "$value": "{color.neutral.0}",
+     "$type": "color"
+    },
+    "card": {
+     "$value": "{color.neutral.0}",
+     "$type": "color"
+    },
+    "canvas": {
+     "$value": "{color.neutral.90}",
+     "$type": "color",
+     "$description": "Moved from neutral.50 (#F6F6F8) to neutral.90 (#EFEFF4) on 03.12.2026: a white card on the old page was 1.08:1 and the page read as one white sheet; now a card is 1.15:1 on it."
+    },
+    "hover": {
+     "$value": "{color.slate.150}",
+     "$type": "color",
+     "$description": "Quiet neutral fill: the highlighted row under the pointer or keyboard focus (menus, option lists, pagination), the hover of neutral buttons, and small nested neutral fills (icon circles, counters). One step darker than hairline: at the hairline value it gave 1.15:1 on a card and still read as nothing. Raised on 03.12.2026 after the kit audit; the first value equalled hairline. Since 03.12.2026 it is slate.150 (#DAE1ED), a cool grey with a little blue in it: the neutral grey read as dirt next to the blue accent. 1.32:1 on a card, 1.15:1 on canvas; darker and greyer than accent-soft (1.16:1 apart), which stays the colour of SELECTED. Ink on it is 12.9:1, body 5.1:1; muted is 4.1:1, so a label on a highlighted row is ink or body, never muted."
+    },
+    "hover-soft": {
+     "$value": "{color.slate.100}",
+     "$type": "color",
+     "$description": "Highlighted row on a surface that is always a card: menus, option lists, table rows, accordion headers. One step lighter than hover (1.20:1 on a card), which read as too dark there. On canvas it is invisible, so anything that can sit on the page keeps hover. Added 04.12.2026."
+    },
+    "hover-overlay": {
+     "$value": "rgba(30,60,120,.11)",
+     "$type": "color",
+     "$description": "The hover step as a translucent layer, for surfaces that are NOT card: a tinted banner or alert, an unread notification, a tag. Solid `hover` is tuned for a white card and on a tint it is weaker than what it replaced (1.09-1.15:1, measured 03.12.2026); 11% of ink gives the same step as hover-on-card on any surface (1.22-1.27:1). Raw rgba, not a primitive reference: a primitive cannot carry alpha. Since 03.12.2026 the layer is a dark blue instead of black, to stay in one hue family with hover: 1.21:1 on a card and on accent-soft."
+    },
+    "app-bg": {
+     "$value": "{color.neutral.90}",
+     "$type": "color",
+     "$description": "Follows canvas: #EFEFF4 since 03.12.2026. The apps repeat this value in index.html for the first paint, keep them in step."
+    },
+    "accent": {
+     "$value": "{color.blue.500}",
+     "$type": "color"
+    },
+    "accent-fill": {
+     "$value": "{color.blue.500}",
+     "$type": "color",
+     "$description": "Solid accent fill that carries on-accent text or icons: primary button, accent icon button, FAB, checked checkbox, active segment, active page, selected day, done step, accent badge. Same as accent in the light theme (white on it is 4.7:1); the token exists so components do not branch on theme. Added 03.12.2026, kit audit."
+    },
+    "focus-ring": {
+     "$value": "{color.blue.500}",
+     "$type": "color",
+     "$description": "Keyboard focus ring: a 2px outline 2px off the control, for everything that takes focus. One ring instead of the browser's own, which differs between engines. 4.7:1 on a card, 4.1:1 on canvas. Added 03.12.2026."
+    },
+    "accent-soft": {
+     "$value": "{color.blue.50}",
+     "$type": "color"
+    },
+    "accent-on-soft": {
+     "$value": "{color.blue.600}",
+     "$type": "color",
+     "$description": "Accent used as TEXT on accent-soft. One step darker than accent so the pair clears WCAG AA; accent itself stays for text on plain backgrounds. Since 03.12.2026 also the accent TEXT that does not know its surface - links, the selected tab, the active sort title: on the new app background (neutral.90) accent text is 4.1:1, this step is 4.92:1 (5.64:1 on a card)."
+    },
+    "on-accent": {
+     "$value": "{color.neutral.0}",
+     "$type": "color",
+     "$description": "Text and icons on a solid accent fill (primary button, active tab chip, selected day, done step, accent badge)."
     }
+   },
+   "shadow": {
+    "$value": "0 1px 2px rgba(30,42,68,.10), 0 4px 12px rgba(30,42,68,.09)",
+    "$type": "shadow",
+    "$description": "Tinted with color.blue.900 (#1E2A44) instead of pure black: a neutral grey shadow reads as dirt under a card, a cool one as depth. Alpha is a notch higher than the black version so the perceived density stays the same."
+   },
+   "shadow-overlay": {
+    "$value": "0 8px 24px rgba(0,0,0,.16)",
+    "$type": "shadow",
+    "$description": "Elevation of a floating layer anchored to a control: dropdown list, menu, popover, date picker, toast, tooltip. One token instead of five hand-written shadows that differed by a pixel or two. Neutral black on purpose: a coloured glow is on the ban list. Modal, drawer and sheet keep their own, larger shadows. Added 03.12.2026, kit audit."
+   },
+   "priority": {
+    "high": {
+     "label": {
+      "$value": "high",
+      "$type": "content"
+     },
+     "fg": {
+      "$value": "{color.red.700}",
+      "$type": "color"
+     },
+     "dot": {
+      "$value": "{color.red.500}",
+      "$type": "color"
+     }
+    },
+    "med": {
+     "label": {
+      "$value": "med",
+      "$type": "content"
+     },
+     "fg": {
+      "$value": "{color.amber.700}",
+      "$type": "color"
+     },
+     "dot": {
+      "$value": "{color.amber.400}",
+      "$type": "color"
+     }
+    },
+    "low": {
+     "label": {
+      "$value": "low",
+      "$type": "content"
+     },
+     "fg": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+     },
+     "dot": {
+      "$value": "{color.neutral.400}",
+      "$type": "color"
+     }
+    }
+   },
+   "agent": {
+    "fg": {
+     "$value": "{color.violet.600}",
+     "$type": "color"
+    },
+    "soft": {
+     "$value": "{color.violet.50}",
+     "$type": "color"
+    },
+    "fg-on-soft": {
+     "$value": "{color.violet.600}",
+     "$type": "color",
+     "$description": "Agent label as TEXT on agent-soft. Same rule as accent-on-soft."
+    }
+   },
+   "tag": {
+    "bg": {
+     "$value": "{color.neutral.225}",
+     "$type": "color",
+     "$description": "Was neutral.50 = canvas = app-bg: on the page background the tag had no fill at all and read as bold text. neutral.200 gives 1.28:1 on a card, 1.18:1 on canvas; tag text on it is 5.3:1. Changed 03.12.2026, kit audit. Moved to neutral.225 on 03.12.2026 with the darker canvas: 1.19:1 on canvas, 1.37:1 on a card, tag text on it 4.94:1."
+    },
+    "fg": {
+     "$value": "{color.neutral.550}",
+     "$type": "color"
+    }
+   },
+   "solid": {
+    "$description": "Solid status fills that carry small text (count badges), each pair at least 4.5:1. The vivid dot colours (status.done, priority.*.dot) fail with white text: green 3.1:1, amber 2.1:1, red 3.9:1 - they stay for dots, icons and outlines only. Added 03.12.2026, kit audit.",
+    "neutral": {
+     "bg": {
+      "$value": "{color.neutral.500}",
+      "$type": "color"
+     },
+     "fg": {
+      "$value": "{color.neutral.0}",
+      "$type": "color"
+     }
+    },
+    "success": {
+     "bg": {
+      "$value": "{color.green.600}",
+      "$type": "color",
+      "$description": "One step darker than status.done so white reads at 4.7:1."
+     },
+     "fg": {
+      "$value": "{color.neutral.0}",
+      "$type": "color"
+     }
+    },
+    "warning": {
+     "bg": {
+      "$value": "{color.amber.400}",
+      "$type": "color"
+     },
+     "fg": {
+      "$value": "{color.neutral.900}",
+      "$type": "color",
+      "$description": "Dark text in both themes: no amber is dark enough for white and still amber; neutral.900 on amber.400 is 8.3:1."
+     }
+    },
+    "error": {
+     "bg": {
+      "$value": "{color.red.600}",
+      "$type": "color",
+      "$description": "red.600, not the dot red.500: white on it is 5.2:1."
+     },
+     "fg": {
+      "$value": "{color.neutral.0}",
+      "$type": "color"
+     }
+    }
+   },
+   "glass": {
+    "fill": {
+     "$value": "rgba(252,252,253,.82)",
+     "$type": "color",
+     "$description": "Glass face of a floating panel: menu, option list, popover, toast. Added 04.12.2026."
+    },
+    "sheet-fill": {
+     "$value": "rgba(252,252,253,.94)",
+     "$type": "color",
+     "$description": "Denser glass for sheets, drawers and dialogs: they hold long text over a dimmed page. Added 04.12.2026."
+    },
+    "bar-fill": {
+     "$value": "rgba(239,239,244,.74)",
+     "$type": "color",
+     "$description": "Sticky app header: the page colour made translucent, so at rest the header blends with the page. Added 04.12.2026."
+    },
+    "filter": {
+     "$value": "blur(20px) saturate(180%)",
+     "$type": "string",
+     "$description": "backdrop-filter of every glass surface. Added 04.12.2026."
+    },
+    "rim": {
+     "$value": "inset 1px 1px .5px rgba(255,255,255,.95), inset -1px -1px .5px rgba(255,255,255,.7), 0 0 0 .5px rgba(0,0,0,.12)",
+     "$type": "string",
+     "$description": "Light along the edge of a glass panel plus a hairline that separates it from a card. Added 04.12.2026."
+    },
+    "drop": {
+     "$value": "0 8px 40px rgba(0,0,0,.14)",
+     "$type": "string",
+     "$description": "One soft shadow under a floating glass panel. Added 04.12.2026."
+    },
+    "hover": {
+     "$value": "rgba(30,60,120,.10)",
+     "$type": "color",
+     "$description": "Highlighted row inside a glass panel: translucent, so it keeps the colour behind the glass. Added 04.12.2026."
+    }
+   },
+   "raised": {
+    "fill": {
+     "$value": "linear-gradient(180deg,#F1F1F5,#F8F8FA)",
+     "$type": "gradient",
+     "$description": "Face of a raised neutral control (secondary and surface buttons, segments, pagination arrows). A touch grey, so the white light along the edge shows on a white card. Pairs with raised.inset and raised.drop, never with a hard border. Changed 04.12.2026."
+    },
+    "fill-hover": {
+     "$value": "linear-gradient(180deg,#E2E8F2,#D3DBE8)",
+     "$type": "gradient",
+     "$description": "Neutral raised face under the pointer: one step down and in the hue of `hover` (slate). 1.2:1 against the resting face, measured at the middle of the gradients."
+    },
+    "fill-pressed": {
+     "$value": "linear-gradient(180deg,#D5DCE9,#C6CFDE)",
+     "$type": "gradient",
+     "$description": "Neutral raised face while pressed: one more step down, 1.35:1 against the resting face; the outer shadow is dropped by the component, so the button reads as pushed in. Ink on its darkest point 10.8:1."
+    },
+    "inset": {
+     "$value": "inset 1px 1px .5px rgba(255,255,255,1), inset -1px -1px .5px rgba(255,255,255,1), 0 0 0 .5px rgba(0,0,0,.14)",
+     "$type": "shadow",
+     "$description": "Light along the whole edge of a raised neutral control, brightest at the top left and bottom right, inside a half-pixel ring that replaces the hard border. Stays while pressed. Changed 04.12.2026."
+    },
+    "drop": {
+     "$value": "0 1px 2px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.08)",
+     "$type": "shadow",
+     "$description": "Soft neutral shadow under a raised control. Removed while pressed or disabled; a fused group draws it once on the wrapper. Neutral black on purpose, coloured glows are banned. Added 03.12.2026."
+    },
+    "accent-fill": {
+     "$value": "linear-gradient(180deg,#3372E1,#2B66CE)",
+     "$type": "gradient",
+     "$description": "Face of a raised accent control (primary, fab, selected segment, active page). Around accent-fill #2F6FE0: the top stop is the lightest blue that still carries white text at 4.53:1, the bottom stop gives 5.39:1. Added 03.12.2026."
+    },
+    "accent-inset": {
+     "$value": "inset 1px 1px .5px rgba(255,255,255,.55), inset -1px -1px .5px rgba(255,255,255,.32), inset 0 0 8px rgba(255,255,255,.14)",
+     "$type": "shadow",
+     "$description": "Light along the whole edge of a raised accent control, brightest at the top left, weaker at the bottom right, with a faint inner glow. Changed 04.12.2026."
+    },
+    "accent-drop": {
+     "$value": "0 6px 18px rgba(0,0,0,.12)",
+     "$type": "shadow",
+     "$description": "Shadow under a raised accent control. Neutral, never tinted with the accent. Added 03.12.2026."
+    },
+    "tonal-fill": {
+     "$value": "#E1EBFD",
+     "$type": "color",
+     "$description": "Face of a tonal button: accentSoft, a touch deeper in light so the edge light shows on it. Added 04.12.2026."
+    },
+    "edge": {
+     "$value": "inset 1px 1px .5px rgba(255,255,255,1), inset -1px -1px .5px rgba(255,255,255,1), 0 0 0 .5px color-mix(in srgb, currentColor 30%, transparent)",
+     "$type": "shadow",
+     "$description": "The light along the edge for tinted controls that stay flat otherwise: tonal button, soft icon button, selected filter chip. The ring takes the tone of the label. Changed 04.12.2026."
+    },
+    "knob-fill": {
+     "$value": "linear-gradient(180deg,#FFFFFF,#F4F4F6)",
+     "$type": "gradient",
+     "$description": "Face of a switch knob and a slider thumb. Added 03.12.2026."
+    },
+    "knob-shadow": {
+     "$value": "inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 .5px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.16), 0 3px 8px rgba(0,0,0,.12)",
+     "$type": "shadow",
+     "$description": "Top highlight plus a soft shadow for a switch knob and a slider thumb. Added 03.12.2026."
+    }
+   }
   },
-  "status": {
-    "inbox":    { "label": { "$value": "inbox",    "$type": "content" }, "dot": { "$value": "{color.neutral.400}", "$type": "color" } },
-    "progress": { "label": { "$value": "in progress", "$type": "content" }, "dot": { "$value": "{color.blue.500}",    "$type": "color" } },
-    "review":   { "label": { "$value": "review",      "$type": "content" }, "dot": { "$value": "{color.violet.500}",  "$type": "color" } },
-    "done":     { "label": { "$value": "done",        "$type": "content" }, "dot": { "$value": "{color.green.500}",   "$type": "color" } }
+  "dark": {
+   "color": {
+    "ink": {
+     "$value": "{color.neutral.75}",
+     "$type": "color"
+    },
+    "body": {
+     "$value": "{color.neutral.300}",
+     "$type": "color"
+    },
+    "muted": {
+     "$value": "{color.neutral.450}",
+     "$type": "color"
+    },
+    "faint-line": {
+     "$value": "{color.neutral.700}",
+     "$type": "color"
+    },
+    "hairline": {
+     "$value": "{color.neutral.800}",
+     "$type": "color"
+    },
+    "control-border": {
+     "$value": "{color.neutral.650}",
+     "$type": "color",
+     "$description": "Resting border of an interactive control: text fields, select/combobox/date triggers, checkbox and radio, secondary button, segmented control, idle chip. Hairline (1.15:1 on a card) made these outlines invisible and a disabled field looked more outlined than an active one. Order of strength: disabled (faint-line) < default (control-border) < focus (accent). 1.86:1 on card, 2.14:1 on canvas. Added 03.12.2026, kit audit."
+    },
+    "track": {
+     "$value": "{color.neutral.700}",
+     "$type": "color",
+     "$description": "Unfilled part of a gauge: slider rail, progress bar and spinner ring, switch in the off state, upcoming stepper ring and connector, skeleton base. A filled shape, not a line, so it sits between faint-line and control-border. Hairline here was 1.06:1 on canvas; in the dark theme the off switch was canvas, darker than its container. Added 03.12.2026, kit audit."
+    },
+    "bg": {
+     "$value": "{color.neutral.900}",
+     "$type": "color"
+    },
+    "card": {
+     "$value": "{color.neutral.900}",
+     "$type": "color"
+    },
+    "canvas": {
+     "$value": "{color.neutral.950}",
+     "$type": "color"
+    },
+    "hover": {
+     "$value": "{color.slate.800}",
+     "$type": "color",
+     "$description": "Quiet neutral fill: the highlighted row under the pointer or keyboard focus (menus, option lists, pagination), the hover of neutral buttons, and small nested neutral fills (icon circles, counters). Lighter than card and hairline, so it never reads as a hole in a dark container (canvas did). Raised on 03.12.2026 after the kit audit; the first value equalled hairline. Since 03.12.2026 it is slate.800 (#2C313B), the same cool hue as in light instead of a neutral grey: 1.30:1 on a card, 1.50:1 on canvas, ink 12.0:1, body 7.5:1."
+    },
+    "hover-soft": {
+     "$value": "{color.slate.800}",
+     "$type": "color",
+     "$description": "Highlighted row on a surface that is always a card: menus, option lists, table rows, accordion headers. Same value as hover in the dark theme, so components do not branch on theme. Added 04.12.2026."
+    },
+    "hover-overlay": {
+     "$value": "rgba(190,210,255,.12)",
+     "$type": "color",
+     "$description": "Dark twin of hover-overlay: 11% of the light ink over any surface (1.34-1.42:1), the same step hover gives on a dark card. Added 03.12.2026. Since 03.12.2026 a pale blue instead of white, one hue family with hover: 1.33:1 on a card."
+    },
+    "app-bg": {
+     "$value": "{color.neutral.950}",
+     "$type": "color"
+    },
+    "accent": {
+     "$value": "{color.blue.400}",
+     "$type": "color"
+    },
+    "accent-fill": {
+     "$value": "{color.blue.500}",
+     "$type": "color",
+     "$description": "Solid accent fill that carries on-accent text or icons, dark theme. NOT accent: white on blue.400 is 3.2:1, below AA for 15px text; blue.500 gives 4.7:1 and still stands 3.6:1 off the card. accent (blue.400) stays for text, links, icons, focus rings and bars without text on them. Added 03.12.2026, kit audit."
+    },
+    "focus-ring": {
+     "$value": "{color.blue.400}",
+     "$type": "color",
+     "$description": "Keyboard focus ring in the dark theme: the lighter accent, 5.9:1 on a card. Added 03.12.2026."
+    },
+    "accent-soft": {
+     "$value": "{color.blue.900}",
+     "$type": "color"
+    },
+    "accent-on-soft": {
+     "$value": "{color.blue.350}",
+     "$type": "color",
+     "$description": "Accent used as TEXT on accent-soft in the dark theme - one step lighter for the same reason. Since 03.12.2026 also the accent text of links, the selected tab and the active sort title, to keep one rule with the light theme (5.87:1 on a card, 6.74:1 on the app background)."
+    },
+    "on-accent": {
+     "$value": "{color.neutral.0}",
+     "$type": "color",
+     "$description": "Text and icons on accent-fill in the dark theme: white on blue.500 is 4.7:1. On a raw accent (blue.400) fill white is only 3.2:1 - fill with accent-fill, not accent, whenever something is written on it."
+    }
+   },
+   "shadow": {
+    "$value": "0 1px 3px rgba(0,0,0,.5)",
+    "$type": "shadow"
+   },
+   "shadow-overlay": {
+    "$value": "0 8px 24px rgba(0,0,0,.5)",
+    "$type": "shadow",
+    "$description": "Elevation of a floating layer anchored to a control: dropdown list, menu, popover, date picker, toast, tooltip. One token instead of five hand-written shadows that differed by a pixel or two. Neutral black on purpose: a coloured glow is on the ban list. Modal, drawer and sheet keep their own, larger shadows. Added 03.12.2026, kit audit."
+   },
+   "priority": {
+    "high": {
+     "label": {
+      "$value": "high",
+      "$type": "content"
+     },
+     "fg": {
+      "$value": "{color.red.300}",
+      "$type": "color"
+     },
+     "dot": {
+      "$value": "{color.red.400}",
+      "$type": "color"
+     }
+    },
+    "med": {
+     "label": {
+      "$value": "med",
+      "$type": "content"
+     },
+     "fg": {
+      "$value": "{color.amber.300}",
+      "$type": "color"
+     },
+     "dot": {
+      "$value": "{color.amber.400}",
+      "$type": "color"
+     }
+    },
+    "low": {
+     "label": {
+      "$value": "low",
+      "$type": "content"
+     },
+     "fg": {
+      "$value": "{color.neutral.450}",
+      "$type": "color"
+     },
+     "dot": {
+      "$value": "{color.neutral.500}",
+      "$type": "color",
+      "$description": "Was neutral.600: 2.85:1 on canvas and 2.5:1 on a card, below 3:1 for a graphic. neutral.500 gives 3.9:1 and 3.4:1. Changed 03.12.2026, kit audit."
+     }
+    }
+   },
+   "agent": {
+    "fg": {
+     "$value": "{color.violet.300}",
+     "$type": "color"
+    },
+    "soft": {
+     "$value": "{color.violet.900}",
+     "$type": "color"
+    },
+    "fg-on-soft": {
+     "$value": "{color.violet.300}",
+     "$type": "color",
+     "$description": "Dark theme already clears AA; the token exists so components do not branch on theme."
+    }
+   },
+   "tag": {
+    "bg": {
+     "$value": "{color.neutral.750}",
+     "$type": "color",
+     "$description": "Was neutral.800 = hairline: 1.19:1 on a dark card, the same barely-there fill the light theme had. neutral.750 gives 1.35:1 on a card and 1.54:1 on canvas, the step the light tag has; tag text on it is 7.3:1. Changed 03.12.2026, kit audit."
+    },
+    "fg": {
+     "$value": "{color.neutral.300}",
+     "$type": "color"
+    }
+   },
+   "solid": {
+    "$description": "Solid status fills that carry small text (count badges), each pair at least 4.5:1. The vivid dot colours (status.done, priority.*.dot) fail with white text: green 3.1:1, amber 2.1:1, red 3.9:1 - they stay for dots, icons and outlines only. Added 03.12.2026, kit audit.",
+    "neutral": {
+     "bg": {
+      "$value": "{color.neutral.450}",
+      "$type": "color"
+     },
+     "fg": {
+      "$value": "{color.neutral.950}",
+      "$type": "color",
+      "$description": "Dark text: white on neutral.450 is 3.25:1, neutral.950 is 6:1."
+     }
+    },
+    "success": {
+     "bg": {
+      "$value": "{color.green.600}",
+      "$type": "color",
+      "$description": "One step darker than status.done so white reads at 4.7:1."
+     },
+     "fg": {
+      "$value": "{color.neutral.0}",
+      "$type": "color"
+     }
+    },
+    "warning": {
+     "bg": {
+      "$value": "{color.amber.400}",
+      "$type": "color"
+     },
+     "fg": {
+      "$value": "{color.neutral.900}",
+      "$type": "color",
+      "$description": "Dark text in both themes: no amber is dark enough for white and still amber; neutral.900 on amber.400 is 8.3:1."
+     }
+    },
+    "error": {
+     "bg": {
+      "$value": "{color.red.600}",
+      "$type": "color",
+      "$description": "red.600, not the dot red.500: white on it is 5.2:1."
+     },
+     "fg": {
+      "$value": "{color.neutral.0}",
+      "$type": "color"
+     }
+    }
+   },
+   "glass": {
+    "fill": {
+     "$value": "rgba(32,32,35,.66)",
+     "$type": "color",
+     "$description": "Glass face of a floating panel: menu, option list, popover, toast. Added 04.12.2026."
+    },
+    "sheet-fill": {
+     "$value": "rgba(28,28,30,.86)",
+     "$type": "color",
+     "$description": "Denser glass for sheets, drawers and dialogs: they hold long text over a dimmed page. Added 04.12.2026."
+    },
+    "bar-fill": {
+     "$value": "rgba(12,12,13,.72)",
+     "$type": "color",
+     "$description": "Sticky app header: the page colour made translucent, so at rest the header blends with the page. Added 04.12.2026."
+    },
+    "filter": {
+     "$value": "blur(20px) saturate(160%)",
+     "$type": "string",
+     "$description": "backdrop-filter of every glass surface. Added 04.12.2026."
+    },
+    "rim": {
+     "$value": "inset 1px 1px .5px rgba(255,255,255,.22), inset -1px -1px .5px rgba(255,255,255,.10), 0 0 0 .5px rgba(255,255,255,.08)",
+     "$type": "string",
+     "$description": "Light along the edge of a glass panel plus a hairline that separates it from a card. Added 04.12.2026."
+    },
+    "drop": {
+     "$value": "0 8px 40px rgba(0,0,0,.5)",
+     "$type": "string",
+     "$description": "One soft shadow under a floating glass panel. Added 04.12.2026."
+    },
+    "hover": {
+     "$value": "rgba(190,210,255,.12)",
+     "$type": "color",
+     "$description": "Highlighted row inside a glass panel: translucent, so it keeps the colour behind the glass. Added 04.12.2026."
+    }
+   },
+   "raised": {
+    "fill": {
+     "$value": "linear-gradient(180deg,#303034,#252528)",
+     "$type": "gradient",
+     "$description": "Face of a raised neutral control in the dark theme: lighter than a card, so the edge light has something to sit on. Changed 04.12.2026."
+    },
+    "fill-hover": {
+     "$value": "linear-gradient(180deg,#3A404C,#2F343F)",
+     "$type": "gradient",
+     "$description": "Dark twin of fill-hover: lighter than the resting face and in the hue of the dark `hover`, 1.25:1 against it."
+    },
+    "fill-pressed": {
+     "$value": "linear-gradient(180deg,#424956,#363C47)",
+     "$type": "gradient",
+     "$description": "Dark twin of fill-pressed: 1.42:1 against the resting face, ink on it 8.3:1."
+    },
+    "inset": {
+     "$value": "inset 1px 1px .5px rgba(255,255,255,.34), inset -1px -1px .5px rgba(255,255,255,.18)",
+     "$type": "shadow",
+     "$description": "Light along the whole edge of a raised neutral control, brightest at the top left and bottom right. Changed 04.12.2026."
+    },
+    "drop": {
+     "$value": "0 6px 20px rgba(0,0,0,.4)",
+     "$type": "shadow",
+     "$description": "Soft shadow under a raised control. Removed while pressed or disabled; a fused group draws it once on the wrapper. Added 03.12.2026."
+    },
+    "accent-fill": {
+     "$value": "linear-gradient(180deg,#3372E1,#2B66CE)",
+     "$type": "gradient",
+     "$description": "Same as light: accent-fill is one blue in both themes. White text is 4.53:1 at the top stop, 5.39:1 at the bottom. Added 03.12.2026."
+    },
+    "accent-inset": {
+     "$value": "inset 1px 1px .5px rgba(255,255,255,.55), inset -1px -1px .5px rgba(255,255,255,.32), inset 0 0 8px rgba(255,255,255,.14)",
+     "$type": "shadow",
+     "$description": "Same as light. Changed 04.12.2026."
+    },
+    "accent-drop": {
+     "$value": "0 6px 18px rgba(0,0,0,.4)",
+     "$type": "shadow",
+     "$description": "Shadow under a raised accent control. Neutral, never tinted with the accent; heavier than in light so it shows on dark surfaces. Added 03.12.2026."
+    },
+    "tonal-fill": {
+     "$value": "#1E2A44",
+     "$type": "color",
+     "$description": "Face of a tonal button: accentSoft, a touch deeper in light so the edge light shows on it. Added 04.12.2026."
+    },
+    "edge": {
+     "$value": "inset 1px 1px .5px rgba(150,185,255,.4), inset -1px -1px .5px rgba(150,185,255,.22)",
+     "$type": "shadow",
+     "$description": "The light along the edge for tinted controls that stay flat otherwise: tonal button, soft icon button, selected filter chip. Changed 04.12.2026."
+    },
+    "knob-fill": {
+     "$value": "linear-gradient(180deg,#FFFFFF,#E9E9ED)",
+     "$type": "gradient",
+     "$description": "Face of a switch knob and a slider thumb. Added 03.12.2026."
+    },
+    "knob-shadow": {
+     "$value": "inset 0 1px 0 rgba(255,255,255,1), 0 1px 2px rgba(0,0,0,.35), 0 3px 8px rgba(0,0,0,.35)",
+     "$type": "shadow",
+     "$description": "Top highlight plus a soft shadow for a switch knob and a slider thumb. Added 03.12.2026."
+    }
+   }
   }
+ },
+ "status": {
+  "inbox": {
+   "label": {
+    "$value": "inbox",
+    "$type": "content"
+   },
+   "dot": {
+    "$value": "{color.neutral.400}",
+    "$type": "color"
+   }
+  },
+  "progress": {
+   "label": {
+    "$value": "in progress",
+    "$type": "content"
+   },
+   "dot": {
+    "$value": "{color.blue.500}",
+    "$type": "color"
+   }
+  },
+  "review": {
+   "label": {
+    "$value": "review",
+    "$type": "content"
+   },
+   "dot": {
+    "$value": "{color.violet.500}",
+    "$type": "color"
+   }
+  },
+  "done": {
+   "label": {
+    "$value": "done",
+    "$type": "content"
+   },
+   "dot": {
+    "$value": "{color.green.500}",
+    "$type": "color"
+   }
+  }
+ }
 }

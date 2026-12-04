@@ -36,7 +36,9 @@ export function Link({ children, href, onClick, external, disabled, style }: Lin
     fontFamily: "inherit",
     fontSize: "inherit",
     fontWeight: FW.semibold,
-    color: disabled ? C.muted : C.accent,
+    // accentOnSoft, not accent: a link does not know its surface, and on the
+    // app background accent text is 4.1:1 (the darker step is 4.9:1 there).
+    color: disabled ? C.muted : C.accentOnSoft,
     textDecoration: active && !disabled ? "underline" : "none",
     textUnderlineOffset: 2,
     cursor: disabled ? "not-allowed" : "pointer",

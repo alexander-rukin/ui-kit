@@ -2,11 +2,11 @@
  * Style Dictionary build config for @rukin/tokens.
  *
  * One DTCG source of truth (tokens/) -> two consumable outputs:
- *   - build/tokens.css        CSS custom properties (:root + [data-theme="dark"]) for vanilla CSS
- *   - build/tokens.ts         makeTheme-compatible TS object for React (ThemeCtx)
+ *   - build/tokens.css        CSS custom properties (:root + [data-theme="dark"]) for gym / vanilla
+ *   - build/tokens.ts         makeTheme-compatible TS object for the tasks React app (ThemeCtx)
  *
- * Optional layers (glass tiers, display type, dynamic accent) build to
- * separate files so they never pollute the base set:
+ * Optional gym-only layers (glass tiers, Unbounded display type, dynamic accent) build to
+ * separate files so they never pollute the canon:
  *   - build/tokens.optional.css
  *   - build/tokens.optional.ts
  *
@@ -40,29 +40,44 @@ const flatten = (node, prefix = []) => {
   return out;
 };
 
-const CAMEL = { 'faint-line': 'faintLine', 'app-bg': 'appBg', 'accent-soft': 'accentSoft' };
+const CAMEL = {
+  'faint-line': 'faintLine', 'app-bg': 'appBg', 'accent-soft': 'accentSoft', 'accent-on-soft': 'accentOnSoft', 'on-accent': 'onAccent',
+  'control-border': 'controlBorder', 'accent-fill': 'accentFill', 'hover-overlay': 'hoverOverlay', 'hover-soft': 'hoverSoft', 'focus-ring': 'focusRing',
+};
 const camel = (k) => CAMEL[k] || k;
 
 /* ------------------------------------------------------ theme data extractor */
-// build a { C, PRIO, AGENT, TAG_STYLE } record from one theme.<mode> subtree
+// build a { C, PRIO, AGENT, TAG_STYLE, SOLID } record from one theme.<mode> subtree
 function themeData(modeNode) {
   const C = {};
   eachLeaf(modeNode.color, (k, leaf) => { C[camel(k)] = rawVal(leaf); });
   C.shadow = rawVal(modeNode.shadow);
+  C.shadowOverlay = rawVal(modeNode['shadow-overlay']);
 
   const PRIO = {};
   for (const p of ['high', 'med', 'low']) {
     const n = modeNode.priority[p];
     PRIO[p] = { label: rawVal(n.label), fg: rawVal(n.fg), dot: rawVal(n.dot) };
   }
-  const AGENT = { fg: rawVal(modeNode.agent.fg), soft: rawVal(modeNode.agent.soft) };
+  const AGENT = { fg: rawVal(modeNode.agent.fg), soft: rawVal(modeNode.agent.soft), fgOnSoft: rawVal(modeNode.agent['fg-on-soft']) };
   const TAG_STYLE = { bg: rawVal(modeNode.tag.bg), fg: rawVal(modeNode.tag.fg) };
-  return { C, PRIO, AGENT, TAG_STYLE };
+  const SOLID = {};
+  for (const k of ['neutral', 'success', 'warning', 'error']) {
+    const n = modeNode.solid[k];
+    SOLID[k] = { bg: rawVal(n.bg), fg: rawVal(n.fg) };
+  }
+  // Raised controls: gradient faces and their highlight / shadow parts.
+  const RAISED = {};
+  eachLeaf(modeNode.raised, (k, leaf) => { RAISED[k.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = rawVal(leaf); });
+  // Glass surfaces of the floating layers.
+  const GLASS = {};
+  eachLeaf(modeNode.glass, (k, leaf) => { GLASS[k.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = rawVal(leaf); });
+  return { C, PRIO, AGENT, TAG_STYLE, SOLID, RAISED, GLASS };
 }
 
-/* --------------------------------------------------------- CSS: base set */
+/* -------------------------------------------------------------- CSS: canon */
 StyleDictionary.registerFormat({
-  name: 'css/themed',
+  name: 'css/canon-themed',
   format: ({ dictionary }) => {
     const t = dictionary.tokens;
     const root = [];   // :root primitives + light semantic
@@ -78,6 +93,7 @@ StyleDictionary.registerFormat({
     prim(t.color, 'color');
     prim(t.space, 'space');
     prim(t.radius, 'radius');
+    prim(t.size, 'size');
     prim(t.blur, 'blur');
     prim(t.font?.size, 'font-size');
     prim(t.font?.weight, 'font-weight');
@@ -112,7 +128,7 @@ StyleDictionary.registerFormat({
   },
 });
 
-/* ---------------------------------------------------------- TS: base set */
+/* --------------------------------------------------------------- TS: canon */
 StyleDictionary.registerFormat({
   name: 'ts/theme-ctx',
   format: ({ dictionary }) => {
@@ -123,6 +139,7 @@ StyleDictionary.registerFormat({
     const FW = {}; eachLeaf(t.font.weight, (k, l) => { FW[k] = rawVal(l); });
     const R = {};  eachLeaf(t.radius, (k, l) => { R[k] = num(rawVal(l)); });
     const SP = {}; eachLeaf(t.space, (k, l) => { SP[k] = num(rawVal(l)); });
+    const SIZE = {}; eachLeaf(t.size, (k, l) => { SIZE[k] = num(rawVal(l)); });
     const FONT = { sans: cssVal(t.font.family.sans) };
     const MOTION = { duration: {}, easing: {} };
     eachLeaf(t.duration, (k, l) => { MOTION.duration[k] = rawVal(l); });
@@ -132,25 +149,49 @@ StyleDictionary.registerFormat({
 
     const light = themeData(t.theme.light);
     const dark = themeData(t.theme.dark);
+    // Both modes must define the same colours: C is typed Record<string, string>,
+    // so a key present in one mode only would compile and be undefined in the
+    // other theme at runtime.
+    const missing = [
+      ...Object.keys(light.C).filter((k) => !(k in dark.C)),
+      ...Object.keys(dark.C).filter((k) => !(k in light.C)),
+    ];
+    if (missing.length) throw new Error(`theme.light and theme.dark define different colours: ${missing.join(', ')}`);
+    const raisedDiff = Object.keys(light.RAISED).filter((k) => !(k in dark.RAISED)).concat(Object.keys(dark.RAISED).filter((k) => !(k in light.RAISED)));
+    if (raisedDiff.length) throw new Error(`theme.light and theme.dark define different raised.* tokens: ${raisedDiff.join(', ')}`);
+    const glassDiff = Object.keys(light.GLASS).filter((k) => !(k in dark.GLASS)).concat(Object.keys(dark.GLASS).filter((k) => !(k in light.GLASS)));
+    if (glassDiff.length) throw new Error(`theme.light and theme.dark define different glass.* tokens: ${glassDiff.join(', ')}`);
 
     return `/* AUTO-GENERATED by Style Dictionary from packages/tokens/tokens. Do not edit by hand. */
-/* The shape a React consumer expects from makeTheme(), so that */
-/* a React app can adopt these tokens through ThemeCtx with no visual shift.                 */
+/* Shape mirrors the canonical makeTheme() of the design reference, so an app that used  */
+/* that one adopts these tokens through ThemeCtx without any visual shift.               */
 
 export const FS = ${j(FS)} as const;
 export const FW = ${j(FW)} as const;
 export const R = ${j(R)} as const;
 export const SP = ${j(SP)} as const;
+export const SIZE = ${j(SIZE)} as const;
 export const FONT = ${j(FONT)} as const;
 export const MOTION = ${j(MOTION)} as const;
 export const STATUS = ${j(STATUS)} as const;
 
 type Prio = { label: string; fg: string; dot: string };
+type Fill = { bg: string; fg: string };
 type ThemeData = {
   C: Record<string, string>;
   PRIO: { high: Prio; med: Prio; low: Prio };
-  AGENT: { fg: string; soft: string };
+  AGENT: { fg: string; soft: string; fgOnSoft: string };
   TAG_STYLE: { bg: string; fg: string };
+  SOLID: { neutral: Fill; success: Fill; warning: Fill; error: Fill };
+  RAISED: {
+    fill: string; fillHover: string; fillPressed: string; inset: string; drop: string;
+    accentFill: string; accentInset: string; accentDrop: string;
+    tonalFill: string; edge: string; knobFill: string; knobShadow: string;
+  };
+  GLASS: {
+    fill: string; sheetFill: string; barFill: string; filter: string;
+    rim: string; drop: string; hover: string;
+  };
 };
 
 const _light: ThemeData = ${j(light)};
@@ -159,12 +200,14 @@ const _dark: ThemeData = ${j(dark)};
 export function makeTheme(dark: boolean) {
   const t = dark ? _dark : _light;
   const C = t.C;
+  // fgOnSoft keeps 4.5:1 on the soft background; use fg on page/card
+  // backgrounds and fgOnSoft when the byline sits on soft.
   const AUTHORS = {
-    person: { fg: C.body,     soft: C.canvas,     mark: "" },
-    agent:  { fg: t.AGENT.fg, soft: t.AGENT.soft, mark: "◆ " },
-    system: { fg: C.muted,    soft: C.canvas,     mark: "" },
+    person: { fg: C.body,     fgOnSoft: C.body,           soft: C.canvas,     mark: "" },
+    agent:  { fg: t.AGENT.fg, fgOnSoft: t.AGENT.fgOnSoft, soft: t.AGENT.soft, mark: "◆ " },
+    system: { fg: C.muted,    fgOnSoft: C.muted,          soft: C.canvas,     mark: "" },
   };
-  return { C, AUTHORS, TAG_STYLE: t.TAG_STYLE, PRIO: t.PRIO, STATUS, dark };
+  return { C, AUTHORS, TAG_STYLE: t.TAG_STYLE, PRIO: t.PRIO, STATUS, SOLID: t.SOLID, RAISED: t.RAISED, GLASS: t.GLASS, dark };
 }
 
 export const light = makeTheme(false);
@@ -191,16 +234,16 @@ StyleDictionary.registerFormat({
       for (const [k, child] of Object.entries(node)) if (!k.startsWith('$')) o[k] = build(child);
       return o;
     };
-    return `/* AUTO-GENERATED optional layer (glass / display type / dynamic accent). Do not edit by hand. */\nexport const optional = ${JSON.stringify(build(dictionary.tokens), null, 2)} as const;\n`;
+    return `/* AUTO-GENERATED optional layer (gym glass / display type / dynamic accent). Do not edit by hand. */\nexport const optional = ${JSON.stringify(build(dictionary.tokens), null, 2)} as const;\n`;
   },
 });
 
 /* ----------------------------------------------------------------- instances */
-const base = new StyleDictionary({
+const canon = new StyleDictionary({
   usesDtcg: true,
   source: ['tokens/primitive/*.json', 'tokens/semantic/*.json'],
   platforms: {
-    css: { transforms: ['name/kebab'], buildPath: 'build/', files: [{ destination: 'tokens.css', format: 'css/themed' }] },
+    css: { transforms: ['name/kebab'], buildPath: 'build/', files: [{ destination: 'tokens.css', format: 'css/canon-themed' }] },
     ts:  { transforms: ['name/kebab'], buildPath: 'build/', files: [{ destination: 'tokens.ts', format: 'ts/theme-ctx' }] },
   },
 });
@@ -214,6 +257,6 @@ const optional = new StyleDictionary({
   },
 });
 
-await base.buildAllPlatforms();
+await canon.buildAllPlatforms();
 await optional.buildAllPlatforms();
 console.log('tokens built -> build/tokens.css, build/tokens.ts, build/tokens.optional.css, build/tokens.optional.ts');

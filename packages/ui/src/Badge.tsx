@@ -2,14 +2,22 @@
  * Badge - a small count pill or status dot.
  *
  * Standalone (inline count/dot) or attached to a child element (positioned in a
- * corner via `placement`). Tones resolve from the theme: default (neutral),
- * accent, success (STATUS.done green), warning (PRIO.med amber), error (PRIO.high
- * red). `dot` drops the number for a bare indicator; `count` over `max` shows
+ * corner via `placement`). Tones: default (neutral), accent, success, warning,
+ * error. `dot` drops the number for a bare indicator; `count` over `max` shows
  * "max+". Colours from the theme, radii from tokens; both themes.
+ *
+ * Two colour sets, because a count and a dot ask for different things:
+ *   - a count is TEXT on a fill, so it takes the theme's SOLID pairs (and
+ *     accentFill), each tuned to 4.5:1 with its own text colour. White on the
+ *     vivid status colours was 2.1:1 on amber and 3.1:1 on green;
+ *   - a dot carries no text, so it keeps the vivid status colour.
+ *
+ * An attached badge is centred ON the corner of the child and is smaller than
+ * a standalone one, with a ring of the surface colour: a 20px badge pushed 35%
+ * off the corner covered most of a 24px icon.
  */
 import type { CSSProperties, ReactNode } from "react";
-import { FS, FW, R } from "@rukin/tokens";
-import { STATUS } from "@rukin/tokens";
+import { FS, FW, R, SP, STATUS } from "@rukin/tokens";
 import { useTheme } from "./theme";
 import type { Theme } from "./theme";
 
@@ -32,22 +40,27 @@ export type BadgeProps = {
   style?: CSSProperties;
 };
 
-function toneColor(theme: Theme, tone: BadgeTone): { bg: string; fg: string } {
-  const { C, PRIO } = theme;
+/** `bg` + `fg` paint a count; `dot` is the colour of the bare indicator. */
+function toneColor(theme: Theme, tone: BadgeTone): { bg: string; fg: string; dot: string } {
+  const { C, PRIO, SOLID } = theme;
   switch (tone) {
     case "accent":
-      return { bg: C.accent ?? "", fg: "#fff" };
+      return { bg: C.accentFill ?? "", fg: C.onAccent ?? "", dot: C.accent ?? "" };
     case "success":
-      return { bg: STATUS.done.dot, fg: "#fff" };
+      return { ...SOLID.success, dot: STATUS.done.dot };
     case "warning":
-      return { bg: PRIO.med.dot, fg: "#fff" };
+      return { ...SOLID.warning, dot: PRIO.med.dot };
     case "error":
-      return { bg: PRIO.high.dot, fg: "#fff" };
+      return { ...SOLID.error, dot: PRIO.high.dot };
     case "default":
     default:
-      return { bg: C.muted ?? "", fg: "#fff" };
+      return { ...SOLID.neutral, dot: C.muted ?? "" };
   }
 }
+
+/** Height of a count badge: on its own, and attached to the corner of a child. */
+const SIZE = 20;
+const SIZE_ATTACHED = 16;
 
 export function Badge({
   count,
@@ -60,7 +73,11 @@ export function Badge({
   style,
 }: BadgeProps) {
   const theme = useTheme();
-  const { bg, fg } = toneColor(theme, tone);
+  const { bg, fg, dot: dotColor } = toneColor(theme, tone);
+  const attached = Boolean(children);
+  const size = attached ? SIZE_ATTACHED : SIZE;
+  // Separates the badge from the glyph it overlaps.
+  const ring = attached ? { boxShadow: `0 0 0 2px ${theme.C.card}` } : null;
 
   const hasNum = typeof count === "number";
   const hidden = hasNum && count === 0 && !showZero && !dot;
@@ -76,16 +93,17 @@ export function Badge({
               width: 10,
               height: 10,
               borderRadius: R.pill,
-              background: bg,
+              background: dotColor,
+              ...ring,
               ...(children ? {} : style),
             }
           : {
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              minWidth: 20,
-              height: 20,
-              padding: "0 6px",
+              minWidth: size,
+              height: size,
+              padding: `0 ${attached ? SP[1] : 6}px`,
               boxSizing: "border-box",
               borderRadius: R.pill,
               background: bg,
@@ -94,6 +112,7 @@ export function Badge({
               fontWeight: FW.bold,
               lineHeight: 1,
               fontVariantNumeric: "tabular-nums",
+              ...ring,
               ...(children ? {} : style),
             }
       }
@@ -114,7 +133,9 @@ export function Badge({
             position: "absolute",
             [vy]: 0,
             [vx]: 0,
-            transform: `translate(${vx === "right" ? "35%" : "-35%"}, ${vy === "top" ? "-35%" : "35%"})`,
+            // Centre of the badge on the corner of the child.
+            transform: `translate(${vx === "right" ? "50%" : "-50%"}, ${vy === "top" ? "-50%" : "50%"})`,
+            display: "flex",
             zIndex: 1,
             pointerEvents: "none",
           }}

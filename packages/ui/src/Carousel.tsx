@@ -13,12 +13,15 @@
  * buttons with aria-current. Colours from the theme, radii from tokens; both
  * themes.
  */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from "react";
 import { R, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useFocusVisible, useHoverIndex } from "./useHover";
+import { focusRing } from "./styles";
 import type { Theme } from "./theme";
 import { Icon } from "./Icon";
+import { useKitT } from "./strings";
 
 export type CarouselImage = { src: string; alt?: string };
 
@@ -48,7 +51,11 @@ export function Carousel({
   height = 260,
   style,
 }: CarouselProps) {
+  const t = useKitT();
   const { C } = useTheme();
+  const { hovered, hoverItem } = useHoverIndex();
+  const { focusVisible, focusProps } = useFocusVisible();
+  const [dotFocus, setDotFocus] = useState(-1);
   const resolved: ReactNode[] =
     slides ??
     (items ?? []).map((im, i) => (
@@ -127,15 +134,17 @@ export function Carousel({
   return (
     <div
       role="group"
-      aria-roledescription="carousel"
+      aria-roledescription={t("carousel")}
       tabIndex={0}
       onKeyDown={onKeyDown}
+      {...focusProps}
       style={{
         position: "relative",
         borderRadius: R.md,
         overflow: "hidden",
         background: C.canvas,
-        outline: "none",
+        // Keyboard focus (arrows flip the slides): the kit ring.
+        ...(focusVisible ? focusRing(C) : { outline: "none" }),
         ...style,
       }}
     >
@@ -177,19 +186,23 @@ export function Carousel({
               <button
                 key={i}
                 type="button"
-                aria-label={`Slide ${i + 1}`}
+                aria-label={t("slideN", { n: i + 1 })}
                 aria-current={i === active}
                 onClick={() => go(i)}
+                {...hoverItem(i)}
+                onFocus={(e) => setDotFocus(e.currentTarget.matches(":focus-visible") ? i : -1)}
+                onBlur={() => setDotFocus(-1)}
                 style={{
                   width: i === active ? 20 : 8,
                   height: 8,
                   padding: 0,
                   border: "none",
                   borderRadius: R.pill,
-                  background: i === active ? "#fff" : "rgba(255,255,255,.55)",
+                  background: i === active || hovered === i ? "#fff" : "rgba(255,255,255,.55)",
                   boxShadow: "0 1px 3px rgba(0,0,0,.3)",
                   cursor: "pointer",
                   transition: "width .2s, background .2s",
+                  ...(dotFocus === i ? ON_SLIDE_RING : null),
                 }}
               />
             ))}
@@ -216,15 +229,24 @@ function NavArrow({
   disabled: boolean;
   onClick: () => void;
 }) {
+  const t = useKitT();
   const [hover, setHover] = useState(false);
+  // Own state, cleared when the arrow goes away: a button removed while it
+  // has focus gets no blur event, and the ring would come back with it.
+  const [ring, setRing] = useState(false);
+  useEffect(() => {
+    if (disabled) setRing(false);
+  }, [disabled]);
   if (disabled) return null;
   return (
     <button
       type="button"
-      aria-label={dir === "prev" ? "Previous" : "Next"}
+      aria-label={t(dir === "prev" ? "previous" : "next")}
       onClick={onClick}
       onPointerEnter={() => setHover(true)}
       onPointerLeave={() => setHover(false)}
+      onFocus={(e) => setRing(e.currentTarget.matches(":focus-visible"))}
+      onBlur={() => setRing(false)}
       style={{
         position: "absolute",
         top: "50%",
@@ -242,12 +264,24 @@ function NavArrow({
         cursor: "pointer",
         transition: "background .15s",
         zIndex: 2,
+        ...(ring ? ON_SLIDE_RING : null),
       }}
     >
       <Icon name={dir === "prev" ? "chevron-left" : "chevron-right"} size={20} strokeWidth={2} />
     </button>
   );
 }
+
+/**
+ * Focus ring of a control that lies ON the slide (dots, arrows). The kit ring
+ * is the accent colour and disappears on a slide of that colour, so this one
+ * is white with a dark halo: one of the two shows on any picture.
+ */
+const ON_SLIDE_RING: CSSProperties = {
+  outline: "2px solid #fff",
+  outlineOffset: 2,
+  boxShadow: "0 0 0 5px rgba(0,0,0,.6)",
+};
 
 const dotsRow: CSSProperties = {
   position: "absolute",

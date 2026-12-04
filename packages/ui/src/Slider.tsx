@@ -18,7 +18,10 @@ import { useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from "react";
 import { FS, FW, R } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useFocusVisible } from "./useHover";
+import { focusRing } from "./styles";
 import type { Theme } from "./theme";
+import { useKitT } from "./strings";
 
 type SliderBaseProps = {
   min?: number;
@@ -50,6 +53,9 @@ type RangeSliderProps = SliderBaseProps & {
 
 export type SliderProps = SingleSliderProps | RangeSliderProps;
 
+/** Up to this many steps, every step's label is measured for the width reserve. */
+const SCAN_LIMIT = 200;
+
 const clampStep = (v: number, min: number, max: number, step: number): number => {
   const clamped = Math.max(min, Math.min(max, v));
   const snapped = Math.round((clamped - min) / step) * step + min;
@@ -59,6 +65,7 @@ const clampStep = (v: number, min: number, max: number, step: number): number =>
 };
 
 export function Slider(props: SliderProps) {
+  const t = useKitT();
   const {
     min = 0,
     max = 100,
@@ -90,6 +97,17 @@ export function Slider(props: SliderProps) {
 
   const pctOf = (v: number) => (max > min ? ((v - min) / (max - min)) * 100 : 0);
   const shownOf = (v: number) => (formatValue ? formatValue(v) : String(v));
+  // The longest text the label can show. The label reserves its width, so the
+  // track keeps one length while the value changes (9 -> 10 -> 100). Every
+  // step is measured, not only the ends: with a formatter the longest text can
+  // sit in the middle ("1 h 30 min" against "2 h"). Past SCAN_LIMIT steps only
+  // the ends are, and such a formatter may still nudge the track.
+  const stepCount = step > 0 && max > min ? Math.round((max - min) / step) : 0;
+  const samples =
+    stepCount > 0 && stepCount <= SCAN_LIMIT
+      ? Array.from({ length: stepCount + 1 }, (_, i) => clampStep(min + i * step, min, max, step))
+      : [min, max];
+  const widest = samples.map(shownOf).reduce((a, b) => (b.length > a.length ? b : a));
 
   const fromClientX = (clientX: number): number => {
     const el = trackRef.current;
@@ -162,7 +180,11 @@ export function Slider(props: SliderProps) {
             onKeyDown={onKeyDown}
           />
         </div>
-        {showValue && <ValueLabel C={C}>{shownOf(val)}</ValueLabel>}
+        {showValue && (
+          <ValueLabel C={C} reserve={widest}>
+            {shownOf(val)}
+          </ValueLabel>
+        )}
       </Frame>
     );
   }
@@ -247,7 +269,7 @@ export function Slider(props: SliderProps) {
           C={C}
           pct={loPct}
           disabled={disabled}
-          ariaLabel={ariaLabel ? `${ariaLabel} (min)` : "Minimum"}
+          ariaLabel={ariaLabel ? t("minOf", { label: ariaLabel }) : t("minimum")}
           valuemin={min}
           valuemax={hi}
           valuenow={lo}
@@ -257,7 +279,7 @@ export function Slider(props: SliderProps) {
           C={C}
           pct={hiPct}
           disabled={disabled}
-          ariaLabel={ariaLabel ? `${ariaLabel} (max)` : "Maximum"}
+          ariaLabel={ariaLabel ? t("maxOf", { label: ariaLabel }) : t("maximum")}
           valuemin={lo}
           valuemax={max}
           valuenow={hi}
@@ -265,7 +287,7 @@ export function Slider(props: SliderProps) {
         />
       </div>
       {showValue && (
-        <ValueLabel C={C}>
+        <ValueLabel C={C} reserve={`${widest} - ${widest}`}>
           {shownOf(lo)} - {shownOf(hi)}
         </ValueLabel>
       )}
@@ -306,7 +328,8 @@ const trackStyle = (disabled?: boolean): CSSProperties => ({
 
 function Rail({ C }: { C: ThemeC }) {
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, height: 6, borderRadius: R.pill, background: C.hairline }} />
+    // track, not hairline: 1.14:1 on a card left the knob hanging in the air.
+    <div style={{ position: "absolute", left: 0, right: 0, height: 6, borderRadius: R.pill, background: C.track }} />
   );
 }
 
@@ -329,6 +352,8 @@ function Knob({
   valuenow: number;
   onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => void;
 }) {
+  const { RAISED } = useTheme();
+  const { focusVisible, focusProps } = useFocusVisible();
   return (
     <div
       role="slider"
@@ -339,6 +364,7 @@ function Knob({
       aria-label={ariaLabel}
       aria-disabled={disabled || undefined}
       onKeyDown={onKeyDown}
+      {...focusProps}
       style={{
         position: "absolute",
         left: `${pct}%`,
@@ -346,22 +372,30 @@ function Knob({
         width: 18,
         height: 18,
         borderRadius: R.pill,
-        background: "#fff",
+        background: RAISED.knobFill,
         border: `2px solid ${C.accent}`,
-        boxShadow: "0 1px 4px rgba(0,0,0,.25)",
-        outline: "none",
+        boxShadow: RAISED.knobShadow,
+        // Keyboard focus: the kit ring. `outline: none` alone left the knob
+        // with no visible focus at all.
+        ...(focusVisible ? focusRing(C) : { outline: "none" }),
         cursor: disabled ? "not-allowed" : "grab",
       }}
     />
   );
 }
 
-function ValueLabel({ C, children }: { C: ThemeC; children: ReactNode }) {
+/**
+ * The value beside the track. `reserve` is the widest text it can ever show:
+ * it is laid out invisibly in the same grid cell, so the label is always that
+ * wide and the track (flex: 1) does not change length with the value.
+ */
+function ValueLabel({ C, reserve, children }: { C: ThemeC; reserve: string; children: ReactNode }) {
   return (
     <span
       style={{
+        display: "inline-grid",
+        justifyItems: "end",
         minWidth: 34,
-        textAlign: "right",
         fontSize: FS.sm,
         fontWeight: FW.semibold,
         color: C.ink,
@@ -369,7 +403,10 @@ function ValueLabel({ C, children }: { C: ThemeC; children: ReactNode }) {
         whiteSpace: "nowrap",
       }}
     >
-      {children}
+      <span aria-hidden="true" style={{ gridArea: "1 / 1", visibility: "hidden" }}>
+        {reserve}
+      </span>
+      <span style={{ gridArea: "1 / 1" }}>{children}</span>
     </span>
   );
 }

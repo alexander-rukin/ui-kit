@@ -2,7 +2,7 @@
   "name": "rukin-ui-kit",
   "private": true,
   "version": "0.1.0",
-  "description": "A small React UI kit: design tokens, 58 components and a live showcase.",
+  "description": "A small React UI kit: design tokens, 64 components and a live showcase.",
   "license": "MIT",
   "type": "module",
   "workspaces": [
@@ -17,7 +17,7 @@
     "build": "npm run build:tokens && npm --workspace apps/kit run build",
     "dev": "npm run build:tokens && npm --workspace apps/kit run dev",
     "typecheck": "npm run build:tokens && npm --workspace packages/ui run typecheck && npm --workspace apps/kit run typecheck",
-    "agent-index": "node packages/ui/scripts/gen-agent-index.mjs"
+    "agent-index": "npm run build:tokens && npm --workspace packages/ui run spec"
   },
   "devDependencies": {
     "typescript": "^5.6.3"

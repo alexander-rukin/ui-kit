@@ -5,7 +5,10 @@
   "type": "module",
   "description": "Design tokens (W3C DTCG) for this UI kit. One source, two outputs (CSS + TS).",
   "main": "./build/tokens.ts",
-  "files": ["build", "tokens"],
+  "files": [
+    "build",
+    "tokens"
+  ],
   "scripts": {
     "build": "node style-dictionary.config.mjs",
     "clean": "rm -rf build",

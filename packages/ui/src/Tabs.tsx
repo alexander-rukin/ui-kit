@@ -10,6 +10,7 @@ import { useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 import { FS, FW, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { useHoverIndex } from "./useHover";
 
 export type TabItem = { value: string; label: ReactNode; disabled?: boolean };
 
@@ -50,6 +51,8 @@ export function Tabs({ items, value, onChange, defaultValue, style }: TabsProps)
     }
   };
 
+  const { hovered, hoverItem } = useHoverIndex();
+
   return (
     <div
       role="tablist"
@@ -62,6 +65,7 @@ export function Tabs({ items, value, onChange, defaultValue, style }: TabsProps)
     >
       {items.map((it, i) => {
         const on = it.value === active;
+        const hot = hovered === i && !on && !it.disabled;
         return (
           <button
             key={it.value}
@@ -75,6 +79,7 @@ export function Tabs({ items, value, onChange, defaultValue, style }: TabsProps)
             disabled={it.disabled}
             onClick={() => !it.disabled && select(it.value)}
             onKeyDown={(e) => onKeyDown(e, i)}
+            {...hoverItem(i)}
             style={{
               position: "relative",
               border: "none",
@@ -84,7 +89,11 @@ export function Tabs({ items, value, onChange, defaultValue, style }: TabsProps)
               fontSize: FS.base,
               fontWeight: on ? FW.semibold : FW.medium,
               fontFamily: "inherit",
-              color: it.disabled ? C.muted : on ? C.accent : C.body,
+              // Under the pointer an idle tab goes to ink and gets a quiet
+              // underline: the hint of the selected look, in neutral.
+              // accentOnSoft, not accent: tabs often sit straight on the app
+              // background, where accent text is 4.1:1.
+              color: it.disabled ? C.muted : on ? C.accentOnSoft : hot ? C.ink : C.body,
               cursor: it.disabled ? "not-allowed" : "pointer",
               opacity: it.disabled ? 0.55 : 1,
               transition: "color .15s",
@@ -113,7 +122,7 @@ export function Tabs({ items, value, onChange, defaultValue, style }: TabsProps)
                 bottom: 0,
                 height: 2,
                 borderRadius: 2,
-                background: on ? C.accent : "transparent",
+                background: on ? C.accent : hot ? C.controlBorder : "transparent",
                 transition: "background .15s",
               }}
             />

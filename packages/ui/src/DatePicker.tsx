@@ -15,11 +15,18 @@
  */
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent } from "react";
-import { FS, FW, R, SP } from "@rukin/tokens";
+import { FS, FW, R, SP, SIZE } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { glassSurface } from "./glass";
+import { useHover } from "./useHover";
+import { FIELD_PAD_X, fieldBorder } from "./styles";
 import { Icon } from "./Icon";
+import { useFloatingClamp } from "./useFloatingClamp";
+import type { FieldAria } from "./FormField";
+import { useLang } from "./i18n";
+import { KIT_MONTHS, KIT_WEEKDAYS, useKitT } from "./strings";
 
-export type DatePickerProps = {
+export type DatePickerProps = FieldAria & {
   value?: Date | string;
   onChange?: (iso: string) => void;
   placeholder?: string;
@@ -29,11 +36,6 @@ export type DatePickerProps = {
   style?: CSSProperties;
 };
 
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-];
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const toISO = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -60,17 +62,37 @@ function monthGrid(year: number, month: number): Date[] {
   return Array.from({ length: 42 }, (_, i) => addDays(start, i));
 }
 
-export function DatePicker({ value, onChange, placeholder = "Pick a date", disabled, width, id, style }: DatePickerProps) {
-  const { C } = useTheme();
+export function DatePicker({
+  value,
+  onChange,
+  placeholder: placeholderProp,
+  disabled,
+  width,
+  id,
+  style,
+  "aria-invalid": ariaInvalid,
+  "aria-describedby": ariaDescribedBy,
+  "aria-required": ariaRequired,
+}: DatePickerProps) {
+  const t = useKitT();
+  const lang = useLang();
+  const placeholder = placeholderProp ?? t("pickDate");
+  const theme = useTheme();
+  const { C, PRIO } = theme;
   const autoId = useId();
   const baseId = id ?? autoId;
+  const dialogId = `${autoId}-dialog`;
+  const invalid = Boolean(ariaInvalid);
   const rootRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const selected = useMemo(() => parseValue(value), [value]);
   const today = useMemo(() => dayOf(new Date()), []);
 
   const [open, setOpen] = useState(false);
+  // No room under the field: the calendar opens above it; it never leaves the window.
+  const up = useFloatingClamp(panelRef, open, { flip: true });
   // The month currently shown, as {year, month}.
   const [view, setView] = useState(() => {
     const base = selected ?? today;
@@ -137,6 +159,7 @@ export function DatePicker({ value, onChange, placeholder = "Pick a date", disab
 
   const grid = monthGrid(view.year, view.month);
 
+  const { hover, hoverProps } = useHover(disabled);
   const trigger: CSSProperties = {
     width: "100%",
     boxSizing: "border-box",
@@ -144,16 +167,21 @@ export function DatePicker({ value, onChange, placeholder = "Pick a date", disab
     alignItems: "center",
     justifyContent: "space-between",
     gap: SP[2],
-    border: `1.5px solid ${open ? C.accent : disabled ? `${C.muted}55` : C.hairline}`,
+    // Same order as Input: disabled < default < focus; error (from a wrapping
+    // FormField) wins over all of them.
+    border: `1.5px solid ${fieldBorder(C, { invalid, focused: open, disabled, hover }, PRIO.high.dot)}`,
     borderRadius: R.md,
-    padding: "12px 14px",
-    fontSize: FS.base,
+    padding: `12px ${FIELD_PAD_X}px`,
+    // Without it the trigger was 44px with a value and 45px with the
+    // placeholder, next to 46px fields.
+    minHeight: SIZE.field,
+    fontSize: FS.field,
     fontWeight: FW.medium,
     fontFamily: "inherit",
     background: disabled ? C.canvas : C.card,
     color: selected ? (disabled ? C.muted : C.ink) : C.muted,
     cursor: disabled ? "not-allowed" : "pointer",
-    boxShadow: open ? `0 0 0 3px ${C.accentSoft}` : "none",
+    boxShadow: open && !invalid ? `0 0 0 3px ${C.accentSoft}` : "none",
     transition: "border-color .2s, box-shadow .2s",
   };
 
@@ -162,10 +190,18 @@ export function DatePicker({ value, onChange, placeholder = "Pick a date", disab
       <button
         type="button"
         id={baseId}
+        // Combobox with a dialog popup (ARIA 1.2): the plain button role does
+        // not support aria-required, the browser dropped it.
+        role="combobox"
         aria-haspopup="dialog"
         aria-expanded={open}
+        aria-controls={open ? dialogId : undefined}
+        aria-invalid={invalid || undefined}
+        aria-describedby={ariaDescribedBy}
+        aria-required={ariaRequired}
         disabled={disabled}
         onClick={() => !disabled && setOpen((o) => !o)}
+        {...hoverProps}
         style={trigger}
       >
         <span>{selected ? fmt(selected) : placeholder}</span>
@@ -174,35 +210,36 @@ export function DatePicker({ value, onChange, placeholder = "Pick a date", disab
 
       {open && (
         <div
+          ref={panelRef}
+          id={dialogId}
           role="dialog"
-          aria-label="Date picker"
+          aria-label={t("datePicker")}
           style={{
             position: "absolute",
             top: "calc(100% + 6px)",
+            ...(up ? { top: "auto", bottom: "calc(100% + 6px)" } : null),
             left: 0,
             zIndex: 20,
             width: 280,
             maxWidth: "calc(100vw - 32px)",
             boxSizing: "border-box",
             padding: SP[3],
-            background: C.card,
-            border: `1px solid ${C.hairline}`,
+            ...glassSurface(theme),
             borderRadius: R.md,
-            boxShadow: "0 8px 24px rgba(0,0,0,.16)",
           }}
         >
           {/* month header */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: SP[2] }}>
-            <NavBtn C={C} label="Previous month" onClick={() => shiftMonth(-1)} icon="chevron-left" />
+            <NavBtn C={C} label={t("prevMonth")} onClick={() => shiftMonth(-1)} icon="chevron-left" />
             <span style={{ fontSize: FS.base, fontWeight: FW.bold, color: C.ink }}>
-              {MONTHS[view.month] ?? ""} {view.year}
+              {KIT_MONTHS[lang][view.month] ?? ""} {view.year}
             </span>
-            <NavBtn C={C} label="Next month" onClick={() => shiftMonth(1)} icon="chevron-right" />
+            <NavBtn C={C} label={t("nextMonth")} onClick={() => shiftMonth(1)} icon="chevron-right" />
           </div>
 
           {/* weekday row */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", marginBottom: 2 }}>
-            {WEEKDAYS.map((w) => (
+            {KIT_WEEKDAYS[lang].map((w) => (
               <span key={w} style={{ textAlign: "center", fontSize: FS.xs, fontWeight: FW.semibold, color: C.muted, padding: "4px 0" }}>
                 {w}
               </span>
@@ -241,8 +278,8 @@ export function DatePicker({ value, onChange, placeholder = "Pick a date", disab
                     fontSize: FS.sm,
                     fontWeight: isSel || isToday ? FW.bold : FW.medium,
                     fontFamily: "inherit",
-                    background: isSel ? C.accent : "transparent",
-                    color: isSel ? "#fff" : outside ? C.muted : C.ink,
+                    background: isSel ? C.accentFill : "transparent",
+                    color: isSel ? C.onAccent : outside ? C.muted : C.ink,
                     opacity: outside && !isSel ? 0.5 : 1,
                     cursor: "pointer",
                     outline: "none",
@@ -285,7 +322,8 @@ function NavBtn({
         height: 30,
         border: "none",
         borderRadius: R.sm,
-        background: C.canvas,
+        // hover, not canvas: canvas is darker than the card in the dark theme.
+        background: C.hover,
         color: C.body,
         cursor: "pointer",
       }}

@@ -24,7 +24,9 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import type { CSSProperties, ReactNode } from "react";
 import { FS, FW, R, SP, FONT } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { glassSurface } from "./glass";
 import { toneColors } from "./feedback";
+import { firstLineBox } from "./styles";
 import { Icon } from "./Icon";
 import type { IconName } from "./Icon";
 
@@ -52,6 +54,8 @@ export type ToastProps = {
 };
 
 const TOAST_ANIM = "kitToastIn";
+/** Line height of the message: the tone icon is centred on its first line. */
+const MESSAGE_LINE = 1.4;
 
 export function Toast({ open, message, onClose, tone = "default", actionLabel, onAction }: ToastProps) {
   const theme = useTheme();
@@ -78,23 +82,37 @@ export function Toast({ open, message, onClose, tone = "default", actionLabel, o
         bottom: SP[6],
         transform: "translateX(-50%)",
         zIndex: 1000,
+        // max-content: with `left: 50%` the shrink-to-fit width is capped by
+        // the space to the RIGHT of that point, i.e. half the viewport, and a
+        // long message wrapped into a column on a phone. Now maxWidth decides.
+        width: "max-content",
         maxWidth: "min(92vw, 460px)",
+        boxSizing: "border-box", // maxWidth counts padding and border too
         display: "flex",
         alignItems: "center",
         gap: SP[3],
         padding: `${SP[3]}px ${SP[3]}px ${SP[3]}px ${SP[4]}px`,
-        background: C.card,
+        ...glassSurface(theme),
         color: C.ink,
-        border: `1px solid ${C.hairline}`,
         borderRadius: R.md,
-        boxShadow: "0 8px 28px rgba(0,0,0,.18)",
         fontFamily: FONT.sans,
         animation: `${TOAST_ANIM} .28s cubic-bezier(0.3, 0.8, 0.3, 1)`,
       }}
     >
       <style>{`@keyframes ${TOAST_ANIM}{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}`}</style>
-      {iconName && <Icon name={iconName} color={accent} size={20} strokeWidth={2} style={{ flexShrink: 0 }} />}
-      <span style={{ fontSize: FS.base, fontWeight: FW.medium, lineHeight: 1.4, color: C.ink }}>{message}</span>
+      {/* Icon and message are one group, top-aligned: the icon stays on the
+          FIRST line of a message that wraps. The group as a whole is still
+          centred against the action. */}
+      <div style={{ display: "flex", alignItems: "flex-start", gap: SP[3], minWidth: 0 }}>
+        {iconName && (
+          <span style={firstLineBox(MESSAGE_LINE, FS.base)}>
+            <Icon name={iconName} color={accent} size={20} strokeWidth={2} />
+          </span>
+        )}
+        <span style={{ fontSize: FS.base, fontWeight: FW.medium, lineHeight: MESSAGE_LINE, color: C.ink }}>
+          {message}
+        </span>
+      </div>
       {actionLabel && (
         <button
           type="button"
@@ -110,7 +128,9 @@ export function Toast({ open, message, onClose, tone = "default", actionLabel, o
             border: "none",
             borderRadius: R.sm,
             padding: "6px 10px",
-            background: hover ? `${accent}18` : "transparent",
+            // Accent hover is accentSoft; a tone has no soft token, so it
+            // takes a tint of its own colour (15%, not the 9% that read as nothing).
+            background: hover ? (tone === "default" ? C.accentSoft : `${accent}26`) : "transparent",
             color: accent,
             fontSize: FS.sm,
             fontWeight: FW.bold,

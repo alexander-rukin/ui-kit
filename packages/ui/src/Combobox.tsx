@@ -15,13 +15,19 @@
  */
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent } from "react";
-import { FS, FW, R, SP } from "@rukin/tokens";
+import { FS, FW, R, SP, SIZE } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { glassSurface } from "./glass";
+import { useHover } from "./useHover";
+import { FIELD_PAD_X, fieldBorder } from "./styles";
 import { Icon } from "./Icon";
+import { useFloatingClamp } from "./useFloatingClamp";
+import type { FieldAria } from "./FormField";
+import { useKitT } from "./strings";
 
 export type ComboboxOption = { value: string; label: string };
 
-export type ComboboxProps = {
+export type ComboboxProps = FieldAria & {
   value?: string;
   onChange?: (value: string) => void;
   options: ComboboxOption[];
@@ -38,19 +44,27 @@ export function Combobox({
   value,
   onChange,
   options,
-  placeholder = "Start typing…",
+  placeholder: placeholderProp,
   disabled,
-  emptyText = "Nothing found",
+  emptyText: emptyTextProp,
   width,
   id,
   style,
+  "aria-invalid": ariaInvalid,
+  "aria-describedby": ariaDescribedBy,
+  "aria-required": ariaRequired,
 }: ComboboxProps) {
-  const { C } = useTheme();
+  const t = useKitT();
+  const placeholder = placeholderProp ?? t("startTyping");
+  const emptyText = emptyTextProp ?? t("nothingFound");
+  const theme = useTheme();
+  const { C, PRIO } = theme;
   const autoId = useId();
   const baseId = id ?? autoId;
   const listId = `${baseId}-list`;
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   const committedLabel = useMemo(
     () => options.find((o) => o.value === value)?.label ?? "",
@@ -59,6 +73,8 @@ export function Combobox({
 
   const [query, setQuery] = useState(committedLabel);
   const [open, setOpen] = useState(false);
+  // No room under the field: the list opens above it; it never leaves the window.
+  const up = useFloatingClamp(listRef, open, { flip: true });
   const [highlight, setHighlight] = useState(0);
 
   // Keep the field text in sync when the committed value changes from outside.
@@ -120,11 +136,16 @@ export function Combobox({
     }
   };
 
-  const borderColor = disabled ? `${C.muted}55` : open ? C.accent : C.hairline;
+  // Same order as Input: disabled < default < focus; error (from a wrapping
+  // FormField) wins over all of them.
+  const invalid = Boolean(ariaInvalid);
+  const { hover, hoverProps } = useHover(disabled);
+  const borderColor = fieldBorder(C, { invalid, focused: open, disabled, hover }, PRIO.high.dot);
 
   return (
     <div ref={rootRef} style={{ position: "relative", width: width ?? "100%", ...style }}>
       <div
+        {...hoverProps}
         style={{
           display: "inline-flex",
           alignItems: "center",
@@ -133,9 +154,11 @@ export function Combobox({
           boxSizing: "border-box",
           border: `1.5px solid ${borderColor}`,
           borderRadius: R.md,
-          padding: "0 12px",
+          padding: `0 ${FIELD_PAD_X}px`,
+          minHeight: SIZE.field,
           background: disabled ? C.canvas : C.card,
-          boxShadow: open && !disabled ? `0 0 0 3px ${C.accentSoft}` : "none",
+          // Same as Input: the error state keeps its ring, in the error colour.
+          boxShadow: open && !disabled ? `0 0 0 3px ${invalid ? `${PRIO.high.dot}33` : C.accentSoft}` : "none",
           transition: "border-color .2s, box-shadow .2s",
         }}
       >
@@ -146,6 +169,9 @@ export function Combobox({
           aria-expanded={open}
           aria-controls={open ? listId : undefined}
           aria-autocomplete="list"
+          aria-invalid={invalid || undefined}
+          aria-describedby={ariaDescribedBy}
+          aria-required={ariaRequired}
           aria-activedescendant={open && filtered[highlight] ? `${baseId}-opt-${highlight}` : undefined}
           type="text"
           value={query}
@@ -169,6 +195,9 @@ export function Combobox({
             fontWeight: FW.medium,
             fontFamily: "inherit",
             color: disabled ? C.muted : C.ink,
+            // explicit caret: left on auto, iOS paints it with the webview tint Telegram sets for
+            // its own theme, so a light app in a dark Telegram got a white caret (the owner, 23.09)
+            caretColor: C.accent,
           }}
         />
         <Icon
@@ -181,21 +210,21 @@ export function Combobox({
 
       {open && (
         <ul
+          ref={listRef}
           id={listId}
           role="listbox"
           style={{
             position: "absolute",
             top: "calc(100% + 6px)",
+            ...(up ? { top: "auto", bottom: "calc(100% + 6px)" } : null),
             left: 0,
             right: 0,
             zIndex: 20,
             margin: 0,
             padding: SP[1],
             listStyle: "none",
-            background: C.card,
-            border: `1px solid ${C.hairline}`,
+            ...glassSurface(theme),
             borderRadius: R.md,
-            boxShadow: "0 8px 24px rgba(0,0,0,.16)",
             maxHeight: 260,
             overflowY: "auto",
           }}
@@ -227,8 +256,11 @@ export function Combobox({
                   borderRadius: R.sm,
                   fontSize: FS.base,
                   fontWeight: isSel ? FW.semibold : FW.medium,
-                  color: isSel ? C.accent : C.ink,
-                  background: isHi ? C.canvas : "transparent",
+                  // The label stays ink: the highlighted row sits on the hover fill,
+                  // where accent-coloured text falls below 4.5:1. Selection is shown
+                  // by the weight and the check mark.
+                  color: C.ink,
+                  background: isHi ? theme.GLASS.hover : "transparent",
                   cursor: "pointer",
                 }}
               >

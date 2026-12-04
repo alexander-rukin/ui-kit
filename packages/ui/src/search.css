@@ -1,0 +1,9 @@
+/* SearchInput draws its own clear button. The native one of type="search" is a
+ * pseudo-element: `-webkit-appearance: none` on the input does not remove it, so
+ * WebKit/Blink showed two crosses side by side (seen 23.09 in one of the apps). */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}

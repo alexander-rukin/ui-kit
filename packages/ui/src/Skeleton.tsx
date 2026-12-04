@@ -28,10 +28,15 @@ export type SkeletonProps = {
   style?: CSSProperties;
 };
 
-function shimmerStyle(C: Theme["C"], radius: number): CSSProperties {
+function shimmerStyle({ C, dark }: Theme, radius: number): CSSProperties {
   // base + a lighter band that sweeps across via background-position animation.
-  const base = C.faintLine;
-  const hi = C.dark ? "#4A4A4E" : "#F1F1F4";
+  // The band is one step LIGHTER than the base in both themes. The theme flag
+  // is read from the theme, not from C: `C.dark` does not exist, and reading it
+  // gave the dark theme the light theme's near-white band.
+  const base = C.track;
+  // Light theme: the page colour. It used to be `hairline`, which moved a step
+  // darker with the page (03.12.2026) and would have flattened the sweep.
+  const hi = dark ? C.controlBorder : C.canvas;
   return {
     borderRadius: radius,
     background: `linear-gradient(90deg, ${base} 25%, ${hi} 50%, ${base} 75%)`,
@@ -48,7 +53,7 @@ export function Skeleton({
   radius,
   style,
 }: SkeletonProps) {
-  const { C } = useTheme();
+  const theme = useTheme();
 
   if (variant === "circle") {
     const size = width ?? height ?? 40;
@@ -60,7 +65,7 @@ export function Skeleton({
             display: "block",
             width: size,
             height: height ?? size,
-            ...shimmerStyle(C, R.pill),
+            ...shimmerStyle(theme, R.pill),
             ...style,
           }}
         />
@@ -77,7 +82,7 @@ export function Skeleton({
             display: "block",
             width: width ?? "100%",
             height: height ?? 120,
-            ...shimmerStyle(C, radius ?? R.md),
+            ...shimmerStyle(theme, radius ?? R.md),
             ...style,
           }}
         />
@@ -98,7 +103,7 @@ export function Skeleton({
             width: i === rows - 1 && rows > 1 ? "60%" : width ?? "100%",
             height: height ?? 12,
             marginBottom: i === rows - 1 ? 0 : SP[2],
-            ...shimmerStyle(C, R.sm),
+            ...shimmerStyle(theme, R.sm),
           }}
         />
       ))}

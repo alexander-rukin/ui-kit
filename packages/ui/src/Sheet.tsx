@@ -1,7 +1,7 @@
 /**
  * Sheet - the bottom-sheet container (grabber + dimmed backdrop + slide-up).
  *
- * The shared sheet shell: card background, top corners
+ * Verbatim from the canon shared sheet styles: card background, top corners
  * radius lg, maxHeight 88% (FilterSheet uses 82%), backdrop rgba(0,0,0,.4),
  * "0 -8px 32px" shadow, and the sheetUp/fadeIn timings from MOTION tokens.
  * Content (task detail, filter sections, ...) is composed as children.
@@ -9,6 +9,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { R } from "@rukin/tokens";
 import { useTheme } from "./theme";
+import { GlassLayer } from "./glass";
 import type { Theme } from "./theme";
 import { keyframes, ANIM } from "./styles";
 import { usePullToClose } from "./usePullToClose";
@@ -17,7 +18,7 @@ export type SheetProps = {
   open: boolean;
   onClose: () => void;
   children: ReactNode;
-  /** Defaults to 88%; a filter sheet usually passes "82%". */
+  /** Canon default 88%; FilterSheet passes "82%". */
   maxHeight?: string;
 };
 
@@ -30,8 +31,9 @@ export function Sheet({ open, onClose, children, maxHeight = "88%" }: SheetProps
   return (
     <>
       <div onClick={onClose} style={overlay} />
-      <div ref={ref} style={sheet(C, maxHeight)} {...handlers}>
+      <div ref={ref} style={sheet(maxHeight)} {...handlers}>
         <style>{keyframes}</style>
+        <GlassLayer kind="sheet" />
         <div style={grabberWrap}>
           <div style={grabber(C)} />
         </div>
@@ -49,13 +51,12 @@ const overlay: CSSProperties = {
   animation: ANIM.fadeIn,
 };
 
-const sheet = (C: Theme["C"], maxHeight: string): CSSProperties => ({
+const sheet = (maxHeight: string): CSSProperties => ({
   position: "absolute",
   left: 0,
   right: 0,
   bottom: 0,
   zIndex: 10,
-  background: C.card,
   borderRadius: `${R.lg}px ${R.lg}px 0 0`,
   maxHeight,
   display: "flex",

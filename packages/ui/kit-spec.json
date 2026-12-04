@@ -1,0 +1,3527 @@
+{
+  "package": "@rukin/ui",
+  "generated_by": "packages/ui/scripts/build-kit-spec.mjs",
+  "hand_edit": "no - the generator overwrites this file",
+  "theme": {
+    "access": "const { C, PRIO, STATUS, dark } = useTheme()",
+    "flag": "dark comes next to C, not inside it",
+    "provider": "<ThemeProvider dark={boolean}>",
+    "colours": [
+      "ink",
+      "body",
+      "muted",
+      "faintLine",
+      "hairline",
+      "controlBorder",
+      "track",
+      "bg",
+      "card",
+      "canvas",
+      "hover",
+      "hoverSoft",
+      "hoverOverlay",
+      "appBg",
+      "accent",
+      "accentFill",
+      "focusRing",
+      "accentSoft",
+      "accentOnSoft",
+      "onAccent",
+      "shadow",
+      "shadowOverlay"
+    ],
+    "prio": [
+      "high",
+      "med",
+      "low"
+    ]
+  },
+  "scales": {
+    "FS": {
+      "xs": 12,
+      "sm": 13,
+      "base": 15,
+      "lg": 17,
+      "xl": 22,
+      "xxl": 27,
+      "field": 16
+    },
+    "FW": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "heavy": 800
+    },
+    "R": {
+      "sm": 10,
+      "md": 16,
+      "lg": 24,
+      "pill": 999
+    },
+    "SP": {
+      "1": 4,
+      "2": 8,
+      "3": 12,
+      "4": 16,
+      "5": 20,
+      "6": 24,
+      "7": 32,
+      "8": 48
+    },
+    "SIZE": {
+      "field": 48
+    },
+    "FONT": {
+      "sans": "'Google Sans Flex', 'Golos Text', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif"
+    },
+    "MOTION": {
+      "duration": {
+        "pop": "150ms",
+        "fade": "250ms",
+        "sheet": "320ms",
+        "swipe": "350ms"
+      },
+      "easing": {
+        "standard": "cubic-bezier(0.3, 0.8, 0.3, 1)",
+        "ease": "ease"
+      }
+    },
+    "STATUS": {
+      "inbox": {
+        "label": "inbox",
+        "dot": "#9A9AA3"
+      },
+      "progress": {
+        "label": "in progress",
+        "dot": "#2F6FE0"
+      },
+      "review": {
+        "label": "review",
+        "dot": "#7A5FC0"
+      },
+      "done": {
+        "label": "done",
+        "dot": "#2FA855"
+      }
+    }
+  },
+  "exports": [
+    "ANIM",
+    "Accordion",
+    "Alert",
+    "AppHeader",
+    "AppIcon",
+    "Author",
+    "Badge",
+    "Banner",
+    "Breadcrumbs",
+    "Button",
+    "ButtonGroup",
+    "Card",
+    "CardGrid",
+    "Carousel",
+    "Checkbox",
+    "Chip",
+    "Combobox",
+    "ConfirmDialog",
+    "DEFAULT_LANG",
+    "DatePicker",
+    "DetailSheet",
+    "Divider",
+    "Drawer",
+    "EmptyState",
+    "FLOAT_MARGIN",
+    "FONT",
+    "FS",
+    "FW",
+    "FavStar",
+    "FormField",
+    "GlassLayer",
+    "Grid",
+    "Icon",
+    "Input",
+    "LANG_KEY",
+    "LangProvider",
+    "LangToggle",
+    "Link",
+    "List",
+    "ListRow",
+    "MOTION",
+    "Menu",
+    "Modal",
+    "Notification",
+    "Orb",
+    "Pagination",
+    "Pill",
+    "Popover",
+    "PrioTag",
+    "Progress",
+    "R",
+    "Radio",
+    "RadioGroup",
+    "SP",
+    "STATUS",
+    "SearchInput",
+    "Select",
+    "Sheet",
+    "Skeleton",
+    "Slider",
+    "Spinner",
+    "Stack",
+    "Stepper",
+    "Switch",
+    "Table",
+    "Tabs",
+    "Tag",
+    "Textarea",
+    "ThemeCtx",
+    "ThemeProvider",
+    "ThemeToggle",
+    "Tile",
+    "Toast",
+    "ToastProvider",
+    "ToneIcon",
+    "Tooltip",
+    "convexHull",
+    "firstLineBox",
+    "firstLineIcon",
+    "glassSurface",
+    "inConvex",
+    "keyframes",
+    "pickLang",
+    "safePolygon",
+    "toneColors",
+    "useFloatingClamp",
+    "useFocusVisible",
+    "useHover",
+    "useHoverIndex",
+    "useLang",
+    "useLangPref",
+    "useLongPressReorder",
+    "usePullToClose",
+    "useSafeArea",
+    "useSwipeTabs",
+    "useT",
+    "useTheme",
+    "useToast"
+  ],
+  "components": [
+    {
+      "name": "Accordion",
+      "file": "src/Accordion.tsx",
+      "summary": "Accordion - collapsible sections (spoilers).",
+      "doc": "Accordion - collapsible sections (spoilers).\n\nEach item is a { id, title, content } row: a header button toggles a region\nopen/closed, the chevron rotates, and the height animates. In \"single\" mode\n(default) opening one closes the rest; \"multiple\" lets several stay open.\nControlled via `openIds` + `onOpenChange`, or uncontrolled via `defaultOpenIds`.\n\nThe open/close height transition uses the grid-template-rows 0fr->1fr trick so\nno height measuring is needed and it animates smoothly at any content size.\nAccessibility: header is a real <button aria-expanded aria-controls>, the panel\nis role=\"region\" aria-labelledby the header. Colours from the theme, radii from\ntokens; both themes.",
+      "props": [
+        {
+          "name": "items",
+          "type": "AccordionItem[]",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "mode",
+          "type": "\"single\" | \"multiple\"",
+          "optional": true,
+          "doc": "\"single\" (default) closes others on open; \"multiple\" allows many open.",
+          "default": "\"single\""
+        },
+        {
+          "name": "openIds",
+          "type": "string[]",
+          "optional": true,
+          "doc": "Controlled set of open ids.",
+          "default": null
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(openIds: string[]) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "defaultOpenIds",
+          "type": "string[]",
+          "optional": true,
+          "doc": "Uncontrolled initial open ids.",
+          "default": "[]"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "mode": [
+          "single",
+          "multiple"
+        ]
+      }
+    },
+    {
+      "name": "Alert",
+      "file": "src/Alert.tsx",
+      "summary": "Alert / Infobox - a static in-flow notice (not an overlay).",
+      "doc": "Alert / Infobox - a static in-flow notice (not an overlay).\n\nFour tones (info / success / warning / error) resolve their colours from the\ntheme via toneColors: a soft tinted surface with a thin tinted border, a\ntone icon, a readable title and body. No thick left accent bar: on a rounded\nbox it read as a heavy curved stripe. `onClose` adds a dismiss × in the\ncorner. The icon is a placeholder disc until the W4 icon family lands.\n\nrole=\"status\" (info/success) / role=\"alert\" (warning/error) so assistive tech\nannounces it appropriately. Colours from the theme; radii/spacing from tokens.",
+      "props": [
+        {
+          "name": "tone",
+          "type": "FeedbackTone",
+          "optional": true,
+          "doc": "",
+          "default": "\"info\""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "doc": "Optional bold heading above the body.",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": true,
+          "doc": "When set, shows a dismiss × that calls this.",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "AppHeader",
+      "file": "src/AppHeader.tsx",
+      "summary": "AppHeader - one header for all mini apps of the host app: it sticks to the top,",
+      "doc": "AppHeader - one header for all mini apps of the host app: it sticks to the top,\nthe title with a subtitle on the left, actions on the right, an optional second\nrow (chips, search).\n\nWHY: before this the header was written by hand in every app - nine nearly\nidentical copies that had already drifted apart: in some the offset was set\nwith a margin (and cards slid through the transparent gap under the stuck\nheader), in some the header did not stick at all, and the theme icons were\nduplicated seven times. Fixes had to be repeated file by file, and some places\nalways stayed old.\n\nThe invariant this component exists for: a sticky block has NO outer margins.\nThe margin of a sticky element is not part of its box - the background ends\nearlier, and the content shows through the gap. All distances are padding\ninside, nothing else. Do not add a margin through style.",
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The line under the title: section description, counter, update time.",
+          "default": null
+        },
+        {
+          "name": "overline",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A small line ABOVE the title (one app puts the date there).",
+          "default": null
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "To the left of the title: status dot, back button, avatar.",
+          "default": null
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Buttons on the right. Canonical order: own actions, theme, back to the host app.",
+          "default": null
+        },
+        {
+          "name": "below",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Second row under the title: filter chips, search. Sticks along with the header.",
+          "default": null
+        },
+        {
+          "name": "bleed",
+          "type": "number",
+          "optional": true,
+          "doc": "Stretch the background past the parent's side padding (when the header sits",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "AppIcon",
+      "file": "src/AppIcon.tsx",
+      "summary": "AppIcon - the launcher tile icon of an app in the hub.",
+      "doc": "AppIcon - the launcher tile icon of an app in the hub.\n\nA 46x46 rounded square filled with the app's own two-stop gradient (a brand\nmark, the same in both themes) and a white glyph on top. The gradients live\nin the optional token layer (app-icon.tone.<app>), the glyphs here, so the\nhub and any app header draw the same mark from one source.\n\nThe gradient id comes from useId: two copies of one icon on a page (the\nfavourites tab next to the full list) no longer share an id.",
+      "props": [
+        {
+          "name": "name",
+          "type": "AppIconName",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "doc": "Rendered size in px; the drawing stays on its 46 grid.",
+          "default": "46"
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Author",
+      "file": "src/Author.tsx",
+      "summary": "Author - a person/agent byline with an optional timestamp.",
+      "doc": "Author - a person/agent byline with an optional timestamp.\nPeople are monochrome; the single coloured exception is an agent (violet plus\na \"◆\" marker), carried by the theme's AUTHORS map. This is the kit's agent tag.\n\n`name` is the label shown to the reader, `kind` picks the style - so an app\nprints any name in any language without adding a case to the kit.",
+      "props": [],
+      "variants": {}
+    },
+    {
+      "name": "Badge",
+      "file": "src/Badge.tsx",
+      "summary": "Badge - a small count pill or status dot.",
+      "doc": "Badge - a small count pill or status dot.\n\nStandalone (inline count/dot) or attached to a child element (positioned in a\ncorner via `placement`). Tones: default (neutral), accent, success, warning,\nerror. `dot` drops the number for a bare indicator; `count` over `max` shows\n\"max+\". Colours from the theme, radii from tokens; both themes.\n\nTwo colour sets, because a count and a dot ask for different things:\n  - a count is TEXT on a fill, so it takes the theme's SOLID pairs (and\n    accentFill), each tuned to 4.5:1 with its own text colour. White on the\n    vivid status colours was 2.1:1 on amber and 3.1:1 on green;\n  - a dot carries no text, so it keeps the vivid status colour.\n\nAn attached badge is centred ON the corner of the child and is smaller than\na standalone one, with a ring of the surface colour: a 20px badge pushed 35%\noff the corner covered most of a 24px icon.",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "optional": true,
+          "doc": "Number to show; omit for a dot or a wrapper-only badge.",
+          "default": null
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Bare indicator dot with no number.",
+          "default": "false"
+        },
+        {
+          "name": "tone",
+          "type": "BadgeTone",
+          "optional": true,
+          "doc": "",
+          "default": "\"default\""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "doc": "Cap the number (e.g. max=99 -> \"99+\").",
+          "default": "99"
+        },
+        {
+          "name": "showZero",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Render even when count is 0 (default hides at 0).",
+          "default": "false"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "When set, the badge floats in this corner of the child.",
+          "default": null
+        },
+        {
+          "name": "placement",
+          "type": "BadgePlacement",
+          "optional": true,
+          "doc": "",
+          "default": "\"top-right\""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "tone": [
+          "default",
+          "accent",
+          "success",
+          "warning",
+          "error"
+        ],
+        "placement": [
+          "top-right",
+          "top-left",
+          "bottom-right",
+          "bottom-left"
+        ]
+      }
+    },
+    {
+      "name": "Banner",
+      "file": "src/Banner.tsx",
+      "summary": "Banner - a full-width announcement strip.",
+      "doc": "Banner - a full-width announcement strip.\n\nWhere Alert is an inline block sized to its content, Banner spans the whole\nwidth of its container - the page-top / section-top system notice. Four tones\n(info / success / warning / error) resolve their colours from the theme via\ntoneColors: a soft tinted fill, a vivid tone icon, readable text, an optional\ninline action and an optional dismiss ×.\n\nrole=\"status\" (info/success) / role=\"alert\" (warning/error). Colours from the\ntheme; radii/spacing from tokens.",
+      "props": [
+        {
+          "name": "tone",
+          "type": "FeedbackTone",
+          "optional": true,
+          "doc": "",
+          "default": "\"info\""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Inline action element (usually a Button/Link) shown before the ×.",
+          "default": null
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": true,
+          "doc": "When set, shows a dismiss × that calls this.",
+          "default": null
+        },
+        {
+          "name": "square",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Square off the corners for a flush page-top strip. Default false (radius).",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Breadcrumbs",
+      "file": "src/Breadcrumbs.tsx",
+      "summary": "Breadcrumbs - the trail of ancestor pages leading to the current one.",
+      "doc": "Breadcrumbs - the trail of ancestor pages leading to the current one.\n\nEach item is { label, href?, onClick? }. All but the last render as muted\nlinks (accent on hover/focus via state); the last is the current page - not\nclickable, inked and semibold. A chevron-right glyph separates them. When the\ntrail is longer than `maxItems`, the middle collapses into a \"…\" that expands\non click, always keeping the first crumb and the last `tailCount`.\n\n<nav aria-label> + an ordered list; the current crumb carries aria-current.\nColours from the theme; sizing from tokens.",
+      "props": [
+        {
+          "name": "items",
+          "type": "Crumb[]",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "maxItems",
+          "type": "number",
+          "optional": true,
+          "doc": "Collapse the middle into \"…\" when there are more crumbs than this. Default 0 = never.",
+          "default": "0"
+        },
+        {
+          "name": "tailCount",
+          "type": "number",
+          "optional": true,
+          "doc": "How many trailing crumbs to always keep visible when collapsed. Default 1.",
+          "default": "1"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Button",
+      "file": "src/Button.tsx",
+      "summary": "Button - unifies the canon's button shapes into one component.",
+      "doc": "Button - unifies the canon's button shapes into one component.\n\n  primary   - accent-filled CTA (canon \"Show\" sheet button): radius md,\n              white text. `fullWidth` matches the canon full-bleed footer CTA.\n  secondary - raised neutral surface: gradient face, top highlight, soft shadow.\n  tonal     - soft tint fill + readable text of the same tone (lighter than\n              primary). Tints the accent by default; pass `toneColor` (hex) to\n              match a context (e.g. a banner passes its own tone) - the text\n              shade is derived from it, the caller passes one colour.\n  icon      - round icon button. `tone` covers the canon flavours:\n              surface (header iconBtn: the raised neutral face),\n              accent (send), accentSoft (Telegram), muted (menu \"…\": quiet\n              neutral fill), outline (ring, no fill or shadow: a control inside a card).\n  fab       - large round accent floating action button (canon \"+\" FAB).\n\nInteraction, driven by POINTER events so press works on touch as well as\nmouse; none of it applies while disabled:\n  - raised neutral buttons (secondary, icon surface) swap their gradient\n    for the hover / pressed step of it, the outline icon button takes the\n    theme's `hover` fill. A brightness filter cannot do this job in the dark\n    theme: 8% off a near-black card is no visible change at all;\n  - coloured buttons keep a colour-agnostic `filter`. It darkens, except for\n    the soft fills of the dark theme (tonal, accentSoft, muted), which are\n    near-black already and lighten instead. A solid accent fill darkens in\n    both themes: lighter, it would drop its white text under 4.5:1;\n  - press adds a stronger step and a slight `scale`, and takes away the\n    shadow under the button: it is pushed down to the surface.\n\nThe highlight (\"gleam\"): every raised button is a gradient face with a\nlight line on its top inner edge and a soft neutral shadow, from the theme's\nRAISED tokens. Neutral faces (secondary, icon surface) and accent ones\n(primary, fab, icon accent) get the whole set; tinted ones (tonal, icon\naccentSoft / muted) only the top line; the outline icon button stays flat.\nThese buttons have no border: a gradient under a transparent border repeats\ninto it, and the inset highlight would sit a border's width inside the edge.\nEDGE goes into the padding in place of the border. The border was written\nas 1.5px and at 1x came out 1px wide (measured: md was 48px tall), because\na browser snaps borders to whole device pixels - so the height followed the\nscreen. Padding is not snapped: with EDGE = 1 a md button is 48px on every\nscreen, the height of a field (SIZE.field).\nA caller that repaints a neutral button through `style.background` gets the\nflat bordered button back: the highlight is tuned for the kit's own face.\n\nText buttons are never pills: sm takes radius R.sm (R.md is half its height),\nmd and lg take R.md. The pill is kept for icon buttons and the FAB.\n\nprimary / secondary accept `leftIcon` / `rightIcon` to sit an icon beside the\nlabel in a flex row (gap from the SP token); the icon side of the button\ntakes the vertical padding, not the label one. The icon-only `icon` variant\nis unchanged.\n\nAll colours come from the theme; sizes/radii from tokens.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "variant",
+          "type": "ButtonVariant",
+          "optional": true,
+          "doc": "",
+          "default": "\"primary\""
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "optional": true,
+          "doc": "primary / secondary: stretch to container width (canon footer CTA).",
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "doc": "icon: square size in px (canon header 38, sheet circle 40).",
+          "default": "38"
+        },
+        {
+          "name": "scale",
+          "type": "ButtonScale",
+          "optional": true,
+          "doc": "primary / secondary / tonal: text-button size scale (default md).",
+          "default": "\"md\""
+        },
+        {
+          "name": "tone",
+          "type": "IconTone",
+          "optional": true,
+          "doc": "icon: colour flavour.",
+          "default": "\"surface\""
+        },
+        {
+          "name": "toneColor",
+          "type": "string",
+          "optional": true,
+          "doc": "tonal: base colour of the tint (hex). Defaults to the theme accent.",
+          "default": null
+        },
+        {
+          "name": "leftIcon",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "primary / secondary: icon rendered before the label.",
+          "default": null
+        },
+        {
+          "name": "rightIcon",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "primary / secondary: icon rendered after the label.",
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "variant": [
+          "primary",
+          "secondary",
+          "tonal",
+          "icon",
+          "fab"
+        ],
+        "scale": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "tone": [
+          "surface",
+          "accent",
+          "accentSoft",
+          "muted",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "ButtonGroup",
+      "file": "src/ButtonGroup.tsx",
+      "summary": "ButtonGroup - buttons joined edge-to-edge into one segmented control.",
+      "doc": "ButtonGroup - buttons joined edge-to-edge into one segmented control.\n\nTwo modes:\n - Wrapper: pass Button children; the group flattens their touching corners\n   (only the outer edges stay rounded, at the radius of the buttons' own\n   scale) and collapses the doubled borders by overlapping them by exactly\n   one border width. Good for a toolbar of related actions.\n - Segmented: pass `items` + `value` + `onChange` for a single-choice control\n   (radio-like); the active segment takes the accent, the rest are neutral.\n   role=\"radiogroup\" / aria-checked so AT reads the selection.\n\nColours from the theme, radii from tokens; both themes.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Wrapper mode: Button children to fuse.",
+          "default": null
+        },
+        {
+          "name": "items",
+          "type": "SegmentItem[]",
+          "optional": true,
+          "doc": "Segmented mode: single-choice options.",
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "fill",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Segmented mode: stretch to the container, segments share the width equally.",
+          "default": "false"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Card",
+      "file": "src/Card.tsx",
+      "summary": "Card - the surface container.",
+      "doc": "Card - the surface container.\n\nDefault = the tasks canon card shell (card background, radius md, soft shadow\nin light theme / hairline border in dark, overflow hidden). Two opt-in layers:\n  - accentBar: the canon left priority bar (4px) + 6px content inset.\n  - glass: gym's opt-in glassmorphism tier (backdrop blur) from the optional\n    token layer. NOT part of the tasks canon default - pass explicitly.\n\nThe task-specific content (title, steps, progress, PrioTag, Tags, ...) is\ncomposed as children; this component owns only the visual surface.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "glass",
+          "type": "GlassTier",
+          "optional": true,
+          "doc": "Opt-in glassmorphism tier (gym layer). Omit for the flat tasks canon look.",
+          "default": null
+        },
+        {
+          "name": "accentBar",
+          "type": "string",
+          "optional": true,
+          "doc": "Left priority bar colour; adds the canon 6px content inset when set.",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "Escape hatch for per-instance overrides (e.g. drop the default margin).",
+          "default": null
+        }
+      ],
+      "variants": {
+        "glass": [
+          "subtle",
+          "card",
+          "raised",
+          "overlay"
+        ]
+      }
+    },
+    {
+      "name": "CardGrid",
+      "file": "src/CardGrid.tsx",
+      "summary": "CardGrid - a responsive grid of face-cards.",
+      "doc": "CardGrid - a responsive grid of face-cards.\n\nA thin layout wrapper: it owns spacing (the `gap` from tokens) and the column\ntrack, nothing visual. Feed it <Card> children. Because Card carries a default\nmarginBottom for stacked lists, in a grid pass each Card style={{ marginBottom: 0 }}\nso the grid gap is the single source of rhythm (see the kit demo).",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "minColWidth",
+          "type": "number",
+          "optional": true,
+          "doc": "Minimum card width before wrapping to a new column.",
+          "default": "240"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Carousel",
+      "file": "src/Carousel.tsx",
+      "summary": "Carousel - a horizontal image/slide slider with swipe, arrows and dot dots.",
+      "doc": "Carousel - a horizontal image/slide slider with swipe, arrows and dot dots.\n\nSlides come either as `items` (image objects {src, alt}) or as arbitrary\n`slides` (ReactNode[]). One slide is shown at a time; the track snaps between\nthem. Interaction mirrors DetailSheet's proven pointer mechanics but on the X\naxis: during a drag the track transform is mutated imperatively with the\ntransition off (no re-render per move), and on release a threshold decides\nwhether to advance. Prev/next arrows and clickable dots also move it, and when\nthe strip is focused the left/right arrow keys step through.\n\nAccessibility: role=\"group\" aria-roledescription=\"carousel\", dots are labelled\nbuttons with aria-current. Colours from the theme, radii from tokens; both\nthemes.",
+      "props": [
+        {
+          "name": "items",
+          "type": "CarouselImage[]",
+          "optional": true,
+          "doc": "Image slides (convenience). Ignored when `slides` is provided.",
+          "default": null
+        },
+        {
+          "name": "slides",
+          "type": "ReactNode[]",
+          "optional": true,
+          "doc": "Arbitrary slides; takes precedence over `items`.",
+          "default": null
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": true,
+          "doc": "Controlled active index.",
+          "default": null
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "optional": true,
+          "doc": "Uncontrolled initial index.",
+          "default": "0"
+        },
+        {
+          "name": "height",
+          "type": "number | string",
+          "optional": true,
+          "doc": "Slide viewport height (default 260).",
+          "default": "260"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Checkbox",
+      "file": "src/Checkbox.tsx",
+      "summary": "Checkbox - a custom checkbox with an optional label.",
+      "doc": "Checkbox - a custom checkbox with an optional label.\n\nStates: unchecked / checked / indeterminate / disabled. Checked fills with the\naccent and shows a white tick; indeterminate (a mixed/partial set) fills the\nsame accent but draws a horizontal dash instead of the tick; unchecked is a\nbox with the control border on the card surface (mirrors the Chip idle ->\nactive aesthetic). The box sits on the FIRST line of the label, however many\nlines the label wraps to. Colours from the theme, radius/sizes from tokens.\nRendered as a real <label>+<input> so it stays keyboard- and\nscreenreader-accessible; `indeterminate` is mirrored onto the native input via\na ref so assistive tech reports the mixed state.",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Mixed/partial state: filled box with a dash. Ignored when `checked`.",
+          "default": "false"
+        },
+        {
+          "name": "onChange",
+          "type": "(checked: boolean) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Chip",
+      "file": "src/Chip.tsx",
+      "summary": "Chip - a selectable filter chip.",
+      "doc": "Chip - a selectable filter chip.\n\n  filter (default) - rectangular, accent border + accentSoft fill when active.\n                     Verbatim from the FilterSheet Chip in the canon.\n  tab              - pill that reads as a tab row: the active one is filled\n                     solid with the accent, idle ones sit on the card colour.\n                     This is the shape the gallery app uses for its category\n                     row, and it is what a swipeable tab strip should look\n                     like across the apps. `count` appends a dimmed number.\n\nTakes a ref so a scrolling chip row can pull the active chip into view\n(scrollIntoView) after the tab is switched by a swipe, not by a tap.\nflexShrink/nowrap keep chips at their own width inside such a row.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "variant",
+          "type": "ChipVariant",
+          "optional": true,
+          "doc": "",
+          "default": "\"filter\""
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "optional": true,
+          "doc": "Dimmed counter after the label (tab variant reads best with it).",
+          "default": null
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A small picture before the label (an item icon on a material filter).",
+          "default": null
+        }
+      ],
+      "variants": {
+        "variant": [
+          "filter",
+          "tab"
+        ]
+      }
+    },
+    {
+      "name": "Combobox",
+      "file": "src/Combobox.tsx",
+      "summary": "Combobox (Autocomplete) - a text input with a filterable dropdown of options.",
+      "doc": "Combobox (Autocomplete) - a text input with a filterable dropdown of options.\n\nLike Select, but the trigger is a real text field: typing filters the option\nlist by label (case-insensitive substring), and picking an option (click,\nEnter on the highlight) commits its value. Arrow keys move the highlight,\nEnter selects, Escape closes (restoring the committed label), and a click\noutside dismisses it. Roles: input role=\"combobox\" + a role=\"listbox\" of\nrole=\"option\" rows with aria-activedescendant on the highlighted one.\n\nControlled by `value` (the committed option value); the visible query text is\nmanaged internally and re-synced to the committed label on close.\n\nAll colours from the theme; sizes/radii from tokens; both themes.",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "options",
+          "type": "ComboboxOption[]",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "optional": true,
+          "doc": "Text shown in the empty dropdown when nothing matches.",
+          "default": null
+        },
+        {
+          "name": "width",
+          "type": "number | string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-invalid\"",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-describedby\"",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-required\"",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "ConfirmDialog",
+      "file": "src/Modal.tsx",
+      "summary": "Modal (Dialog) - a centred overlay dialog, and ConfirmDialog, a thin wrapper",
+      "doc": "Modal (Dialog) - a centred overlay dialog, and ConfirmDialog, a thin wrapper\nfor a yes/no confirmation.\n\nModal: a backdrop + a centred card with an optional title, a close ×, body\n(children) and an optional sticky footer (usually Buttons). It closes on Esc\n(closeOnEsc), on a backdrop click (closeOnOverlay) and via the ×. While open\nit locks body scroll and traps Tab focus inside the dialog; on open it moves\nfocus into the dialog and restores it to the previously focused element on\nclose. role=\"dialog\" aria-modal, aria-labelledby wired to the title.\n\nConfirmDialog: title + message + Cancel/Confirm. `danger` turns the\nconfirm button red (from the PRIO.high token). `onConfirm` runs then closes.\n\nColours from the theme; radii/spacing from tokens; both themes.",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "message",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "danger",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Red confirm button for destructive actions.",
+          "default": "false"
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "DatePicker",
+      "file": "src/DatePicker.tsx",
+      "summary": "DatePicker - a date field with a dropdown month calendar.",
+      "doc": "DatePicker - a date field with a dropdown month calendar.\n\nA trigger button (Select-styled) shows the chosen date (DD.MM.YYYY) or a\nplaceholder plus a calendar icon. Opening reveals a month grid: prev/next\nchevrons step the month, a Monday-first week, today ringed, the selected day\nfilled with the accent. Picking a day commits it and closes; a click outside\nor Escape closes. Keyboard inside the grid: arrows move day-by-day (crossing\nmonth edges), PageUp/PageDown change month, Enter selects, Escape closes.\n\n`value` accepts a Date or an ISO \"YYYY-MM-DD\" string; `onChange` emits an ISO\n\"YYYY-MM-DD\" string. Built on plain JS Date - no third-party date library.\n\nAll colours from the theme; sizes/radii from tokens; both themes.",
+      "props": [
+        {
+          "name": "value",
+          "type": "Date | string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(iso: string) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "width",
+          "type": "number | string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-invalid\"",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-describedby\"",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-required\"",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "DetailSheet",
+      "file": "src/DetailSheet.tsx",
+      "summary": "DetailSheet - a bottom-sheet with an internally scrolling body, swipe-down to",
+      "doc": "DetailSheet - a bottom-sheet with an internally scrolling body, swipe-down to\nclose, and a sticky footer for actions.\n\nThe visual shell (card surface, top corners radius lg, backdrop, slide-up\ntiming, grabber) matches the canon Sheet. The interaction mechanics are ported\nverbatim from a proven gallery page:\n  - the sheet element itself is the scroll container (overflow-y: auto);\n  - a drag only pulls the sheet when it is scrolled to the very top (atTop\n    guard) and the gesture goes down, otherwise it is a normal content scroll;\n  - during the drag we mutate transform imperatively with transition off (no\n    re-render per touchmove), release restores the transition;\n  - past a 90px threshold the release closes the sheet.\nThe footer (actions prop) is sticky at the bottom of that scroll container.\n\nColours from the theme, radius/timings from tokens.",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Sheet heading at the top of the body (FS.xl heavy), the same in every app",
+          "default": null
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Sticky footer content (usually Buttons). Omit for a footerless sheet.",
+          "default": null
+        },
+        {
+          "name": "maxHeight",
+          "type": "string",
+          "optional": true,
+          "doc": "Canon default 88%.",
+          "default": "\"88%\""
+        },
+        {
+          "name": "grabberOverlay",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Lay the grabber over the content instead of reserving a strip above it.",
+          "default": "false"
+        },
+        {
+          "name": "onEdgeBack",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Swipe from the left screen edge = go back one step, the iOS system gesture.",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Divider",
+      "file": "src/Divider.tsx",
+      "summary": "Divider - a hairline rule that separates content.",
+      "doc": "Divider - a hairline rule that separates content.\n\n`orientation` horizontal (default, full-width rule) or vertical (a thin rule\nfor side-by-side content - give the row a height). A horizontal divider may\ncarry a centred `label` (\"or\"): the rule then splits into two segments with\nthe muted label between them. Colour is a ~33% tint of the theme `muted` tone -\nsitting between hairline and text so the rule reads clearly on both the card\nand the grey canvas, in both themes; spacing from tokens. Renders\nrole=\"separator\" with the right aria-orientation.",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "optional": true,
+          "doc": "",
+          "default": "\"horizontal\""
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Horizontal only: a centred label between two rule segments.",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    {
+      "name": "Drawer",
+      "file": "src/Drawer.tsx",
+      "summary": "Drawer (side sheet) - a panel that slides in from an edge over a backdrop.",
+      "doc": "Drawer (side sheet) - a panel that slides in from an edge over a backdrop.\n\nSame overlay mechanics as Modal / DetailSheet - fixed position, dimmed\nbackdrop, closes on Esc (closeOnEsc), backdrop click (closeOnOverlay) and the\n× ; while open it locks body scroll, traps Tab focus inside and restores focus\nto the trigger on close - but the card is pinned to a `side` (left / right /\ntop / bottom) and slides in from there. Header (title + ×) + scrolling content\n+ optional sticky footer.\n\nrole=\"dialog\" aria-modal, aria-labelledby wired to the title. Colours from the\ntheme; radii/timings from tokens; both themes.",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "side",
+          "type": "DrawerSide",
+          "optional": true,
+          "doc": "",
+          "default": "\"right\""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Sticky footer content, usually Buttons.",
+          "default": null
+        },
+        {
+          "name": "closeOnOverlay",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": "true"
+        },
+        {
+          "name": "closeOnEsc",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": "true"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "doc": "Panel size along its axis in px (width for left/right, height for top/bottom). Default 360.",
+          "default": "360"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "side": [
+          "left",
+          "right",
+          "top",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "name": "EmptyState",
+      "file": "src/EmptyState.tsx",
+      "summary": "EmptyState - a centred placeholder for \"no data yet\" screens.",
+      "doc": "EmptyState - a centred placeholder for \"no data yet\" screens.\n\nSlots: an illustration/icon (`icon`; a soft framed placeholder disc is used if\nomitted), a title, a supporting description, and an optional `action` (usually\na Button). Everything is centred in a column with muted supporting text.\n\nColours from the theme; radii/spacing from tokens; both themes.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Illustration or icon node; a placeholder is shown if omitted.",
+          "default": null
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Optional call-to-action, usually a Button.",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "FavStar",
+      "file": "src/FavStar.tsx",
+      "summary": "FavStar - the favourite marker used across the host app and the card showcases.",
+      "doc": "FavStar - the favourite marker used across the host app and the card showcases.\n\nA rounded five-point star, not the ★ glyph: the glyph rendered small and\nneedle-sharp (the owner, 27.07). Drawn with a round-joined stroke, which both\nfattens the points and doubles as the outline.\n\nThe amber is intentionally theme-constant (amber-400 / amber-500 from the\ntoken primitives, which tokens.ts does not export) - a status mark reads the\nsame in light and dark. Lives in the kit so every surface that marks a\nfavourite shows the SAME star: Tile (the host app), card grids (a gallery app)\nand the favourite toggle of a recipes app.\n\n`filled={false}` is the empty half of a toggle button - same outline, no\namber fill - so a surface with an explicit toggle does not have to draw its\nown star for the \"not a favourite yet\" state.\n\n`onPhoto` adds the drop shadow the star needs when it sits over a photograph\n(the gallery and recipes card grids) - amber on a bright photo otherwise sinks\ninto it. It lives here rather than in each app's wrapper span so the two\ngrids cannot drift apart; a flat tile (the host app) leaves it off.",
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "doc": "Pixel size of the square icon box.",
+          "default": "22"
+        },
+        {
+          "name": "filled",
+          "type": "boolean",
+          "optional": true,
+          "doc": "false - hollow outline (the \"not a favourite\" half of a toggle).",
+          "default": "true"
+        },
+        {
+          "name": "emptyColor",
+          "type": "string",
+          "optional": true,
+          "doc": "Outline colour while hollow; default white, for photos / accent fills.",
+          "default": "\"#fff\""
+        },
+        {
+          "name": "onPhoto",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Star sits over a photo - add the shadow that keeps it readable.",
+          "default": "false"
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "FormField",
+      "file": "src/FormField.tsx",
+      "summary": "FormField - a labelled wrapper that gives any control the same label /",
+      "doc": "FormField - a labelled wrapper that gives any control the same label /\nrequirement / hint / error scaffolding and wires up the a11y relationships.\n\nIt generates an id, renders a <label htmlFor> above the control, and clones\nthe single child control to inject that `id`, `aria-describedby` (pointing at\nthe hint and/or error text) and `aria-invalid` when in error. A `*` marks\nrequired fields; `error` (a string) replaces the hint with a red message.\n\nThe kit's controls (Input / Textarea / SearchInput / Select / Combobox /\nDatePicker) take that wiring through `FieldAria`: they put the attributes on\ntheir native element and draw the error border from `aria-invalid`, so a\nfield in error is red without the caller repeating `error` on the control.\nA native <input> child gets the same attributes directly.\n\nColours from the theme; sizes from tokens.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Marks the field required: appends a red * and sets aria-required on the control.",
+          "default": null
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Helper text under the control (hidden when `error` is set).",
+          "default": null
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Error message under the control (red) + red control via aria-invalid.",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "The control element (Input, Select, …). Cloned to receive id + aria wiring.",
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "doc": "Override the generated control id.",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "GlassLayer",
+      "file": "src/glass.tsx",
+      "summary": "Glass - the translucent surface of everything that floats above the page:",
+      "doc": "Glass - the translucent surface of everything that floats above the page:\nmenus, option lists, popovers, toasts, sheets, dialogs, the sticky header.\nCards, rows and fields stay solid.\n\nTwo ways to apply it:\n - <GlassLayer> is a separate layer behind the content. The default choice:\n   an element with its own `backdrop-filter` traps `position: fixed` children\n   and cuts nested glass (a submenu, a menu in the header) off from the page,\n   so that glass would have nothing to blur. The parent needs a `position`\n   and a `z-index` - the layer sits at -1 inside it.\n - glassSurface() paints the element itself. For panels that scroll their own\n   content: an absolute layer would scroll away with it.",
+      "props": [],
+      "variants": {}
+    },
+    {
+      "name": "Grid",
+      "file": "src/Grid.tsx",
+      "summary": "Grid + Stack - lightweight layout primitives.",
+      "doc": "Grid + Stack - lightweight layout primitives.\n\nGrid: a CSS grid container. `cols` is either a fixed column count or a\nresponsive object { base, sm, md, lg } resolved with a container-driven\n`auto-fit` fallback via `minColWidth` when you want it to reflow on its own.\nThe simplest use is `cols={3}`; for a self-reflowing gallery pass `minColWidth`\nand leave cols off. `gap` indexes the SP scale.\n\nStack: a flex row/column with a token gap - the common \"space things evenly\"\nhelper so callers stop hand-rolling flex+gap inline.\n\nThese are thin wrappers: they only own layout, never colour or spacing values\nbeyond the SP gap token.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "cols",
+          "type": "number",
+          "optional": true,
+          "doc": "Fixed column count. Ignored when `minColWidth` is set (auto-fit wins).",
+          "default": "2"
+        },
+        {
+          "name": "minColWidth",
+          "type": "number",
+          "optional": true,
+          "doc": "Self-reflowing columns: each at least this many px, auto-fit to width.",
+          "default": null
+        },
+        {
+          "name": "gap",
+          "type": "SpKey",
+          "optional": true,
+          "doc": "Gap between cells, SP scale key (default \"4\").",
+          "default": "\"4\""
+        },
+        {
+          "name": "as",
+          "type": "ElementType",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Icon",
+      "file": "src/Icon.tsx",
+      "summary": "Icon - the kit's single outline-icon family.",
+      "doc": "Icon - the kit's single outline-icon family.\n\nOne component, one visual language: every glyph is drawn on a 24x24 grid,\nstroked with currentColor, round line caps/joins, ~1.8 stroke - matching the\nhub-tile / gym iconography. Pick a glyph by `name`; `size` (px), `color` and\n`strokeWidth` are the only knobs. Colour defaults to currentColor so an icon\ninherits the text colour of whatever it sits in (buttons, links, tone chips).\n\na11y: decorative by default (aria-hidden). Pass `title` to make it a labelled\nstandalone image (role=\"img\" + <title>).\n\nPresentation attributes (stroke / fill / linecap / linejoin) are set on the\n<svg> and inherit down, so each glyph only carries geometry. The few filled\nglyphs (the \"…\" dots) override fill locally.",
+      "props": [
+        {
+          "name": "name",
+          "type": "IconName",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "doc": "Box size in px (width = height). Default 20.",
+          "default": "20"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "optional": true,
+          "doc": "Stroke colour. Default currentColor (inherits text colour).",
+          "default": "\"currentColor\""
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "optional": true,
+          "doc": "Stroke width in the 24-grid. Default 1.8.",
+          "default": "1.8"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "doc": "When set, the icon is a labelled image (role=img + <title>) instead of decorative.",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "name": [
+          "check",
+          "check-circle",
+          "x",
+          "close",
+          "plus",
+          "minus",
+          "chevron-up",
+          "chevron-down",
+          "chevron-left",
+          "chevron-right",
+          "arrow-left",
+          "arrow-right",
+          "arrow-up",
+          "arrow-down",
+          "search",
+          "bell",
+          "info",
+          "alert-triangle",
+          "x-circle",
+          "trash",
+          "edit",
+          "pencil",
+          "menu",
+          "more-horizontal",
+          "more-vertical",
+          "calendar",
+          "clock",
+          "user",
+          "settings",
+          "filter",
+          "star",
+          "heart",
+          "eye",
+          "eye-off",
+          "download",
+          "upload",
+          "external-link",
+          "copy",
+          "home",
+          "folder",
+          "image",
+          "sun",
+          "moon",
+          "grid",
+          "sparkles",
+          "target",
+          "mail",
+          "lock",
+          "unlock",
+          "globe",
+          "refresh",
+          "log-out",
+          "log-in",
+          "link",
+          "zap",
+          "dumbbell",
+          "pull-bar",
+          "legs",
+          "list",
+          "tag",
+          "bookmark",
+          "share",
+          "play",
+          "pause",
+          "help-circle",
+          "message-circle",
+          "thumbs-up",
+          "send",
+          "save",
+          "chevrons-left",
+          "chevrons-right",
+          "paperclip",
+          "camera",
+          "book",
+          "cart",
+          "coffee",
+          "utensils",
+          "bus",
+          "gift",
+          "shirt",
+          "phone",
+          "film",
+          "plane",
+          "paw",
+          "shield",
+          "smile",
+          "pill",
+          "receipt",
+          "bar-chart",
+          "pie-chart"
+        ]
+      }
+    },
+    {
+      "name": "Input",
+      "file": "src/Input.tsx",
+      "summary": "Input - single-line text field with optional label and hint.",
+      "doc": "Input - single-line text field with optional label and hint.\n\nStates: default / focus / disabled / error. Focus is tracked in React state\n(the kit styles inline via useTheme, so there is no :focus pseudo to lean on);\non focus the border takes the accent colour plus a soft accent ring built from\nC.accentSoft. The error accent reuses the theme's red (PRIO.high) - the only\nred the token surface exposes - so nothing is hardcoded.\n\nAll colours come from the theme; sizes/radii from tokens, matching Button/Chip.",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "optional": true,
+          "doc": "Helper text under the field. In the error state it turns red.",
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "error",
+          "type": "boolean | string",
+          "optional": true,
+          "doc": "true = red border; string = red border + the string shown as hint.",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": "\"text\""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-invalid\"",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-describedby\"",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-required\"",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "LangProvider",
+      "file": "src/i18n.tsx",
+      "summary": "i18n for the mini apps of the host app: Russian is the working language, English is",
+      "doc": "i18n for the mini apps of the host app: Russian is the working language, English is\nfor screenshots.\n\nWHY: the owner takes screenshots of the apps on a phone for posts, and the interface\nin them must be English, not redrawn in Photoshop afterwards. So the language is\na switchable setting just like the theme, not a build flag.\n\nStorage deliberately mirrors the theme (useThemePref): the 'ft-lang-pref' key in\nlocalStorage as a fast cache + Telegram CloudStorage as the source of truth\n(localStorage in the iOS webview does not survive closing the mini app). The same\nkey is read by the vanilla lang.js script on the gated pages of the host app - the\ndomain is the same, so the language is shared across the whole host app.\n\nInterface strings live in a dictionary next to the screen (dict), content lives in\nthe data: the English variant goes into item.i18n.en, see pickLang().",
+      "props": [],
+      "variants": {}
+    },
+    {
+      "name": "LangToggle",
+      "file": "src/LangToggle.tsx",
+      "summary": "LangToggle - the RU/EN button next to the theme toggle. It shows the language a",
+      "doc": "LangToggle - the RU/EN button next to the theme toggle. It shows the language a\npress will switch TO (like the sun in the dark theme), otherwise the button reads\nas \"you are here\". The language itself is kept by the app (useLangPref), the component\nonly draws.",
+      "props": [
+        {
+          "name": "lang",
+          "type": "Lang",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onToggle",
+          "type": "() => void",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Link",
+      "file": "src/Link.tsx",
+      "summary": "Link - a text hyperlink in the accent colour.",
+      "doc": "Link - a text hyperlink in the accent colour.\n\nUnderlines on hover / focus (driven by state, no pseudo-classes). `external`\nappends the external-link glyph and sets target=_blank + rel=noopener. It can\nbe a real anchor (`href`) or a button-like link (`onClick`, rendered as an\n<a role=\"button\">-free plain anchor without href -> we use a <button> styled\nas a link so keyboard/AT treat it as an action). `disabled` mutes it and drops\ninteraction. Colour from the theme; sizing inherits from surrounding text.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "optional": true,
+          "doc": "Renders an <a href>. Omit + pass onClick for an action link (<button>).",
+          "default": null
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "external",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Opens in a new tab (target=_blank rel=noopener) + trailing external glyph.",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "List",
+      "file": "src/List.tsx",
+      "summary": "List + ListRow - rows inside a Card: one spacing rule for every list in every app.",
+      "doc": "List + ListRow - rows inside a Card: one spacing rule for every list in every app.\n\nWhy it exists (the owner, 01.12.2026): the kit had no list, so each list was built\nby hand with its own row padding - 8px in one card, 12px in the next, and the first\nand last row added their pad on top of the card's own 16px.\n\n  divided (default) - hairline between rows, SP[3] above and below each rule.\n  plain             - no rules; each row carries an SP[2] inset that doubles as the\n                      highlight of a `selected` row (a tappable list of choices).\n\nThe rule for both: the outer edges of the list add NOTHING to the card's padding.\nIn `divided` the first row has no top pad and the last no bottom pad; in `plain`\nthe first and last row are pulled back by their inset, so the highlight may use\nthe card's padding but the content still starts and ends 16px from the card edge.\nA footer under a divided list (a total, a note) follows the same rhythm:\nmarginTop SP[3], paddingTop SP[3], a hairline borderTop.\n\nA row with onClick is a button for the keyboard too (Tab, Enter, Space).\n\nListRow lays out leading (icon/tile, centred on the row) | text column: title and\ntrailing (amount) on one baseline, subtitle and `children` under them at the full\nwidth of the column (sub-rows may carry their own amounts at the right edge).\nTitle and subtitle are nodes: pass styled spans for emphasis or a tone, the row\nonly sets the defaults (title base/ink, subtitle xs/muted, trailing base/bold).",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "variant",
+          "type": "ListVariant",
+          "optional": true,
+          "doc": "",
+          "default": "\"divided\""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "doc": "Accessible name of the list, when the card has no heading of its own.",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "variant": [
+          "divided",
+          "plain"
+        ]
+      }
+    },
+    {
+      "name": "ListRow",
+      "file": "src/List.tsx",
+      "summary": "List + ListRow - rows inside a Card: one spacing rule for every list in every app.",
+      "doc": "List + ListRow - rows inside a Card: one spacing rule for every list in every app.\n\nWhy it exists (the owner, 01.12.2026): the kit had no list, so each list was built\nby hand with its own row padding - 8px in one card, 12px in the next, and the first\nand last row added their pad on top of the card's own 16px.\n\n  divided (default) - hairline between rows, SP[3] above and below each rule.\n  plain             - no rules; each row carries an SP[2] inset that doubles as the\n                      highlight of a `selected` row (a tappable list of choices).\n\nThe rule for both: the outer edges of the list add NOTHING to the card's padding.\nIn `divided` the first row has no top pad and the last no bottom pad; in `plain`\nthe first and last row are pulled back by their inset, so the highlight may use\nthe card's padding but the content still starts and ends 16px from the card edge.\nA footer under a divided list (a total, a note) follows the same rhythm:\nmarginTop SP[3], paddingTop SP[3], a hairline borderTop.\n\nA row with onClick is a button for the keyboard too (Tab, Enter, Space).\n\nListRow lays out leading (icon/tile, centred on the row) | text column: title and\ntrailing (amount) on one baseline, subtitle and `children` under them at the full\nwidth of the column (sub-rows may carry their own amounts at the right edge).\nTitle and subtitle are nodes: pass styled spans for emphasis or a tone, the row\nonly sets the defaults (title base/ink, subtitle xs/muted, trailing base/bold).",
+      "props": [
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Icon or tile on the left; its width sets the indent of `children`.",
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "trailing",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Right column, usually an amount.",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Extra lines under the text column (sub-rows, notes).",
+          "default": null
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "optional": true,
+          "doc": "plain lists: highlight the row as the current choice.",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Menu",
+      "file": "src/Menu.tsx",
+      "summary": "Menu - a dropdown action menu anchored to a trigger, with optional submenus.",
+      "doc": "Menu - a dropdown action menu anchored to a trigger, with optional submenus.\n\n`trigger` is any element (usually a Button); clicking it toggles the list.\n`items` are { label, icon?, onClick, danger?, disabled?, divider?, submenu? }.\nThe panel opens below the trigger (aligned left or right), closes on outside\npointerdown, Escape, or after choosing an item. Keyboard: ArrowUp/Down move the\nhighlight (skipping disabled/dividers), Enter/Space activate, Home/End jump,\nArrowRight opens a submenu, ArrowLeft/Esc close it, Esc on the root closes and\nrestores focus to the trigger.\n\nSubmenus open on hover with no delay and use the five-point safe area\n(useSafeArea): on the way to an open submenu the pointer can cross other items\nwithout switching; stop for 50 ms and the item under the pointer wakes up. On\ntouch, tapping an item with a submenu opens it.\n\nrole=\"menu\" on each panel, role=\"menuitem\" on each item, aria-haspopup /\naria-expanded on the trigger and on items with a submenu. Colours from the\ntheme; sizing from tokens; both themes.",
+      "props": [
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "items",
+          "type": "MenuItem[]",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "align",
+          "type": "\"left\" | \"right\"",
+          "optional": true,
+          "doc": "Which edge of the trigger the panel aligns to. Default \"left\".",
+          "default": "\"left\""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "align": [
+          "left",
+          "right"
+        ]
+      }
+    },
+    {
+      "name": "Modal",
+      "file": "src/Modal.tsx",
+      "summary": "Modal (Dialog) - a centred overlay dialog, and ConfirmDialog, a thin wrapper",
+      "doc": "Modal (Dialog) - a centred overlay dialog, and ConfirmDialog, a thin wrapper\nfor a yes/no confirmation.\n\nModal: a backdrop + a centred card with an optional title, a close ×, body\n(children) and an optional sticky footer (usually Buttons). It closes on Esc\n(closeOnEsc), on a backdrop click (closeOnOverlay) and via the ×. While open\nit locks body scroll and traps Tab focus inside the dialog; on open it moves\nfocus into the dialog and restores it to the previously focused element on\nclose. role=\"dialog\" aria-modal, aria-labelledby wired to the title.\n\nConfirmDialog: title + message + Cancel/Confirm. `danger` turns the\nconfirm button red (from the PRIO.high token). `onConfirm` runs then closes.\n\nColours from the theme; radii/spacing from tokens; both themes.",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Sticky footer content, usually Buttons.",
+          "default": null
+        },
+        {
+          "name": "closeOnOverlay",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Close when the backdrop is clicked. Default true.",
+          "default": "true"
+        },
+        {
+          "name": "closeOnEsc",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Close on Escape. Default true.",
+          "default": "true"
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "optional": true,
+          "doc": "Card max width in px. Default 440.",
+          "default": "440"
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Notification",
+      "file": "src/Notification.tsx",
+      "summary": "Notification - a card-sized notice for a notifications list/stack (bigger than",
+      "doc": "Notification - a card-sized notice for a notifications list/stack (bigger than\na Toast, persistent rather than transient).\n\nSlots: an optional leading icon/avatar (`icon`), a title, body text\n(children), an optional `time`, optional `actions` (usually Buttons), and an\noptional dismiss ×. `read=false` (default: unread) shows an accent dot and a\nfaint accent tint; a read notification is a plain surface. Stack several in a\ncolumn with a gap.\n\nThe unread dot is a badge on the icon's top-right corner, ringed in the\nsurface colour (squeezed into the left padding it looked off).\nWithout an icon it sits before the title on its first line, and a read\nnotification keeps the same empty slot, so a stack stays aligned.\n\nColours from the theme; radii/spacing from tokens; both themes.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "time",
+          "type": "string",
+          "optional": true,
+          "doc": "Relative time label, e.g. \"5 min ago\".",
+          "default": null
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Leading icon or avatar node.",
+          "default": null
+        },
+        {
+          "name": "read",
+          "type": "boolean",
+          "optional": true,
+          "doc": "false (default) = unread (accent dot + tint); true = read (plain).",
+          "default": "false"
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Footer actions, usually Buttons.",
+          "default": null
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Orb",
+      "file": "src/Orb.tsx",
+      "summary": "Orb - a decorative audio-reactive \"conversation partner orb\" for voice screens (the",
+      "doc": "Orb - a decorative audio-reactive \"conversation partner orb\" for voice screens (the\nlanguage-practice call screen of one app and future voice features). Moved into\nthe kit as a canon component at the owner's request (15.07: \"decorative elements\ngo into the kit too\"), so that the pulsing gradient orb is reusable instead of\nbeing copy-pasted from page to page.\n\nIts own signature palette (warm -> pink -> violet -> deep) is the orb's\nrecognisable look, it is NOT tied to the accent of the tokens (the kit accent is\nblue; the orb is deliberately a gradient, the owner approved this look). It reacts\nto the voice through the `level` prop (0..1), which the consumer sets ~30 times/s\nfrom WebAudio.\n\nProps:\n  level    - loudness 0..1, drives the glow/brightness/scale\n  state    - 'idle' | 'active' | 'ended' (in ended: animations off, orb desaturated)\n  speaker  - 'bot' | 'me' | null: who is speaking (me -> a green rim)\n  size     - base diameter of the orb in px (118 by default; active grows it by itself)",
+      "props": [
+        {
+          "name": "level",
+          "type": "number",
+          "optional": true,
+          "doc": "",
+          "default": "0"
+        },
+        {
+          "name": "state",
+          "type": "OrbState",
+          "optional": true,
+          "doc": "",
+          "default": "\"idle\""
+        },
+        {
+          "name": "speaker",
+          "type": "OrbSpeaker",
+          "optional": true,
+          "doc": "",
+          "default": "null"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "doc": "",
+          "default": "118"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "state": [
+          "idle",
+          "active",
+          "ended"
+        ],
+        "speaker": [
+          "bot",
+          "me",
+          "null"
+        ]
+      }
+    },
+    {
+      "name": "Pagination",
+      "file": "src/Pagination.tsx",
+      "summary": "Pagination - page numbers with prev/next controls.",
+      "doc": "Pagination - page numbers with prev/next controls.\n\nShows the first and last page always, a window of `siblingCount` pages around\nthe current one, and an ellipsis where the range is clipped. The active page\ntakes the accent fill; prev/next are disabled at the edges. Controlled via\n`current` (1-based) + `total` (page count) + `onChange`.\n\nAccessibility: <nav aria-label>, page buttons carry aria-current=\"page\" for\nthe active one; the ellipsis is inert. Colours from the theme, sizes from\ntokens; both themes.",
+      "props": [
+        {
+          "name": "current",
+          "type": "number",
+          "optional": false,
+          "doc": "1-based current page.",
+          "default": null
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "optional": false,
+          "doc": "Total number of pages.",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(page: number) => void",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "siblingCount",
+          "type": "number",
+          "optional": true,
+          "doc": "Pages shown on each side of the current one (default 1).",
+          "default": "1"
+        },
+        {
+          "name": "compact",
+          "type": "boolean | \"auto\"",
+          "optional": true,
+          "doc": "\"‹ 4 / 20 ›\" instead of the row of pages. \"auto\" (default) switches to it",
+          "default": "\"auto\""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Pill",
+      "file": "src/Pill.tsx",
+      "summary": "Pill - the base rounded label/chip primitive.",
+      "doc": "Pill - the base rounded label/chip primitive.\nVerbatim from the canon Pill of the design reference. Tag and Chip build on it.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "bg",
+          "type": "string",
+          "optional": false,
+          "doc": "Resting background.",
+          "default": null
+        },
+        {
+          "name": "fg",
+          "type": "string",
+          "optional": false,
+          "doc": "Resting text colour (also the active background).",
+          "default": null
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Active state inverts: fg becomes the background, the text takes whichever of surface and ink reads on it.",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Popover",
+      "file": "src/Popover.tsx",
+      "summary": "Popover - a floating panel anchored to a trigger, richer than a Tooltip.",
+      "doc": "Popover - a floating panel anchored to a trigger, richer than a Tooltip.\n\nUnlike Tooltip (a short non-interactive label), a Popover holds arbitrary\ncontent - text, buttons, a little form. `trigger=\"click\"` (default) toggles it\non click and closes on outside pointerdown / Esc; `trigger=\"hover\"` shows it\nwhile the pointer is over trigger-or-panel (a hover card); crossing the gap\ntoward the panel uses the five-point safe area (useSafeArea), so the card\nneither closes on the way nor lingers when the pointer turns away. `placement` picks the side\n(top/bottom/left/right); the positional logic mirrors Tooltip. An optional\narrow points back at the trigger.\n\nrole=\"dialog\" on the panel, aria-haspopup/expanded on the trigger. Colours\nfrom the theme; radii/spacing from tokens; both themes.",
+      "props": [
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "placement",
+          "type": "PopoverPlacement",
+          "optional": true,
+          "doc": "",
+          "default": "\"bottom\""
+        },
+        {
+          "name": "trigger",
+          "type": "\"click\" | \"hover\"",
+          "optional": true,
+          "doc": "click (default) toggles + outside-close; hover shows while pointed at.",
+          "default": "\"click\""
+        },
+        {
+          "name": "arrow",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Draw a small arrow pointing at the trigger. Default true.",
+          "default": "true"
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "optional": true,
+          "doc": "Panel width in px. Default 260.",
+          "default": "260"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "placement": [
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ],
+        "trigger": [
+          "click",
+          "hover"
+        ]
+      }
+    },
+    {
+      "name": "PrioTag",
+      "file": "src/PrioTag.tsx",
+      "summary": "PrioTag - priority label with a coloured dot. Colour = meaning (priority),",
+      "doc": "PrioTag - priority label with a coloured dot. Colour = meaning (priority),\nper the canon PRIO map. Verbatim from the design reference.",
+      "props": [],
+      "variants": {}
+    },
+    {
+      "name": "Progress",
+      "file": "src/Progress.tsx",
+      "summary": "Progress - a linear determinate/indeterminate bar, plus a circular Spinner.",
+      "doc": "Progress - a linear determinate/indeterminate bar, plus a circular Spinner.\n\n<Progress value={0..100} /> fills an accent bar; omit `value` (or pass\n`indeterminate`) for a looping sweep when the amount is unknown. <Spinner /> is\na rotating accent ring for inline \"loading\" states. Both use keyframes from\nstyles.ts and colour from the theme accent.\n\nAccessibility: the bar is role=\"progressbar\" with aria-valuemin/max/now (absent\nwhen indeterminate); the spinner is role=\"status\" with an aria-label.",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "optional": true,
+          "doc": "0-100. Omit (or set indeterminate) for the looping sweep.",
+          "default": null
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "doc": "Bar thickness in px (default 8).",
+          "default": "8"
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "doc": "Accessible label.",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Radio",
+      "file": "src/Radio.tsx",
+      "summary": "Radio / RadioGroup - mutually exclusive choice.",
+      "doc": "Radio / RadioGroup - mutually exclusive choice.\n\nReal <input type=\"radio\"> elements (visually hidden) drive a custom ring +\ndot, so native keyboard/arrow navigation and screenreader semantics are\npreserved. Radio is a single option; RadioGroup wraps a set that shares one\n`name` and reports the selected value. The ring sits on the FIRST line of the\nlabel, however many lines the label wraps to. Colours from the theme,\nsizes/radii from tokens; works in both themes.",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "onChange",
+          "type": "(checked: boolean) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "doc": "Shared group name for native single-select behaviour.",
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "RadioGroup",
+      "file": "src/Radio.tsx",
+      "summary": "Radio / RadioGroup - mutually exclusive choice.",
+      "doc": "Radio / RadioGroup - mutually exclusive choice.\n\nReal <input type=\"radio\"> elements (visually hidden) drive a custom ring +\ndot, so native keyboard/arrow navigation and screenreader semantics are\npreserved. Radio is a single option; RadioGroup wraps a set that shares one\n`name` and reports the selected value. The ring sits on the FIRST line of the\nlabel, however many lines the label wraps to. Colours from the theme,\nsizes/radii from tokens; works in both themes.",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "options",
+          "type": "RadioOption[]",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "doc": "Optional group name; auto-generated when omitted.",
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "doc": "Visible group label (rendered as a legend for accessibility).",
+          "default": null
+        },
+        {
+          "name": "row",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Lay the options out in a row instead of a column.",
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "SearchInput",
+      "file": "src/SearchInput.tsx",
+      "summary": "SearchInput - a text field tuned for search.",
+      "doc": "SearchInput - a text field tuned for search.\n\nSame visual language as Input, plus a leading magnifier (Icon \"search\") and a\ntrailing clear × that appears only when there is text. Typing fires onChange;\npressing Enter (or tapping the magnifier) fires onSearch with the current\nvalue; the × clears the field (onChange(\"\") + onClear) and refocuses it.\n\nAll colours from the theme; sizes/radii from tokens.",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": "\"\""
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onSearch",
+          "type": "(value: string) => void",
+          "optional": true,
+          "doc": "Fired on Enter or magnifier tap with the current value.",
+          "default": null
+        },
+        {
+          "name": "onClear",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Fired when the clear × is tapped (after value is reset to \"\").",
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-invalid\"",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-describedby\"",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-required\"",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Select",
+      "file": "src/Select.tsx",
+      "summary": "Select - a dropdown choice list, single or multi.",
+      "doc": "Select - a dropdown choice list, single or multi.\n\nA trigger button shows the current value(s); clicking (or Space/Enter/Arrow)\nopens a floating list of options. Arrow keys move a highlight, Enter/Space\nselects, Escape closes, and a click outside dismisses it. States: closed /\nopen / disabled. Options come from an array of { value, label }.\n\n`multiple` switches to multi-select: `value` is a string[], choosing an option\ntoggles it (the list stays open), selected options carry a check in the list\nand show as tags in the trigger. Single mode is unchanged (`value` a string,\nchoosing closes the list). Colours from the theme, radii/sizes from tokens;\nboth themes.\n\nA custom (non-native) control is used so the visual matches the kit in both\nthemes; keyboard and outside-click behaviour are handled explicitly, and the\nlistbox/option roles are set for assistive tech.",
+      "props": [],
+      "variants": {}
+    },
+    {
+      "name": "Sheet",
+      "file": "src/Sheet.tsx",
+      "summary": "Sheet - the bottom-sheet container (grabber + dimmed backdrop + slide-up).",
+      "doc": "Sheet - the bottom-sheet container (grabber + dimmed backdrop + slide-up).\n\nVerbatim from the canon shared sheet styles: card background, top corners\nradius lg, maxHeight 88% (FilterSheet uses 82%), backdrop rgba(0,0,0,.4),\n\"0 -8px 32px\" shadow, and the sheetUp/fadeIn timings from MOTION tokens.\nContent (task detail, filter sections, ...) is composed as children.",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "maxHeight",
+          "type": "string",
+          "optional": true,
+          "doc": "Canon default 88%; FilterSheet passes \"82%\".",
+          "default": "\"88%\""
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Skeleton",
+      "file": "src/Skeleton.tsx",
+      "summary": "Skeleton - a loading placeholder with a shimmer sweep.",
+      "doc": "Skeleton - a loading placeholder with a shimmer sweep.\n\nThree shapes via `variant`: \"text\" (a rounded line, multiple with `lines`),\n\"circle\" (avatar), \"rect\" (image/card block). The shimmer is a moving gradient\n(shimmer keyframes from styles.ts) whose base/highlight colours come from the\ntheme, so it reads in both light and dark. Decorative: aria-hidden, and the\nwhole block should sit inside an element with role=\"status\" while loading.\n\nColours from the theme, radii from tokens; both themes.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "SkeletonVariant",
+          "optional": true,
+          "doc": "",
+          "default": "\"text\""
+        },
+        {
+          "name": "width",
+          "type": "number | string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "height",
+          "type": "number | string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "lines",
+          "type": "number",
+          "optional": true,
+          "doc": "text variant: number of stacked lines (last one shortened).",
+          "default": "1"
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "optional": true,
+          "doc": "rect variant border radius (default token md).",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "variant": [
+          "text",
+          "circle",
+          "rect"
+        ]
+      }
+    },
+    {
+      "name": "Slider",
+      "file": "src/Slider.tsx",
+      "summary": "Slider - a range slider (track + fill + draggable knob), single or dual.",
+      "doc": "Slider - a range slider (track + fill + draggable knob), single or dual.\n\nA custom control (not <input type=range>) so it themes cleanly with inline\nstyles in both light and dark; accessibility is provided explicitly via\nrole=\"slider\" + aria-valuemin/max/now and full keyboard support (arrows step,\nPageUp/Down step x10, Home/End jump to the ends). Dragging a knob or clicking\nanywhere on the track sets the value (pointer events, so touch works too).\n\nSingle mode: `value` a number, one knob. `range` mode: `value` a [min, max]\npair, two knobs that drag independently with the fill drawn between them; the\nlow knob can't pass the high one and vice versa. Both are controlled\n(`value` + `onChange`) or uncontrolled (`defaultValue`).\n\nColours from the theme, radii from tokens; both themes.",
+      "props": [],
+      "variants": {}
+    },
+    {
+      "name": "Spinner",
+      "file": "src/Progress.tsx",
+      "summary": "Progress - a linear determinate/indeterminate bar, plus a circular Spinner.",
+      "doc": "Progress - a linear determinate/indeterminate bar, plus a circular Spinner.\n\n<Progress value={0..100} /> fills an accent bar; omit `value` (or pass\n`indeterminate`) for a looping sweep when the amount is unknown. <Spinner /> is\na rotating accent ring for inline \"loading\" states. Both use keyframes from\nstyles.ts and colour from the theme accent.\n\nAccessibility: the bar is role=\"progressbar\" with aria-valuemin/max/now (absent\nwhen indeterminate); the spinner is role=\"status\" with an aria-label.",
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "doc": "Diameter in px (default 24).",
+          "default": "24"
+        },
+        {
+          "name": "thickness",
+          "type": "number",
+          "optional": true,
+          "doc": "Ring thickness in px (default size/8).",
+          "default": null
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "optional": true,
+          "doc": "Ring colour; defaults to the theme accent.",
+          "default": null
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Stack",
+      "file": "src/Grid.tsx",
+      "summary": "Grid + Stack - lightweight layout primitives.",
+      "doc": "Grid + Stack - lightweight layout primitives.\n\nGrid: a CSS grid container. `cols` is either a fixed column count or a\nresponsive object { base, sm, md, lg } resolved with a container-driven\n`auto-fit` fallback via `minColWidth` when you want it to reflow on its own.\nThe simplest use is `cols={3}`; for a self-reflowing gallery pass `minColWidth`\nand leave cols off. `gap` indexes the SP scale.\n\nStack: a flex row/column with a token gap - the common \"space things evenly\"\nhelper so callers stop hand-rolling flex+gap inline.\n\nThese are thin wrappers: they only own layout, never colour or spacing values\nbeyond the SP gap token.",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "direction",
+          "type": "\"vertical\" | \"horizontal\"",
+          "optional": true,
+          "doc": "Main axis: vertical column (default) or horizontal row.",
+          "default": "\"vertical\""
+        },
+        {
+          "name": "gap",
+          "type": "SpKey",
+          "optional": true,
+          "doc": "Gap between children, SP scale key (default \"3\").",
+          "default": "\"3\""
+        },
+        {
+          "name": "align",
+          "type": "CSSProperties[\"alignItems\"]",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "justify",
+          "type": "CSSProperties[\"justifyContent\"]",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "as",
+          "type": "ElementType",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "direction": [
+          "vertical",
+          "horizontal"
+        ]
+      }
+    },
+    {
+      "name": "Stepper",
+      "file": "src/Stepper.tsx",
+      "summary": "Stepper - progress through an ordered sequence of steps.",
+      "doc": "Stepper - progress through an ordered sequence of steps.\n\n`steps` is an array of { label, description? }; `current` is the active index.\nEach step is done (index < current), current (== current) or upcoming (>). A\ndone step shows a check glyph in a filled accent disc; current shows its\nnumber in an accent-ringed disc; upcoming shows a muted number in a ring of\nthe `track` colour. A connector line between markers is accent up to the\ncurrent step, `track` after - the same \"not filled yet\" colour as the ring.\nHorizontal by default; `orientation=\"vertical\"` stacks them.\n\n<ol> with aria-current on the active step. Colours from the theme; sizing from\ntokens; both themes.",
+      "props": [
+        {
+          "name": "steps",
+          "type": "Step[]",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "optional": false,
+          "doc": "Zero-based index of the active step.",
+          "default": null
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "optional": true,
+          "doc": "",
+          "default": "\"horizontal\""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    {
+      "name": "Switch",
+      "file": "src/Switch.tsx",
+      "summary": "Switch - an on/off toggle for a setting.",
+      "doc": "Switch - an on/off toggle for a setting.\n\nSemantically distinct from Checkbox: a Checkbox marks an item done / selects\nfrom a set, a Switch flips a setting on or off with immediate effect. A\npill-shaped track holds a sliding knob (transform transition); on = accent\nfill, off = the neutral `track` fill. Backed by a real (visually hidden)\n<input type=\"checkbox\" role=\"switch\"> for keyboard + screenreader access.\nThe track sits on the FIRST line of the label, however many lines the label\nwraps to. Colours from the theme, radii from tokens; both themes.",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": "false"
+        },
+        {
+          "name": "onChange",
+          "type": "(checked: boolean) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Table",
+      "file": "src/Table.tsx",
+      "summary": "Table - a data table with a header, zebra/hairline body rows and row hover.",
+      "doc": "Table - a data table with a header, zebra/hairline body rows and row hover.\n\nColumns are declared as an array of { key, title, align?, render? }; rows are\nplain data objects. A column may be `sortable` - clicking its header toggles\nasc/desc. Sorting can be internal (uncontrolled: the table reorders the rows\nitself by the raw value at `key`) or driven by the parent (controlled: pass\n`sort` + `onSortChange` and reorder the data yourself). On a narrow screen the\ntable scrolls horizontally inside its own container (overflow-x: auto), so the\npage body never scrolls sideways.\n\nAccessibility: real <table>/<thead>/<tbody>, <th scope=\"col\">, aria-sort on\nthe active sort column, and sortable headers are keyboard-focusable buttons.\nColours from the theme, sizes/radii from tokens; both themes.",
+      "props": [
+        {
+          "name": "columns",
+          "type": "TableColumn<T>[]",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "rows",
+          "type": "T[]",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "rowKey",
+          "type": "(row: T, index: number) => string | number",
+          "optional": true,
+          "doc": "Stable row key; defaults to the row index.",
+          "default": null
+        },
+        {
+          "name": "sort",
+          "type": "TableSort | null",
+          "optional": true,
+          "doc": "Controlled sort state (pair with onSortChange).",
+          "default": null
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort: TableSort) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "defaultSort",
+          "type": "TableSort | null",
+          "optional": true,
+          "doc": "Uncontrolled initial sort.",
+          "default": "null"
+        },
+        {
+          "name": "zebra",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Zebra striping on body rows (default true).",
+          "default": "true"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Tabs",
+      "file": "src/Tabs.tsx",
+      "summary": "Tabs - a horizontal tab bar with an active underline indicator.",
+      "doc": "Tabs - a horizontal tab bar with an active underline indicator.\n\nControlled (`value` + `onChange`) or uncontrolled (`defaultValue`). Tabs are\nreal buttons with role=\"tab\"; arrow keys move focus/selection along the bar.\nThe active tab takes the accent colour and an accent underline; the rest are\nmuted. Colours from the theme, sizes from tokens; both themes.",
+      "props": [
+        {
+          "name": "items",
+          "type": "TabItem[]",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "doc": "Controlled active value.",
+          "default": null
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "doc": "Uncontrolled initial value.",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Tag",
+      "file": "src/Tag.tsx",
+      "summary": "Tag - a monochrome category label (e.g. \"documents\", \"shopping\").",
+      "doc": "Tag - a monochrome category label (e.g. \"documents\", \"shopping\").\nCanon: a Pill fed by the theme's TAG_STYLE.\n\nPass `onRemove` for a dismissible tag: a small × (SVG, keyboard-focusable\nbutton) appears on the right with a hover highlight; clicking it calls\n`onRemove` without triggering anything on the Tag itself. Without `onRemove`\nthe Tag is a static label, unchanged.",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "optional": true,
+          "doc": "When set, renders a clickable × that calls this on click.",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Textarea",
+      "file": "src/Textarea.tsx",
+      "summary": "Textarea - multi-line text field, the multi-row sibling of Input.",
+      "doc": "Textarea - multi-line text field, the multi-row sibling of Input.\n\nShares Input's visual language exactly: same border/radius/padding, focus\ntakes the accent + soft ring, error uses the theme red (PRIO.high), disabled\nkeeps a fainter border on the canvas fill. Extras over Input:\n  - `rows` for the resting height;\n  - `autoResize` grows the box to fit content (no inner scrollbar);\n  - `maxLength` + `showCount` render a live \"n/max\" counter under the field.\n\nAll colours from the theme; sizes/radii from tokens.",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "error",
+          "type": "boolean | string",
+          "optional": true,
+          "doc": "true = red border; string = red border + the string shown as hint.",
+          "default": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "optional": true,
+          "doc": "Resting height in text rows. Default 3.",
+          "default": "3"
+        },
+        {
+          "name": "autoResize",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Grow the box to fit content instead of scrolling.",
+          "default": "false"
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "showCount",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Show a live character counter (n or n/max).",
+          "default": "false"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-invalid\"",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-describedby\"",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "\"aria-required\"",
+          "type": "boolean",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "ThemeProvider",
+      "file": "src/theme.tsx",
+      "summary": "Theme context for the UI kit.",
+      "doc": "Theme context for the UI kit.\n\nWraps the framework-agnostic makeTheme() from @rukin/tokens in a React\ncontext, mirroring the ThemeCtx / useTheme pair from the canonical reference\n(the design reference). Components read theme-dependent\ncolours (C, PRIO, STATUS, AUTHORS, TAG_STYLE) through useTheme(); nothing is\nhardcoded here - values come from the tokens package.",
+      "props": [],
+      "variants": {}
+    },
+    {
+      "name": "ThemeToggle",
+      "file": "src/ThemeToggle.tsx",
+      "summary": "ThemeToggle - the light/dark theme button. It had been copied into seven apps",
+      "doc": "ThemeToggle - the light/dark theme button. It had been copied into seven apps\nas separate SVGs (and in the tasks app on its own custom button instead of the\nkit's); one and the same pair of icons lived in seven copies. The theme itself\nstays with the app - the component only draws the button.",
+      "props": [
+        {
+          "name": "dark",
+          "type": "boolean",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onToggle",
+          "type": "() => void",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {}
+    },
+    {
+      "name": "Tile",
+      "file": "src/Tile.tsx",
+      "summary": "Tile - a launcher tile for the host app: icon + name + description, with an",
+      "doc": "Tile - a launcher tile for the host app: icon + name + description, with an\noptional soon state (muted content + badge) and a favourite star. Renders as\nan anchor when `href` is set (host app navigation), otherwise a div with optional\nonClick.\n\nThe soon state mutes the CONTENT (icon, name) and keeps the surface as it\nis. It used to fade the whole tile with opacity: the white surface went\ntranslucent, the border dissolved and the tile melted into the page.\n\nThere used to be a green \"live\" dot in the top-right corner. It was dropped\n(the owner, 27.07): with every app live it sat on every tile and carried no\ninformation - there is no yellow/red counterpart, an app that is down simply\nhas no tile. The corner now belongs to the favourite star.\n\nVisuals match the launcher tiles of the host app; all values flow from\n@rukin/tokens. The star itself is the shared FavStar of the kit, so a\nfavourite looks identical here and in the card showcases.",
+      "props": [
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "The app icon (usually a 46x46 SVG).",
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "desc",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "optional": true,
+          "doc": "When set, the tile renders as an <a> for hub navigation.",
+          "default": null
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "state",
+          "type": "TileState",
+          "optional": true,
+          "doc": "soon = muted content + badge, default = plain.",
+          "default": "\"default\""
+        },
+        {
+          "name": "soonLabel",
+          "type": "string",
+          "optional": true,
+          "doc": "Badge text for the soon state.",
+          "default": null
+        },
+        {
+          "name": "starred",
+          "type": "boolean",
+          "optional": true,
+          "doc": "Favourite marker - an amber star in the top-right corner.",
+          "default": "false"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "state": [
+          "soon",
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Toast",
+      "file": "src/Toast.tsx",
+      "summary": "Toast (Snackbar) - a transient \"action done\" message that slides up from the",
+      "doc": "Toast (Snackbar) - a transient \"action done\" message that slides up from the\nbottom and auto-dismisses, with an optional action button (e.g. Undo).\n\nAPI: wrap the app once in <ToastProvider> and call useToast().show(msg, opts)\nfrom anywhere. Only one toast shows at a time (a new show replaces the current\none). The auto-dismiss timer is cancelled if the action is tapped.\n\n  const { show } = useToast();\n  show(\"Task deleted.\", { actionLabel: \"Undo\", onAction: undo });\n\nA low-level presentational <Toast> is also exported for controlled use.\nTones: default (neutral) / success (green) / error (red) from the theme -\nsuccess/error are distinguished purely by a matching coloured Icon\n(check-circle green / x-circle red); no side border. It renders on a surface (card)\nbackground - not a dark slab - so it stays in the kit's visual language in\nboth themes. font-family is pinned to the kit sans (FONT.sans) because the\nToast mounts at the provider level, outside any element that sets the font,\nso 'inherit' would fall back to the browser default (serif).\nrole=\"status\" aria-live=\"polite\" so screenreaders announce it. Colours from\nthe theme; radii/spacing from tokens.",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "message",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "tone",
+          "type": "ToastTone",
+          "optional": true,
+          "doc": "",
+          "default": "\"default\""
+        },
+        {
+          "name": "actionLabel",
+          "type": "string",
+          "optional": true,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "onAction",
+          "type": "() => void",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "tone": [
+          "default",
+          "success",
+          "error"
+        ]
+      }
+    },
+    {
+      "name": "ToastProvider",
+      "file": "src/Toast.tsx",
+      "summary": "Toast (Snackbar) - a transient \"action done\" message that slides up from the",
+      "doc": "Toast (Snackbar) - a transient \"action done\" message that slides up from the\nbottom and auto-dismisses, with an optional action button (e.g. Undo).\n\nAPI: wrap the app once in <ToastProvider> and call useToast().show(msg, opts)\nfrom anywhere. Only one toast shows at a time (a new show replaces the current\none). The auto-dismiss timer is cancelled if the action is tapped.\n\n  const { show } = useToast();\n  show(\"Task deleted.\", { actionLabel: \"Undo\", onAction: undo });\n\nA low-level presentational <Toast> is also exported for controlled use.\nTones: default (neutral) / success (green) / error (red) from the theme -\nsuccess/error are distinguished purely by a matching coloured Icon\n(check-circle green / x-circle red); no side border. It renders on a surface (card)\nbackground - not a dark slab - so it stays in the kit's visual language in\nboth themes. font-family is pinned to the kit sans (FONT.sans) because the\nToast mounts at the provider level, outside any element that sets the font,\nso 'inherit' would fall back to the browser default (serif).\nrole=\"status\" aria-live=\"polite\" so screenreaders announce it. Colours from\nthe theme; radii/spacing from tokens.",
+      "props": [],
+      "variants": {}
+    },
+    {
+      "name": "ToneIcon",
+      "file": "src/feedback.tsx",
+      "summary": "Shared feedback-tone helpers used by Alert / Toast / Notification.",
+      "doc": "Shared feedback-tone helpers used by Alert / Toast / Notification.\n\nEvery colour is derived from the theme so nothing is hardcoded and both light\nand dark resolve from the same tokens:\n  info    -> accent (blue)         + accentSoft background\n  success -> STATUS.done (green)   + 10% tint background\n  warning -> PRIO.med (amber)      + 10% tint background\n  error   -> PRIO.high (red)       + 10% tint background\n`text` is the readable label colour, `base` the vivid icon/border colour,\n`soft` a low-alpha surface tint.",
+      "props": [],
+      "variants": {}
+    },
+    {
+      "name": "Tooltip",
+      "file": "src/Tooltip.tsx",
+      "summary": "Tooltip - a small hint shown next to a trigger on hover / focus.",
+      "doc": "Tooltip - a small hint shown next to a trigger on hover / focus.\n\nWrap any focusable trigger; the bubble appears after `delay` on pointerenter\nor focus, and hides on pointerleave / blur / Escape. `placement` picks the\nside (top / bottom / left / right). The trigger gets aria-describedby pointing\nat the bubble so screenreaders read it.\n\nTouch note: touch devices have no hover, so the bubble appears when the\ntrigger receives focus (a tap on a focusable element). For rich/critical\ncontent prefer a Popover - a Tooltip is for short supplementary labels.\n\nColours from the theme; radii/spacing from tokens.",
+      "props": [
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "",
+          "default": null
+        },
+        {
+          "name": "placement",
+          "type": "TooltipPlacement",
+          "optional": true,
+          "doc": "",
+          "default": "\"top\""
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "optional": true,
+          "doc": "ms before it appears; default 300.",
+          "default": "300"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "",
+          "default": null
+        }
+      ],
+      "variants": {
+        "placement": [
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ]
+      }
+    }
+  ]
+}

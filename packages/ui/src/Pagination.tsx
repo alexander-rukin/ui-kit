@@ -10,11 +10,12 @@
  * the active one; the ellipsis is inert. Colours from the theme, sizes from
  * tokens; both themes.
  */
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { FS, FW, R } from "@rukin/tokens";
 import { useTheme } from "./theme";
 import type { Theme } from "./theme";
+import { useKitT } from "./strings";
 
 export type PaginationProps = {
   /** 1-based current page. */
@@ -24,8 +25,17 @@ export type PaginationProps = {
   onChange: (page: number) => void;
   /** Pages shown on each side of the current one (default 1). */
   siblingCount?: number;
+  /**
+   * "‹ 4 / 20 ›" instead of the row of pages. "auto" (default) switches to it
+   * when the row does not fit the parent; true / false force it.
+   */
+  compact?: boolean | "auto";
   style?: CSSProperties;
 };
+
+/** Side of a page cell and the gap between cells, px. */
+const CELL = 34;
+const GAP = 4;
 
 /** Build the [1, "…", 4,5,6, "…", 20] shape. */
 function pageRange(current: number, total: number, siblings: number): (number | "…")[] {
@@ -52,11 +62,37 @@ export function Pagination({
   total,
   onChange,
   siblingCount = 1,
+  compact = "auto",
   style,
 }: PaginationProps) {
+  const t = useKitT();
   const { C } = useTheme();
-  if (total <= 1) return null;
   const pages = pageRange(current, total, siblingCount);
+  // Compact mode. "auto" measures the room the parent gives: when the full
+  // row of pages does not fit (a phone: nine 34px cells need 340px), the row
+  // becomes "‹ 4 / 20 ›" instead of pushing the page into a horizontal scroll.
+  const navRef = useRef<HTMLElement>(null);
+  // Room for the widest row this `total` can give, not for the row of the
+  // current page: near the ends the row is shorter, and a threshold taken from
+  // it switched the mode back and forth while paging (and dropped the focus).
+  const slots = Math.min(total, siblingCount * 2 + 5);
+  const need = (slots + 2) * CELL + (slots + 1) * GAP;
+  const [tight, setTight] = useState(false);
+  useLayoutEffect(() => {
+    const host = navRef.current?.parentElement;
+    if (compact !== "auto" || !host) return;
+    const measure = () => {
+      const cs = getComputedStyle(host);
+      const room = host.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      setTight(room < need);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(host);
+    return () => ro.disconnect();
+  }, [compact, need]);
+  if (total <= 1) return null;
+  const isCompact = compact === "auto" ? tight : compact;
 
   const go = (p: number) => {
     if (p < 1 || p > total || p === current) return;
@@ -65,17 +101,36 @@ export function Pagination({
 
   return (
     <nav
-      aria-label="Pagination"
-      style={{ display: "inline-flex", alignItems: "center", gap: 4, ...style }}
+      ref={navRef}
+      aria-label={t("pagination")}
+      style={{ display: "inline-flex", alignItems: "center", gap: GAP, ...style }}
     >
       <Arrow C={C} dir="prev" disabled={current <= 1} onClick={() => go(current - 1)} />
-      {pages.map((p, i) =>
+      {isCompact && (
+        <span
+          aria-current="page"
+          aria-label={t("pageOf", { current, total })}
+          style={{
+            minWidth: CELL * 2,
+            textAlign: "center",
+            fontSize: FS.base,
+            fontWeight: FW.semibold,
+            color: C.ink,
+            fontVariantNumeric: "tabular-nums",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {current}
+          <span style={{ color: C.muted, fontWeight: FW.medium }}> / {total}</span>
+        </span>
+      )}
+      {!isCompact && pages.map((p, i) =>
         p === "…" ? (
           <span
             key={`dots-${i}`}
             aria-hidden="true"
             style={{
-              minWidth: 34,
+              minWidth: CELL,
               textAlign: "center",
               color: C.muted,
               fontSize: FS.base,
@@ -105,6 +160,7 @@ function PageBtn({
   onClick: () => void;
 }) {
   const [hover, setHover] = useState(false);
+  const { RAISED } = useTheme();
   return (
     <button
       type="button"
@@ -116,10 +172,13 @@ function PageBtn({
         minWidth: 34,
         height: 34,
         padding: "0 8px",
-        border: `1px solid ${active ? C.accent : "transparent"}`,
+        // The current page is a raised accent face; the other pages stay
+        // flat text with a hover fill.
+        border: "none",
         borderRadius: R.sm,
-        background: active ? C.accent : hover ? C.canvas : "transparent",
-        color: active ? "#fff" : C.body,
+        background: active ? RAISED.accentFill : hover ? C.hover : "transparent",
+        boxShadow: active ? `${RAISED.accentInset}, ${RAISED.accentDrop}` : undefined,
+        color: active ? C.onAccent : C.body,
         fontSize: FS.base,
         fontWeight: active ? FW.semibold : FW.medium,
         fontFamily: "inherit",
@@ -143,11 +202,13 @@ function Arrow({
   disabled: boolean;
   onClick: () => void;
 }) {
+  const t = useKitT();
   const [hover, setHover] = useState(false);
+  const { RAISED } = useTheme();
   return (
     <button
       type="button"
-      aria-label={dir === "prev" ? "Previous" : "Next"}
+      aria-label={t(dir === "prev" ? "prevPage" : "nextPage")}
       disabled={disabled}
       onClick={onClick}
       onPointerEnter={() => setHover(true)}
@@ -158,9 +219,12 @@ function Arrow({
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        border: `1px solid ${C.hairline}`,
+        // A raised neutral face like the secondary button; a disabled arrow
+        // is not liftable, so it keeps the highlight ring and loses the shadow.
+        border: "none",
         borderRadius: R.sm,
-        background: !disabled && hover ? C.canvas : C.card,
+        background: !disabled && hover ? RAISED.fillHover : RAISED.fill,
+        boxShadow: disabled ? RAISED.inset : `${RAISED.inset}, ${RAISED.drop}`,
         color: disabled ? C.muted : C.body,
         cursor: disabled ? "not-allowed" : "pointer",
         opacity: disabled ? 0.5 : 1,
