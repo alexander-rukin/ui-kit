@@ -234,7 +234,10 @@ function build() {
     },
     scales,
     exports,
-    components: components.sort((a, b) => a.name.localeCompare(b.name)),
+    // Exported ones only: an internal part (DialogClose) cannot be imported.
+    components: components
+      .filter((c) => exports.includes(c.name))
+      .sort((a, b) => a.name.localeCompare(b.name)),
   };
 }
 

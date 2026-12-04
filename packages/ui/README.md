@@ -1,6 +1,6 @@
 # @rukin/ui
 
-The React components of this UI kit: 65 components, 90 icons and a few
+The React components of this UI kit: 64 components, 90 icons and a few
 hooks. They read every colour, size, radius and timing from `@rukin/tokens`
 through `useTheme()`, so a theme is a swap of one token set.
 
