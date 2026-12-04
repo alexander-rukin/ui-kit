@@ -18,8 +18,12 @@ import type { Theme } from "./theme";
 
 export type GlassKind = "panel" | "sheet" | "bar";
 
-export function glassSurface({ GLASS }: Pick<Theme, "GLASS">, kind: GlassKind = "panel"): CSSProperties {
-  const fill = kind === "bar" ? GLASS.barFill : kind === "sheet" ? GLASS.sheetFill : GLASS.fill;
+export function glassSurface({ GLASS, C }: Pick<Theme, "GLASS" | "C">, kind: GlassKind = "panel"): CSSProperties {
+  // The bar is solid at its top edge, in the page colour: Telegram paints its own
+  // header right above it in that colour, and a translucent edge shows a seam as soon
+  // as something colourful scrolls under. The 60% hint keeps the upper part calm.
+  const bar = `linear-gradient(${C.appBg}, 60%, ${GLASS.barFill})`;
+  const fill = kind === "bar" ? bar : kind === "sheet" ? GLASS.sheetFill : GLASS.fill;
   const shadow = kind === "bar" ? undefined : kind === "sheet" ? GLASS.rim : `${GLASS.rim}, ${GLASS.drop}`;
   return {
     background: fill,
