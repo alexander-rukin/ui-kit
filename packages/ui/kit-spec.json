@@ -1157,7 +1157,7 @@
       "name": "DatePicker",
       "file": "src/DatePicker.tsx",
       "summary": "DatePicker - a date field with a dropdown month calendar.",
-      "doc": "DatePicker - a date field with a dropdown month calendar.\n\nA trigger button (Select-styled) shows the chosen date (DD.MM.YYYY) or a\nplaceholder plus a calendar icon. Opening reveals a month grid: prev/next\nchevrons step the month, a Monday-first week, today ringed, the selected day\nfilled with the accent. Picking a day commits it and closes; a click outside\nor Escape closes. Keyboard inside the grid: arrows move day-by-day (crossing\nmonth edges), PageUp/PageDown change month, Enter selects, Escape closes.\n\n`value` accepts a Date or an ISO \"YYYY-MM-DD\" string; `onChange` emits an ISO\n\"YYYY-MM-DD\" string. Built on plain JS Date - no third-party date library.\n\nAll colours from the theme; sizes/radii from tokens; both themes.",
+      "doc": "DatePicker - a date field with a dropdown month calendar.\n\nA trigger button (Select-styled) shows the chosen date (DD.MM.YYYY) or a\nplaceholder plus a calendar icon. Opening reveals a month grid: prev/next\nchevrons step the month, a Monday-first week, today in accent, the selected day\nfilled with the accent. Picking a day commits it and closes; a click outside\nor Escape closes. Keyboard inside the grid: arrows move day-by-day (crossing\nmonth edges), PageUp/PageDown change month, Enter selects, Escape closes.\n\n`value` accepts a Date or an ISO \"YYYY-MM-DD\" string; `onChange` emits an ISO\n\"YYYY-MM-DD\" string. Built on plain JS Date - no third-party date library.\n\nAll colours from the theme; sizes/radii from tokens; both themes.",
       "props": [
         {
           "name": "value",

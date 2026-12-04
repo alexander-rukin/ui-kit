@@ -163,7 +163,7 @@ export function Table<T extends Record<string, unknown>>({
                 style={{
                   background:
                     // hover, not accentSoft: the soft accent means SELECTED.
-                    hovered === i ? C.hoverSoft : striped ? C.canvas : "transparent",
+                    hovered === i ? C.hoverSoft : striped ? `color-mix(in srgb, ${C.canvas} 50%, ${C.card})` : "transparent",
                   transition: "background .12s",
                 }}
               >
@@ -217,6 +217,8 @@ const headCell = (
   fontSize: FS.sm,
   fontWeight: FW.semibold,
   color: C.muted,
+  // Twice the zebra tint: on the card colour the header read as one more row.
+  background: C.canvas,
   borderBottom: `1px solid ${C.hairline}`,
   whiteSpace: "nowrap",
 });

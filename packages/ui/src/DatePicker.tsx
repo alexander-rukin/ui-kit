@@ -3,7 +3,7 @@
  *
  * A trigger button (Select-styled) shows the chosen date (DD.MM.YYYY) or a
  * placeholder plus a calendar icon. Opening reveals a month grid: prev/next
- * chevrons step the month, a Monday-first week, today ringed, the selected day
+ * chevrons step the month, a Monday-first week, today in accent, the selected day
  * filled with the accent. Picking a day commits it and closes; a click outside
  * or Escape closes. Keyboard inside the grid: arrows move day-by-day (crossing
  * month edges), PageUp/PageDown change month, Enter selects, Escape closes.
@@ -19,7 +19,7 @@ import { FS, FW, R, SP, SIZE } from "@rukin/tokens";
 import { useTheme } from "./theme";
 import { glassSurface } from "./glass";
 import { useHover } from "./useHover";
-import { FIELD_PAD_X, fieldBorder } from "./styles";
+import { FIELD_PAD_X, fieldBorder, focusRing } from "./styles";
 import { Icon } from "./Icon";
 import { useFloatingClamp } from "./useFloatingClamp";
 import type { FieldAria } from "./FormField";
@@ -100,6 +100,9 @@ export function DatePicker({
   });
   // The keyboard-focused day (roving focus target inside the grid).
   const [focus, setFocus] = useState<Date>(selected ?? today);
+  // Its ring shows to the keyboard only. Not `:focus-visible`: the day is
+  // focused from code, and Safari then shows the ring after a mouse click too.
+  const [byKey, setByKey] = useState(false);
 
   // On open, sync view + focus to the selection (or today) and move focus in.
   useEffect(() => {
@@ -145,6 +148,7 @@ export function DatePicker({
   };
 
   const onGridKeyDown = (e: KeyboardEvent) => {
+    setByKey(true);
     switch (e.key) {
       case "ArrowLeft": e.preventDefault(); moveFocus(addDays(focus, -1)); break;
       case "ArrowRight": e.preventDefault(); moveFocus(addDays(focus, 1)); break;
@@ -200,7 +204,11 @@ export function DatePicker({
         aria-describedby={ariaDescribedBy}
         aria-required={ariaRequired}
         disabled={disabled}
-        onClick={() => !disabled && setOpen((o) => !o)}
+        onClick={(e) => {
+          // A click made by Enter or Space has no click count.
+          setByKey(e.detail === 0);
+          setOpen((o) => !o);
+        }}
         {...hoverProps}
         style={trigger}
       >
@@ -273,17 +281,18 @@ export function DatePicker({
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    border: isToday && !isSel ? `1.5px solid ${C.accent}` : "1.5px solid transparent",
+                    border: "none",
                     borderRadius: R.sm,
                     fontSize: FS.sm,
                     fontWeight: isSel || isToday ? FW.bold : FW.medium,
                     fontFamily: "inherit",
                     background: isSel ? C.accentFill : "transparent",
-                    color: isSel ? C.onAccent : outside ? C.muted : C.ink,
+                    // Today is an accent number. A frame around it read as a
+                    // selected day or a field in focus.
+                    color: isSel ? C.onAccent : isToday ? C.accentOnSoft : outside ? C.muted : C.ink,
                     opacity: outside && !isSel ? 0.5 : 1,
                     cursor: "pointer",
-                    outline: "none",
-                    boxShadow: isFocus && !isSel ? `0 0 0 3px ${C.accentSoft}` : "none",
+                    ...(isFocus && byKey ? { ...focusRing(C), outlineOffset: 0 } : { outline: "none" }),
                     transition: "background .15s",
                   }}
                 >

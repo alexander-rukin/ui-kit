@@ -2004,7 +2004,7 @@ function DatePickerSection() {
   return (
     <Section
       title="DatePicker"
-      what={tr("A date field with a dropdown calendar: it shows the selected date (DD.MM.YYYY) or a placeholder, plus a calendar icon. The calendar is a month grid (weeks start on Monday): the arrows switch the month, today is ringed and the selected day is filled with the accent colour. Clicking a day commits it and closes the calendar; an outside click or Escape closes it too. Keyboard in the grid: arrow keys move between days (across month boundaries), PageUp/Down changes the month, Enter selects. The calendar is built on the plain JS Date, with no third-party libraries.")}
+      what={tr("A date field with a dropdown calendar: it shows the selected date (DD.MM.YYYY) or a placeholder, plus a calendar icon. The calendar is a month grid (weeks start on Monday): the arrows switch the month, today is in the accent colour and the selected day is filled with the accent colour. Clicking a day commits it and closes the calendar; an outside click or Escape closes it too. Keyboard in the grid: arrow keys move between days (across month boundaries), PageUp/Down changes the month, Enter selects. The calendar is built on the plain JS Date, with no third-party libraries.")}
       when={tr("Picking a single date: a task due date, a meeting date, a reminder day. value accepts a Date or an ISO string 'YYYY-MM-DD'; onChange returns an ISO string.")}
       code={`import { DatePicker } from '@rukin/ui';
 

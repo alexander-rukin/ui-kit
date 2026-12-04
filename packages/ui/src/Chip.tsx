@@ -76,7 +76,9 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
         padding: lit ? `${7 + BORDER}px ${18 + BORDER}px` : tab ? "7px 18px" : "9px 16px",
         borderRadius: tab ? R.pill : R.sm,
         cursor: "pointer",
-        transition: "all .2s",
+        // Colours only. With "all" the border a tab drops when selected animated
+        // its width back from 3px, and the whole row jumped by 6px.
+        transition: "background-color .2s, border-color .2s, color .2s, box-shadow .2s",
         WebkitTapHighlightColor: "transparent",
         ...(icon ? { display: "inline-flex", alignItems: "center", gap: 6 } : null),
       }}
