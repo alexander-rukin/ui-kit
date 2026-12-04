@@ -18,8 +18,7 @@ import { useTheme } from "./theme";
 import { GlassLayer } from "./glass";
 import type { Theme } from "./theme";
 import { keyframes, ANIM } from "./styles";
-import { Icon } from "./Icon";
-import { useKitT } from "./strings";
+import { DialogClose } from "./DialogClose";
 
 export type DrawerSide = "left" | "right" | "top" | "bottom";
 
@@ -53,7 +52,6 @@ export function Drawer({
   size = 360,
   style,
 }: DrawerProps) {
-  const t = useKitT();
   const { C } = useTheme();
   const cardRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -135,9 +133,7 @@ export function Drawer({
           ) : (
             <span />
           )}
-          <button type="button" aria-label={t("close")} onClick={onClose} style={closeBtn(C)}>
-            <Icon name="x" size={16} />
-          </button>
+          <DialogClose onClose={onClose} />
         </div>
         <div style={{ flex: 1, overflowY: "auto", padding: `${SP[4]}px ${SP[5]}px`, fontSize: FS.base, color: C.body, lineHeight: 1.55 }}>
           {children}
@@ -197,21 +193,6 @@ const header = (C: Theme["C"]): CSSProperties => ({
   flexShrink: 0,
   padding: `${SP[4]}px ${SP[5]}px ${SP[3]}px`,
   borderBottom: `1px solid ${C.hairline}`,
-});
-
-const closeBtn = (C: Theme["C"]): CSSProperties => ({
-  flexShrink: 0,
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: 30,
-  height: 30,
-  border: "none",
-  borderRadius: 999,
-  cursor: "pointer",
-  color: C.muted,
-  // hover, not canvas: 1.08:1 on the panel, and darker than it in the dark theme.
-  background: C.hover,
 });
 
 const footerRow = (C: Theme["C"]): CSSProperties => ({

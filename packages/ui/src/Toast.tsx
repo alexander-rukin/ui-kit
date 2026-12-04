@@ -91,7 +91,9 @@ export function Toast({ open, message, onClose, tone = "default", actionLabel, o
         display: "flex",
         alignItems: "center",
         gap: SP[3],
-        padding: `${SP[3]}px ${SP[3]}px ${SP[3]}px ${SP[4]}px`,
+        // One pixel lower than even: capitals sit above the middle of their
+        // line. Tighter on the right only beside an action, which has its own padding.
+        padding: `${SP[3] + 1}px ${actionLabel ? SP[3] : SP[4]}px ${SP[3] - 1}px ${SP[4]}px`,
         ...glassSurface(theme),
         color: C.ink,
         borderRadius: R.md,
@@ -103,9 +105,9 @@ export function Toast({ open, message, onClose, tone = "default", actionLabel, o
       {/* Icon and message are one group, top-aligned: the icon stays on the
           FIRST line of a message that wraps. The group as a whole is still
           centred against the action. */}
-      <div style={{ display: "flex", alignItems: "flex-start", gap: SP[3], minWidth: 0 }}>
+      <div style={{ display: "flex", alignItems: "flex-start", gap: SP[2], minWidth: 0 }}>
         {iconName && (
-          <span style={firstLineBox(MESSAGE_LINE, FS.base)}>
+          <span style={{ ...firstLineBox(MESSAGE_LINE, FS.base), position: "relative", top: -1 }}>
             <Icon name={iconName} color={accent} size={20} strokeWidth={2} />
           </span>
         )}

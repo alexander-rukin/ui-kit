@@ -2,7 +2,7 @@
   "name": "rukin-ui-kit",
   "private": true,
   "version": "0.1.0",
-  "description": "A small React UI kit: design tokens, 64 components and a live showcase.",
+  "description": "A small React UI kit: design tokens, 65 components and a live showcase.",
   "license": "MIT",
   "type": "module",
   "workspaces": [

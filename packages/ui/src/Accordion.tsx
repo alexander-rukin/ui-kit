@@ -88,7 +88,14 @@ export function Accordion({
         return (
           <div
             key={it.id}
-            style={{ borderTop: i === 0 ? "none" : `1px solid ${C.hairline}` }}
+            style={{
+              borderTop: i === 0 ? "none" : `1px solid ${C.hairline}`,
+              // The whole section lights up, not just the header: on an open one
+              // a lit header cut a band across the block. Only the header reacts
+              // to the pointer, as only the header is clickable.
+              background: hovered === i && !it.disabled ? C.hoverSoft : "transparent",
+              transition: "background .12s",
+            }}
           >
             <h3 style={{ margin: 0 }}>
               <button
@@ -109,8 +116,7 @@ export function Accordion({
                   width: "100%",
                   textAlign: "left",
                   border: "none",
-                  background: hovered === i && !it.disabled ? C.hoverSoft : "transparent",
-                  transition: "background .12s",
+                  background: "transparent",
                   padding: `${SP[4]}px ${SP[4]}px`,
                   fontSize: FS.base,
                   lineHeight: TITLE_LINE,

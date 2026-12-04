@@ -1298,6 +1298,14 @@
       "variants": {}
     },
     {
+      "name": "DialogClose",
+      "file": "src/DialogClose.tsx",
+      "summary": "DialogClose - the close cross in the header of Modal and Drawer.",
+      "doc": "DialogClose - the close cross in the header of Modal and Drawer.\n\nInternal. Like every close cross in the kit, its circle shows under the\npointer only. A component of its own so the hover state goes away with the\ndialog: closed by a click, it would otherwise reopen with the circle lit.",
+      "props": [],
+      "variants": {}
+    },
+    {
       "name": "Divider",
       "file": "src/Divider.tsx",
       "summary": "Divider - a hairline rule that separates content.",

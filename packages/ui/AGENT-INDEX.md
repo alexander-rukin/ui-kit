@@ -27,7 +27,7 @@ import { C, FS, FW, R, SP, FONT } from "@rukin/tokens";
 - **SOLID** (a fill + the text on it, 4.5:1 contrast in both themes): neutral, success, warning, error (each: bg, fg)
 - Theme flag: dark comes next to C, not inside it - `const { C, PRIO, STATUS, dark } = useTheme()`
 
-## Components (64)
+## Components (65)
 
 ### Accordion  `Accordion.tsx`
 Accordion - collapsible sections (spoilers).
@@ -251,6 +251,10 @@ maxHeight?: string = "88%"   // Canon default 88%.
 grabberOverlay?: boolean = false   // Lay the grabber over the content instead of reserving a strip above it.
 onEdgeBack?: () => void   // Swipe from the left screen edge = go back one step, the iOS system gesture.
 ```
+
+### DialogClose  `DialogClose.tsx`
+DialogClose - the close cross in the header of Modal and Drawer.
+_props are not declared as a separate type - see the source_
 
 ### Divider  `Divider.tsx`
 Divider - a hairline rule that separates content.

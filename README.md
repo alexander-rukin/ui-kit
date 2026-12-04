@@ -1,6 +1,6 @@
 # UI kit
 
-A small React UI kit I build my own apps on: design tokens, 64 components and a
+A small React UI kit I build my own apps on: design tokens, 65 components and a
 live showcase you can click through.
 
 **[Open the showcase →](https://alexander-rukin.github.io/ui-kit/)**
@@ -14,7 +14,7 @@ every app that consumes the kit changes with it.
 | Package | What it is |
 |---|---|
 | `packages/tokens` | The design tokens. One W3C DTCG source, built into CSS variables and a TypeScript object, with light and dark as two modes of the same set. |
-| `packages/ui` | 64 components, 90 icons and a handful of hooks. Written from scratch rather than wrapped around another library; React is the only third-party runtime dependency. |
+| `packages/ui` | 65 components, 90 icons and a handful of hooks. Written from scratch rather than wrapped around another library; React is the only third-party runtime dependency. |
 | `apps/kit` | The showcase: every component rendered live, with what it is, when to use it and the code to paste. |
 
 Components cover foundation (tokens, icons, dividers, links, banners, grid and

@@ -21,7 +21,7 @@ import { useTheme } from "./theme";
 import { GlassLayer } from "./glass";
 import { keyframes, ANIM } from "./styles";
 import { Button } from "./Button";
-import { Icon } from "./Icon";
+import { DialogClose } from "./DialogClose";
 import { useKitT } from "./strings";
 
 export type ModalProps = {
@@ -142,9 +142,7 @@ export function Modal({
             ) : (
               <span />
             )}
-            <button type="button" aria-label={t("close")} onClick={onClose} style={closeBtn(C)}>
-              <Icon name="x" size={16} />
-            </button>
+            <DialogClose onClose={onClose} />
           </div>
           <div style={{ padding: `${SP[4]}px ${SP[5]}px`, fontSize: FS.base, color: C.body, lineHeight: 1.55 }}>
             {children}
@@ -249,21 +247,6 @@ const header = (C: Record<string, string>): CSSProperties => ({
   justifyContent: "space-between",
   gap: SP[3],
   padding: `${SP[4]}px ${SP[5]}px 0`,
-});
-
-const closeBtn = (C: Record<string, string>): CSSProperties => ({
-  flexShrink: 0,
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: 30,
-  height: 30,
-  border: "none",
-  borderRadius: 999,
-  cursor: "pointer",
-  color: C.muted,
-  // hover, not canvas: 1.08:1 on the dialog, and darker than it in the dark theme.
-  background: C.hover,
 });
 
 const footerRow = (C: Record<string, string>): CSSProperties => ({
