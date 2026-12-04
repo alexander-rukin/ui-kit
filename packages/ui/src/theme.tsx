@@ -30,9 +30,12 @@ export function ThemeProvider({
   // The rule is global: with two providers of different themes on one page
   // the later one sets the ring colour for both (two steps of the same blue).
   const ring = `:where(a,button,input,select,textarea,summary,[tabindex],[contenteditable]):focus-visible{outline:2px solid ${theme.C.focusRing};outline-offset:2px}`;
+  // Browsers give form controls the system font instead of the page's: every
+  // Button and Chip stood in SF next to text in the kit font.
+  const font = ":where(button,input,select,textarea){font-family:inherit}";
   return (
     <ThemeCtx.Provider value={theme}>
-      <style>{ring}</style>
+      <style>{ring + font}</style>
       {children}
     </ThemeCtx.Provider>
   );
