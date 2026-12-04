@@ -133,6 +133,29 @@ export function fieldBorder(
 }
 
 /**
+ * Darkens (positive) or lightens (negative) a control's own face, whatever its
+ * colour: an inset shadow wide enough to cover it. Used for hover and press in
+ * place of `filter: brightness()`, which moves the control to its own layer
+ * while it animates and shifts the icon by a pixel.
+ * Put it FIRST in `box-shadow` and keep it there at 0 when idle, so the list
+ * has the same shape in every state and the browser can animate it.
+ */
+export function wash(amount: number): string {
+  const c = amount < 0 ? 255 : 0;
+  return `inset 0 0 0 999px rgba(${c},${c},${c},${Math.abs(amount)})`;
+}
+
+/**
+ * Text on a washed soft fill. The wash brings the fill closer to its coloured
+ * text (tonal in the dark theme fell from 4.9:1 to 4.1:1), so the text moves
+ * the same way and keeps its distance.
+ */
+export function washText(color: string | undefined, amount: number): string | undefined {
+  if (!color || !amount) return color;
+  return `color-mix(in srgb, ${color}, ${amount < 0 ? "#fff" : "#000"} ${Math.round(Math.abs(amount) * 250)}%)`;
+}
+
+/**
  * The kit's keyboard focus ring: a 2px outline in the theme's `focusRing`,
  * 2px off the control. ThemeProvider applies the same ring to every native
  * focusable through `:focus-visible`; this helper is for the elements that

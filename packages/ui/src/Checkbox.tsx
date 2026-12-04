@@ -16,7 +16,7 @@ import type { CSSProperties } from "react";
 import { FS, FW, R, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
 import { useFocusVisible, useHover } from "./useHover";
-import { LABEL_LINE, firstLineBox, focusRing } from "./styles";
+import { LABEL_LINE, firstLineBox, focusRing, wash } from "./styles";
 
 export type CheckboxProps = {
   checked?: boolean;
@@ -70,7 +70,6 @@ export function Checkbox({
     border: `${BORDER}px solid ${filled ? "transparent" : hover ? C.muted : C.controlBorder}`,
     // Filled: the fill is the layer inside, see below.
     background: filled ? "transparent" : C.card,
-    filter: filled && hover ? "brightness(0.92)" : undefined,
     // The native input is hidden: its keyboard focus shows on the box.
     ...(focusVisible ? focusRing(C) : null),
     color: C.onAccent,
@@ -116,9 +115,9 @@ export function Checkbox({
               zIndex: -1,
               borderRadius: "inherit",
               background: C.accentFill,
-              boxShadow: RAISED.accentInset,
+              boxShadow: `${wash(filled && hover ? 0.08 : 0)}, ${RAISED.accentInset}`,
               opacity: filled ? 1 : 0,
-              transition: "opacity .2s",
+              transition: "opacity .2s, box-shadow .2s",
             }}
           />
           {checked && (

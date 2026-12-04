@@ -18,6 +18,7 @@ import type { ReactNode } from "react";
 import { FS, FW, R } from "@rukin/tokens";
 import { useTheme } from "./theme";
 import { useHover } from "./useHover";
+import { wash, washText } from "./styles";
 
 export type ChipVariant = "filter" | "tab";
 
@@ -46,6 +47,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
   // scroller clips whatever hangs below its row. A gradient cannot sit under a
   // border, so the selected tab drops it and takes its width as padding.
   const lit = tab && active;
+  const shade = !hover && !pressed ? 0 : dark && !lit ? -0.06 : pressed ? 0.1 : 0.05;
   return (
     <button
       ref={ref}
@@ -62,12 +64,11 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
         // takes accentFill, the accent that carries white text in both themes.
         border: lit ? "none" : `${BORDER}px solid ${active ? C.accent : C.controlBorder}`,
         // Idle: the theme's hover fill under the pointer. A selected chip
-        // keeps its own colour and answers with a filter.
+        // keeps its own colour and answers with a wash.
         background: lit ? RAISED.accentFill : active ? C.accentSoft : hover || pressed ? C.hover : C.card,
-        filter: active && (hover || pressed) ? `brightness(${dark && !lit ? 1.2 : pressed ? 0.9 : 0.95})` : undefined,
         // A selected filter chip is a tint: the top line only.
-        boxShadow: lit ? RAISED.accentInset : active ? RAISED.edge : undefined,
-        color: active ? (tab ? C.onAccent : C.accentOnSoft) : tab ? C.body : C.ink,
+        boxShadow: active ? `${wash(shade)}, ${lit ? RAISED.accentInset : RAISED.edge}` : undefined,
+        color: active ? (tab ? C.onAccent : washText(C.accentOnSoft, shade)) : tab ? C.body : C.ink,
         fontSize: FS.sm,
         fontWeight: FW.semibold,
         // A full pill's rounded end eats about r(1 - π/4) of the side padding

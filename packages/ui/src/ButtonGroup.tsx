@@ -19,6 +19,7 @@ import { EDGE, GroupedCtx, TEXT_SCALE, textRadius } from "./Button";
 import type { ButtonScale, ButtonVariant } from "./Button";
 import { useTheme } from "./theme";
 import { useHoverIndex } from "./useHover";
+import { wash } from "./styles";
 
 
 export type SegmentItem = { value: string; label: ReactNode; disabled?: boolean };
@@ -88,8 +89,7 @@ export function ButtonGroup({ children, items, value, onChange, fill = false, st
                 fontFamily: "inherit",
                 border: "none",
                 background: on ? RAISED.accentFill : hot ? RAISED.fillHover : RAISED.fill,
-                filter: on && hot ? "brightness(0.94)" : undefined,
-                boxShadow: on ? RAISED.accentInset : RAISED.inset,
+                boxShadow: on ? `${wash(hot ? 0.06 : 0)}, ${RAISED.accentInset}` : RAISED.inset,
                 color: on ? C.onAccent : it.disabled ? C.muted : C.body,
                 cursor: it.disabled ? "not-allowed" : "pointer",
                 opacity: it.disabled ? 0.55 : 1,

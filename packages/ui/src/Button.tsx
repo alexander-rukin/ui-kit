@@ -20,10 +20,11 @@
  *     for the hover / pressed step of it, the outline icon button takes the
  *     theme's `hover` fill. A brightness filter cannot do this job in the dark
  *     theme: 8% off a near-black card is no visible change at all;
- *   - coloured buttons keep a colour-agnostic `filter`. It darkens, except for
- *     the soft fills of the dark theme (tonal, accentSoft, muted), which are
- *     near-black already and lighten instead. A solid accent fill darkens in
- *     both themes: lighter, it would drop its white text under 4.5:1;
+ *   - coloured buttons keep a colour-agnostic `wash` (see styles.ts). It
+ *     darkens, except for the soft fills of the dark theme (tonal, accentSoft,
+ *     muted), which are near-black already and lighten instead. A solid accent
+ *     fill darkens in both themes: lighter, it would drop its white text under
+ *     4.5:1;
  *   - press adds a stronger step and a slight `scale`, and takes away the
  *     shadow under the button: it is pushed down to the surface.
  *
@@ -58,6 +59,7 @@ import { FS, FW, R, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
 import type { Theme } from "./theme";
 import { readableOnTint } from "./color";
+import { wash, washText } from "./styles";
 
 export type ButtonVariant = "primary" | "secondary" | "tonal" | "icon" | "fab";
 export type IconTone = "surface" | "accent" | "accentSoft" | "muted" | "outline";
@@ -212,7 +214,7 @@ export function Button({
       alignItems: "center",
       justifyContent: "center",
       cursor: "pointer",
-      transition: "background .15s, box-shadow .15s, filter .15s, transform .1s",
+      transition: "background .15s, color .15s, box-shadow .15s, transform .1s",
       ...iconToneStyle(theme, tone, repainted),
     };
   } else if (variant === "fab") {
@@ -230,7 +232,7 @@ export function Button({
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
-      transition: "box-shadow .15s, filter .15s, transform .1s",
+      transition: "color .15s, box-shadow .15s, transform .1s",
     };
   } else if (variant === "secondary") {
     base = {
@@ -246,7 +248,7 @@ export function Button({
       background: repainted ? C.card : RAISED.fill,
       color: C.ink,
       cursor: "pointer",
-      transition: "background .15s, box-shadow .15s, filter .15s, transform .1s",
+      transition: "background .15s, color .15s, box-shadow .15s, transform .1s",
     };
   } else if (variant === "tonal") {
     // Soft tint fill + text of the same tone - lighter than primary's solid fill.
@@ -275,7 +277,7 @@ export function Button({
       background: tintBg,
       color: toneText,
       cursor: "pointer",
-      transition: "filter .15s, transform .1s",
+      transition: "color .15s, box-shadow .15s, transform .1s",
     };
   } else {
     // primary
@@ -290,7 +292,7 @@ export function Button({
       background: repainted ? C.accentFill : RAISED.accentFill,
       color: C.onAccent,
       cursor: "pointer",
-      transition: "box-shadow .15s, filter .15s, transform .1s",
+      transition: "color .15s, box-shadow .15s, transform .1s",
     };
   }
 
@@ -318,14 +320,20 @@ export function Button({
   // Hover / press feedback (skip while disabled). A raised neutral face steps
   // through its own gradients; the outline icon button takes the theme's hover
   // fill; everything else, a repainted neutral button included, keeps the
-  // colour-agnostic filter (the theme's fills would hide the caller's own).
+  // colour-agnostic wash (the theme's fills would hide the caller's own).
   const outline = variant === "icon" && tone === "outline" && !repainted;
   const ownHover = kind === "neutral" || outline;
   // By variant, not by `kind`: a repainted accent button is still a solid fill.
   const solidFill = variant === "primary" || variant === "fab" || (variant === "icon" && tone === "accent");
   const lighten = dark && !solidFill;
-  const hoverFilter = lighten ? "brightness(1.25)" : "brightness(0.92)";
-  const pressFilter = lighten ? "brightness(1.4)" : "brightness(0.86)";
+  const shade = disabled || ownHover ? 0 : pressed ? (lighten ? -0.1 : 0.14) : hover ? (lighten ? -0.06 : 0.08) : 0;
+  // A caller's own shadow keeps the hover: the wash goes in front of it.
+  const ownShadow = style?.boxShadow ?? glint.boxShadow;
+  const boxShadow = ownHover
+    ? ownShadow
+    : ownShadow && ownShadow !== "none"
+      ? `${wash(shade)}, ${ownShadow}`
+      : wash(shade);
   const interactive: CSSProperties = !disabled
     ? {
         ...(kind === "neutral" && pressed
@@ -335,7 +343,6 @@ export function Button({
             : outline && (hover || pressed)
               ? { background: C.hover }
               : null),
-        filter: ownHover ? undefined : pressed ? pressFilter : hover ? hoverFilter : undefined,
         transform: pressed ? "scale(0.98)" : undefined,
       }
     : {};
@@ -393,6 +400,8 @@ export function Button({
         ...interactive,
         ...(disabled ? { opacity: 0.5, cursor: "not-allowed" } : {}),
         ...style,
+        boxShadow,
+        color: solidFill ? (style?.color ?? base.color) : washText(style?.color ?? base.color, shade),
       }}
     >
       {label}

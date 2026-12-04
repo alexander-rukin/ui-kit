@@ -14,7 +14,7 @@ import type { CSSProperties } from "react";
 import { FS, FW, R, SP } from "@rukin/tokens";
 import { useTheme } from "./theme";
 import { useFocusVisible, useHover } from "./useHover";
-import { LABEL_LINE, focusRing } from "./styles";
+import { LABEL_LINE, focusRing, wash } from "./styles";
 
 export type SwitchProps = {
   checked?: boolean;
@@ -85,9 +85,10 @@ export function Switch({
           // so the switch read as a hole.
           background: checked ? C.accentFill : C.track,
           // On: the same light along the edge as an accent button.
-          boxShadow: checked ? RAISED.accentInset : undefined,
-          filter: hover ? `brightness(${dark && !checked ? 1.25 : 0.93})` : undefined,
-          transition: "background .2s, box-shadow .2s, filter .15s",
+          boxShadow: [wash(hover ? (dark && !checked ? -0.08 : 0.07) : 0), checked && RAISED.accentInset]
+            .filter(Boolean)
+            .join(", "),
+          transition: "background .2s, box-shadow .2s",
           // The native input is hidden: its keyboard focus shows on the track.
           ...(focusVisible ? focusRing(C) : null),
         }}
