@@ -281,12 +281,12 @@
      "$description": "Neutral raised face while pressed: one more step down, 1.35:1 against the resting face; the outer shadow is dropped by the component, so the button reads as pushed in. Ink on its darkest point 10.8:1."
     },
     "inset": {
-     "$value": "inset 1px 1px .5px rgba(255,255,255,1), inset -1px -1px .5px rgba(255,255,255,1), 0 0 0 .5px rgba(0,0,0,.14)",
+     "$value": "inset 1px 1px .5px rgba(255,255,255,1), inset -1px -1px .5px rgba(255,255,255,1), 0 0 0 .5px rgba(0,0,0,.26)",
      "$type": "shadow",
      "$description": "Light along the whole edge of a raised neutral control, brightest at the top left and bottom right, inside a half-pixel ring that replaces the hard border. Stays while pressed. Changed 04.12.2026."
     },
     "drop": {
-     "$value": "0 1px 2px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.08)",
+     "$value": "0 1px 3px rgba(0,0,0,.14), 0 6px 20px rgba(0,0,0,.08)",
      "$type": "shadow",
      "$description": "Soft neutral shadow under a raised control. Removed while pressed or disabled; a fused group draws it once on the wrapper. Neutral black on purpose, coloured glows are banned. Added 03.12.2026."
     },
