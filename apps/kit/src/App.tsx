@@ -303,7 +303,7 @@ function Shell({
             }}
           >
             <div>
-              <div style={{ fontSize: FS.lg, fontWeight: FW.heavy, color: C.ink }}>UI-Kit</div>
+              <div style={{ fontSize: FS.lg, fontWeight: FW.bold, color: C.ink }}>UI-Kit</div>
               <div style={{ fontSize: FS.sm, color: C.muted, marginTop: 2 }}>component library</div>
             </div>
             {isMobile && (
@@ -444,7 +444,7 @@ function Shell({
               </svg>
               <span style={{
                 fontSize: FS.xl,
-                fontWeight: FW.heavy,
+                fontWeight: FW.bold,
                 minWidth: 0,
                 overflow: "hidden",
                 textOverflow: "ellipsis",
@@ -457,7 +457,7 @@ function Shell({
             <h1 style={{
               margin: 0,
               fontSize: FS.xl,
-              fontWeight: FW.heavy,
+              fontWeight: FW.bold,
               color: C.ink,
               minWidth: 0,
               overflow: "hidden",
