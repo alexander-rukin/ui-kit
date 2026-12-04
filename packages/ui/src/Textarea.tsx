@@ -124,6 +124,8 @@ export function Textarea({
           outline: "none",
           boxShadow: ring,
           cursor: disabled ? "not-allowed" : "text",
+          // Dragged by the handle it stops at two lines (text, padding, border).
+          minHeight: `calc(${Math.min(rows, 2)}lh + 27px)`,
           resize: autoResize ? "none" : "vertical",
           overflow: autoResize ? "hidden" : "auto",
           transition: "border-color .2s, box-shadow .2s",

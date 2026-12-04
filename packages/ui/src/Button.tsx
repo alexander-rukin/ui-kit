@@ -329,11 +329,11 @@ export function Button({
   const shade = disabled || ownHover ? 0 : pressed ? (lighten ? -0.1 : 0.14) : hover ? (lighten ? -0.06 : 0.08) : 0;
   // A caller's own shadow keeps the hover: the wash goes in front of it.
   const ownShadow = style?.boxShadow ?? glint.boxShadow;
-  const boxShadow = ownHover
-    ? ownShadow
-    : ownShadow && ownShadow !== "none"
-      ? `${wash(shade)}, ${ownShadow}`
-      : wash(shade);
+  const boxShadow = ownShadow && ownShadow !== "none" ? `${wash(shade)}, ${ownShadow}` : wash(shade);
+  // One disabled look for every variant: a flat grey face with ink text. A
+  // dimmed accent still read as an accent button (the owner, 04.12). Only a
+  // caller's own fill and the outline button keep theirs.
+  const greyed = !!disabled && kind !== "flat";
   const interactive: CSSProperties = !disabled
     ? {
         ...(kind === "neutral" && pressed
@@ -398,13 +398,11 @@ export function Button({
         ...base,
         ...glint,
         ...interactive,
-        // Half of the near-white raised face is the colour of the sheet behind
-        // it: a disabled neutral button takes a darker flat grey instead.
-        ...(disabled && kind === "neutral" ? { background: C.disabledFill } : null),
-        ...(disabled ? { opacity: kind === "neutral" ? 0.6 : 0.5, cursor: "not-allowed" } : {}),
+        ...(greyed ? { background: C.disabledFill } : null),
+        ...(disabled ? { opacity: greyed ? 0.6 : 0.5, cursor: "not-allowed" } : {}),
         ...style,
-        boxShadow: disabled && kind === "neutral" ? style?.boxShadow : boxShadow,
-        color: solidFill ? (style?.color ?? base.color) : washText(style?.color ?? base.color, shade),
+        boxShadow: greyed ? style?.boxShadow : boxShadow,
+        color: greyed ? C.ink : solidFill ? (style?.color ?? base.color) : washText(style?.color ?? base.color, shade),
       }}
     >
       {label}

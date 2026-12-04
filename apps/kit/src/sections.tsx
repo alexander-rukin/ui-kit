@@ -2699,11 +2699,11 @@ export const SECTIONS = perLang((): SectionGroup[] => [
   {
     group: "Forms",
     items: [
-      { id: "buttons", label: "Button", render: () => <ButtonsSection /> },
-      { id: "inputs", label: "Input", render: () => <InputsSection /> },
+      { id: "button", label: "Button", render: () => <ButtonsSection /> },
+      { id: "input", label: "Input", render: () => <InputsSection /> },
       { id: "textarea", label: "Textarea", render: () => <TextareaSection /> },
       { id: "search", label: "SearchInput", render: () => <SearchInputSection /> },
-      { id: "checkboxes", label: "Checkbox", render: () => <CheckboxesSection /> },
+      { id: "checkbox", label: "Checkbox", render: () => <CheckboxesSection /> },
       { id: "radio", label: "Radio", render: () => <RadioSection /> },
       { id: "switch", label: "Switch", render: () => <SwitchSection /> },
       { id: "select", label: "Select", render: () => <SelectSection /> },

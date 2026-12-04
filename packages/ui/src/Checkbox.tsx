@@ -68,10 +68,12 @@ export function Checkbox({
     // The ring is a shadow, not a border: a 1.5px border is rounded to device
     // pixels, and the fill slid half a pixel off the tick.
     background: filled ? C.accentFill : C.card,
-    // Filled: the button's light along the edge.
+    // Filled: the button's light along the edge. Empty: the same invisible wash
+    // in front, or the browser morphs the wash into the ring and the box turns
+    // grey on the way.
     boxShadow: filled
       ? `${wash(hover ? 0.08 : 0)}, ${RAISED.accentInset}`
-      : `inset 0 0 0 1.5px ${hover ? C.muted : C.controlBorder}`,
+      : `${wash(0)}, inset 0 0 0 1.5px ${hover ? C.muted : C.controlBorder}`,
     // The native input is hidden: its keyboard focus shows on the box.
     ...(focusVisible ? focusRing(C) : null),
     color: C.onAccent,

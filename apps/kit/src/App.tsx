@@ -108,6 +108,13 @@ function useThemePref(): [boolean, () => void] {
   return [isDark(pref), toggle];
 }
 
+/** The section named in the address (`/#button`), or the first one. */
+function sectionFromHash(): string {
+  const all = SECTIONS().flatMap((g) => g.items);
+  const id = window.location.hash.slice(1).toLowerCase();
+  return (all.find((s) => s.id === id) ?? all[0]!).id;
+}
+
 export function App() {
   const [dark, onToggle] = useThemePref();
   // The stored choice wins; a first visit starts in the build's default language.
@@ -174,7 +181,13 @@ function Shell({
       /* ignore */
     }
   }, [C.appBg]);
-  const [activeId, setActiveId] = useState(SECTIONS()[0]!.items[0]!.id);
+  const [activeId, setActiveId] = useState(sectionFromHash);
+  // Back, forward and an address edited by hand.
+  useEffect(() => {
+    const sync = () => setActiveId(sectionFromHash());
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
   const isMobile = useMediaQuery("(max-width: 860px)");
   const [menuOpen, setMenuOpen] = useState(false);
   const [hotId, setHotId] = useState<string | null>(null);
@@ -228,6 +241,10 @@ function Shell({
   const pick = (id: string) => {
     setActiveId(id);
     setMenuOpen(false);
+    // A link to the component. Inside Telegram the hash carries its launch data.
+    if (id !== activeId && !window.location.hash.startsWith("#tgWebApp")) {
+      window.history.pushState(null, "", `#${id}`);
+    }
   };
 
   // Canonical theme toggle = the tasks Header iconBtn, encoded as the kit's own

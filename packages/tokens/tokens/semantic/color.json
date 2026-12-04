@@ -37,7 +37,7 @@
     "disabled-fill": {
      "$value": "{color.neutral.250}",
      "$type": "color",
-     "$description": "Flat face of a disabled neutral button, painted at 50-60% opacity. Darker than track: on the grey canvas a track face was almost the colour of the page. Added 04.12.2026."
+     "$description": "Flat face of a disabled button of any variant, painted at 50-60% opacity. Darker than track: on the grey canvas a track face was almost the colour of the page. Added 04.12.2026."
     },
     "bg": {
      "$value": "{color.neutral.0}",
@@ -362,7 +362,7 @@
     "disabled-fill": {
      "$value": "{color.neutral.700}",
      "$type": "color",
-     "$description": "Flat face of a disabled neutral button, painted at 50-60% opacity. Darker than track: on the grey canvas a track face was almost the colour of the page. Added 04.12.2026."
+     "$description": "Flat face of a disabled button of any variant, painted at 50-60% opacity. Darker than track: on the grey canvas a track face was almost the colour of the page. Added 04.12.2026."
     },
     "bg": {
      "$value": "{color.neutral.900}",
